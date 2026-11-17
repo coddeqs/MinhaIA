@@ -1,0 +1,192 @@
+{
+  "scheduler": {
+    "enabled": true,
+    "intervalMinutes": 60,
+    "lastRunAt": null,
+    "nextRunAt": "2026-11-16T22:20:22.874Z",
+    "isRunning": false,
+    "totalScansCompleted": 0
+  },
+  "aiConfig": {
+    "activeProviderId": "gemini",
+    "googleAccount": {
+      "email": "davimarcal200@gmail.com",
+      "hasOauthFile": true,
+      "scope": "https://www.googleapis.com/auth/cloud-platform openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile",
+      "gcpProjectId": "iv-relojoaria"
+    },
+    "providers": [
+      {
+        "id": "gemini",
+        "name": "Google Gemini (Conta Vinculada)",
+        "model": "gemini-2.5-flash",
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "apiKey": "",
+        "accountEmail": "davimarcal200@gmail.com",
+        "gcpProject": "iv-relojoaria",
+        "enabled": true,
+        "status": "account_linked"
+      },
+      {
+        "id": "openai",
+        "name": "OpenAI (GPT-4o / o3-mini)",
+        "model": "gpt-4o-mini",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiKey": "",
+        "enabled": false,
+        "status": "unconfigured"
+      },
+      {
+        "id": "anthropic",
+        "name": "Anthropic Claude 3.7 Sonnet",
+        "model": "claude-3-7-sonnet-latest",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "apiKey": "",
+        "enabled": false,
+        "status": "unconfigured"
+      },
+      {
+        "id": "groq",
+        "name": "Groq Cloud (Llama 3.3 70B Ultra-Fast)",
+        "model": "llama-3.3-70b-versatile",
+        "baseUrl": "https://api.groq.com/openai/v1",
+        "apiKey": "",
+        "enabled": false,
+        "status": "unconfigured"
+      },
+      {
+        "id": "openrouter",
+        "name": "OpenRouter (Multi-Model Gateway)",
+        "model": "google/gemini-2.5-flash",
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "apiKey": "",
+        "enabled": false,
+        "status": "unconfigured"
+      },
+      {
+        "id": "ollama",
+        "name": "Ollama Local (Servidor na Sua Máquina)",
+        "model": "llama3.2",
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "apiKey": "ollama-local",
+        "enabled": false,
+        "status": "local_ready"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "id": "target-iv-relojoaria",
+      "name": "IV Relojoaria Oficial (Produção)",
+      "url": "https://iv-relojoalheria.onrender.com",
+      "segment": "Alta Relojoaria & Luxury E-commerce",
+      "role": "own_system",
+      "notes": "Nosso e-commerce matriz de alta relojoaria com React 19, Asaas PIX e Firebase."
+    },
+    {
+      "id": "target-caminito-supply",
+      "name": "Caminito Tattoo Supply",
+      "url": "https://www.caminitotattoosupply.com.br",
+      "segment": "Tattoo Supply & Biossegurança ANVISA",
+      "role": "benchmark",
+      "notes": "Referência nacional em catálogo de tintas/cartuchos homologados ANVISA e marca própria."
+    },
+    {
+      "id": "target-electric-ink",
+      "name": "Electric Ink Store Brasil",
+      "url": "https://www.electricink.com.br",
+      "segment": "Tattoo Supply & Biossegurança ANVISA",
+      "role": "benchmark",
+      "notes": "Indústria líder brasileira com conformidade sanitária e laudos ANVISA por lote de pigmento."
+    },
+    {
+      "id": "target-ticketsports",
+      "name": "Ticket Sports Brasil",
+      "url": "https://www.ticketsports.com.br",
+      "segment": "Gestão de Corridas & Inscrições Esportivas",
+      "role": "benchmark",
+      "notes": "Maior plataforma de endurance e corridas de rua do Brasil (lotes, kits e organizadores)."
+    },
+    {
+      "id": "target-atletis",
+      "name": "Atletis — Gestão de Competições",
+      "url": "https://www.atletis.com.br",
+      "segment": "Gestão de Corridas & Inscrições Esportivas",
+      "role": "benchmark",
+      "notes": "Plataforma moderna com automação de lotes, cupons para assessorias e ficha médica."
+    },
+    {
+      "id": "target-central-corrida",
+      "name": "Central da Corrida",
+      "url": "https://www.centraldacorrida.com.br",
+      "segment": "Gestão de Corridas & Inscrições Esportivas",
+      "role": "benchmark",
+      "notes": "Plataforma pioneira de cronometragem, inscrições e controle financeiro de corridas de rua."
+    },
+    {
+      "id": "target-etiqueta-unica",
+      "name": "Etiqueta Única (Relógios Certificados)",
+      "url": "https://www.etiquetaunica.com.br",
+      "segment": "Alta Relojoaria & Luxury E-commerce",
+      "role": "benchmark",
+      "notes": "Referência em curadoria de autenticidade, certificação Swiss Made/COSC e seminovos de luxo."
+    },
+    {
+      "id": "target-vivara-luxo",
+      "name": "Vivara — Alta Joalheria & Relógios",
+      "url": "https://www.vivara.com.br",
+      "segment": "Alta Relojoaria & Luxury E-commerce",
+      "role": "benchmark",
+      "notes": "Maior rede de joalherias do Brasil com forte posicionamento editorial e logística nacional."
+    },
+    {
+      "id": "target-moodle-org",
+      "name": "Moodle LMS Oficial",
+      "url": "https://moodle.org",
+      "segment": "Educação Corporativa & LMS CCO",
+      "role": "benchmark",
+      "notes": "Base do ecossistema de trilhas corporativas CCO Globalweb (COPASA, MPMA, CAOA, MEC)."
+    },
+    {
+      "id": "target-sistemando-medoo",
+      "name": "Sistemando API Medoo (GoRunn)",
+      "url": "https://sistemando.com",
+      "segment": "SaaS & Backends Corporativos",
+      "role": "own_system",
+      "notes": "Servidor de API e infraestrutura integrada ao painel comercial GoRunn."
+    },
+    {
+      "id": "target-asaas-oficial",
+      "name": "Asaas Gestão Financeira & PIX",
+      "url": "https://www.asaas.com",
+      "segment": "SaaS & Backends Corporativos",
+      "role": "benchmark",
+      "notes": "Infraestrutura oficial utilizada na Datechnologia para cobrança PIX com polling a cada 4s."
+    },
+    {
+      "id": "target-bling-erp",
+      "name": "Bling ERP Oficial",
+      "url": "https://www.bling.com.br",
+      "segment": "SaaS & Backends Corporativos",
+      "role": "benchmark",
+      "notes": "Sistema integrado para emissão de notas fiscais (DANFE), estoque sincronizado e expedição."
+    }
+  ],
+  "reports": [],
+  "discoveredNeurons": [],
+  "selfEvolution": {
+    "autoResearchEnabled": true,
+    "lastResearchAt": null,
+    "totalSolutionsLearned": 0,
+    "activeTopic": "Padrões de Engenharia Web, IA & E-commerce 2026",
+    "learnedSolutions": []
+  },
+  "agentLogs": [
+    {
+      "id": "log-init-1794864022874",
+      "timestamp": "2026-11-16T21:20:22.874Z",
+      "level": "info",
+      "message": "Agente de Averiguação inicializado. Conta Google vinculada: davimarcal200@gmail.com (iv-relojoaria)."
+    }
+  ]
+}

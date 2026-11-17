@@ -1,0 +1,32 @@
+{
+  "name": "minha-ia-neural-core",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3030",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port=3030",
+    "start": "node server.mjs",
+    "build:exe": "npm run build && node launcher/generate-icon.mjs && C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /nologo /target:winexe /optimize+ /win32icon:launcher\\minhaia.ico /out:MinhaIA.exe launcher\\Program.cs",
+    "lint": "tsc --noEmit",
+    "scaffold": "tsx cli/scaffold.ts",
+    "scout": "node -e \"import('./server/scoutEngine.mjs').then(m => m.runFullScoutCycle('cli'))\""
+  },
+  "dependencies": {
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^5.0.4",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  }
+}
