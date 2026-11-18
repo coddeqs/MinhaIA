@@ -5,6 +5,13 @@ export type NeuralCategory =
   | 'governance'
   | 'integration';
 
+export type KnowledgeKind =
+  | 'utility'
+  | 'schema'
+  | 'principle'
+  | 'store_pattern'
+  | 'ai_rule';
+
 export interface NeuralNode {
   id: string;
   label: string;
@@ -15,10 +22,12 @@ export interface NeuralNode {
   tags: string[];
   sourcePaths: string[];
   codeSnippet?: string;
-  snippetLanguage?: 'typescript' | 'markdown' | 'css' | 'rules';
+  snippetLanguage?: 'typescript' | 'markdown' | 'css' | 'rules' | 'json';
   x: number; // coordenada base (0..1000)
   y: number; // coordenada base (0..620)
   isCustom?: boolean;
+  origin?: 'local' | 'internet';
+  knowledgeKind?: KnowledgeKind;
 }
 
 export interface NeuralSynapse {
@@ -169,6 +178,10 @@ export interface ScoutAuditMetrics {
   hasLgpdBanner: boolean;
   hasCnpjInFooter: boolean;
   techStack: string[];
+  schemaTypes?: string[];
+  securityHeadersPresent?: string[];
+  extractedUtilities?: string[];
+  jsonLdPreview?: string;
   fetchError: string | null;
 }
 
@@ -224,13 +237,14 @@ export interface ScoutAgentLog {
 export interface LearnedSolution {
   id: string;
   title: string;
+  kind?: KnowledgeKind;
   category: 'architecture' | 'ai_prompts' | 'commercial' | 'ux_dark' | 'security';
   sourceTitle: string;
   sourceUrl: string;
   problemSolved: string;
   solutionDraft: string;
   actionableSnippet: string;
-  snippetLanguage?: 'typescript' | 'markdown' | 'css' | 'rules';
+  snippetLanguage?: 'typescript' | 'markdown' | 'css' | 'rules' | 'json';
   applicableSegments: string[];
   relevanceScore: number;
   discoveredAt: string;

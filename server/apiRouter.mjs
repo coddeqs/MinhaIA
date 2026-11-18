@@ -8,6 +8,7 @@ import {
   loadScoutState,
   runAutoResearchCycle,
   runFullScoutCycle,
+  runInternetWideDiscovery,
   saveScoutState,
   startBackgroundScoutScheduler,
 } from './scoutEngine.mjs';
@@ -232,6 +233,27 @@ export async function handleApiRequest(req, res) {
       sendJson(res, 500, {
         ok: false,
         error: err instanceof Error ? err.message : 'Falha na pesquisa de auto-evolução.',
+      });
+    }
+    return true;
+  }
+
+  if (urlPath === '/api/scout/global-scan' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const providerId =
+        typeof body.providerId === 'string' && body.providerId.trim()
+          ? body.providerId.trim()
+          : null;
+      if (body.includeSites !== false) {
+        await runFullScoutCycle('varredura-global-lojas-sistemas', providerId);
+      }
+      const { solutions, state } = await runInternetWideDiscovery(providerId);
+      sendJson(res, 200, { ok: true, solutions, state });
+    } catch (err) {
+      sendJson(res, 500, {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Falha na varredura global pela internet.',
       });
     }
     return true;

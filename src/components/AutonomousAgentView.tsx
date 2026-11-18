@@ -31,6 +31,7 @@ import {
 import { neuralGraphService } from '../services/neuralGraphService';
 import {
   AiProviderConfig,
+  KnowledgeKind,
   LearnedSolution,
   ScoutReport,
   ScoutServerState,
@@ -122,10 +123,20 @@ const SEGMENTS = [
   'Alta Relojoaria & Luxury E-commerce',
   'Tattoo Supply & Biossegurança ANVISA',
   'Gestão de Corridas & Inscrições Esportivas',
+  'Plataformas Globais de Lojas & Checkout',
+  'Engenharia Web & Design Systems',
   'Educação Corporativa & LMS CCO',
   'Perícia Técnica & Consultoria',
   'SaaS & Backends Corporativos',
 ];
+
+const KIND_LABELS: Record<KnowledgeKind, string> = {
+  utility: 'Utilidade',
+  schema: 'Esquema',
+  principle: 'Princípio',
+  store_pattern: 'Loja & Sistema',
+  ai_rule: 'Regra de IA',
+};
 
 export function AutonomousAgentView() {
   const [subView, setSubView] = useState<'scout' | 'auto-research' | 'ai-hub'>('scout');
@@ -133,9 +144,11 @@ export function AutonomousAgentView() {
   const [isLoading, setIsLoading] = useState(false);
   const [runningTargetId, setRunningTargetId] = useState<string | null>(null);
 
-  // Auto-Evolução & Pesquisa Web
+  // Auto-Evolução & Radar da Internet
   const [researchTopic, setResearchTopic] = useState('Padrões de Engenharia Web, IA & E-commerce 2026');
   const [isResearching, setIsResearching] = useState(false);
+  const [isGlobalScanning, setIsGlobalScanning] = useState(false);
+  const [kindFilter, setKindFilter] = useState<'all' | KnowledgeKind>('all');
   const [copiedSolSnippetId, setCopiedSolSnippetId] = useState<string | null>(null);
 
   // Novo alvo
@@ -282,6 +295,42 @@ export function AutonomousAgentView() {
       toast.error('Erro ao conectar com o servidor local.');
     } finally {
       setIsResearching(false);
+    }
+  };
+
+  const handleRunGlobalScan = async (includeSites = true) => {
+    setIsGlobalScanning(true);
+    try {
+      const res = await fetch('/api/scout/global-scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          providerId: selectedRunProviderId,
+          includeSites,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok: boolean;
+        solutions?: LearnedSolution[];
+        state?: ScoutServerState;
+        error?: string;
+      };
+      if (!res.ok || !data.ok || !data.state) {
+        toast.error(data.error ?? 'Falha na varredura global da internet.');
+        return;
+      }
+      setServerState(data.state);
+      neuralGraphService.syncServerStateIntoCortex(
+        data.state.reports || [],
+        data.state.selfEvolution?.learnedSolutions || []
+      );
+      toast.success(
+        `Varredura Global concluída! ${data.solutions?.length ?? 0} utilidades, esquemas, princípios e padrões sincronizados ao Córtex.`
+      );
+    } catch {
+      toast.error('Servidor local indisponível para varredura global.');
+    } finally {
+      setIsGlobalScanning(false);
     }
   };
 
@@ -811,6 +860,34 @@ export function AutonomousAgentView() {
                       ))}
                     </div>
 
+                    {/* Esquemas JSON-LD, Segurança & Utilidades Puxadas */}
+                    {((rep.audit.extractedUtilities && rep.audit.extractedUtilities.length > 0) ||
+                      (rep.audit.schemaTypes && rep.audit.schemaTypes.length > 0)) && (
+                      <div className="bg-[#050608] border border-white/10 p-3 space-y-2">
+                        <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                          Utilidades, Esquemas &amp; Hardening Extraídos:
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(rep.audit.extractedUtilities || []).map((util) => (
+                            <span
+                              key={util}
+                              className="text-[10px] font-mono px-2 py-0.5 border border-[#c59b27]/35 bg-[#c59b27]/10 text-[#d4af37]"
+                            >
+                              {util}
+                            </span>
+                          ))}
+                          {(rep.audit.securityHeadersPresent || []).map((hdr) => (
+                            <span
+                              key={hdr}
+                              className="text-[10px] font-mono px-2 py-0.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                            >
+                              {hdr}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {/* Síntese Analítica */}
                     <div className="bg-[#050608] border border-white/10 p-3.5 space-y-2">
                       <p className="text-[10px] font-mono uppercase tracking-wider text-[#c59b27]">
@@ -1036,7 +1113,7 @@ export function AutonomousAgentView() {
         </>
       )}
 
-      {/* SUB-ABA 2: AUTO-EVOLUÇÃO & DEEP RESEARCH NA WEB */}
+      {/* SUB-ABA 2: AUTO-EVOLUÇÃO & RADAR GLOBAL DA INTERNET */}
       {subView === 'auto-research' && (
         <div className="space-y-8">
           {/* Painel de Controle de Auto-Evolução */}
@@ -1045,41 +1122,55 @@ export function AutonomousAgentView() {
               <div className="space-y-1">
                 <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#c59b27] flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5" />
-                  Auto-Evolução Contínua via Web Research
+                  Radar Global: Lojas, Sistemas, Utilidades, Esquemas &amp; Princípios
                 </span>
                 <h3 className="text-lg font-display uppercase tracking-wider text-white">
-                  Pesquisar na Internet &amp; Trazer Ideias e Soluções Prontas
+                  Varrer a Internet &amp; Popular a Rede Neural Automaticamente
                 </h3>
                 <p className="text-xs text-zinc-400 max-w-2xl leading-relaxed">
-                  O agente consulta discussões do HackerNews, repositórios do GitHub e documentações de ponta,
-                  extrai soluções arquiteturais e as sintetiza com snippets executáveis para o seu DNA.
+                  O agente pesquisa repositórios do GitHub, artigos no Dev.to, discussões no HackerNews e
+                  lojas/sistemas líderes pela internet — puxando utilidades prontas, esquemas JSON-LD/DB e princípios de programação direto para o Córtex.
                 </p>
               </div>
 
-              {/* Métricas Rápidas */}
-              <div className="flex items-center gap-4 bg-[#050608] border border-white/10 px-4 py-3 shrink-0">
-                <div className="text-center">
-                  <p className="text-[10px] font-mono uppercase text-zinc-500">Soluções Aprendidas</p>
-                  <p className="text-xl font-mono font-semibold text-white">
-                    {serverState.selfEvolution?.totalSolutionsLearned ?? 0}
-                  </p>
+              {/* Botão Varredura Global Multi-Fonte + Métrica */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <div className="flex items-center gap-4 bg-[#050608] border border-white/10 px-4 py-2.5">
+                  <div className="text-center">
+                    <p className="text-[10px] font-mono uppercase text-zinc-500">Extraídos</p>
+                    <p className="text-lg font-mono font-semibold text-white">
+                      {serverState.selfEvolution?.totalSolutionsLearned ?? 0}
+                    </p>
+                  </div>
+                  <div className="w-px h-7 bg-white/10" />
+                  <div className="text-center">
+                    <p className="text-[10px] font-mono uppercase text-zinc-500">Fontes</p>
+                    <p className="text-[11px] font-mono text-[#d4af37] font-semibold">GitHub · Dev.to · HN · Lojas</p>
+                  </div>
                 </div>
-                <div className="w-px h-8 bg-white/10" />
-                <div className="text-center">
-                  <p className="text-[10px] font-mono uppercase text-zinc-500">Fontes Rastreadas</p>
-                  <p className="text-xs font-mono text-[#d4af37] font-semibold">Web, HN &amp; GitHub</p>
-                </div>
+
+                <button
+                  id="btn-run-global-internet-scan"
+                  data-ref="run-global-internet-scan"
+                  type="button"
+                  disabled={isGlobalScanning || isResearching}
+                  onClick={() => void handleRunGlobalScan(true)}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+                >
+                  <Globe className={`w-4 h-4 ${isGlobalScanning ? 'animate-spin' : ''}`} />
+                  {isGlobalScanning ? 'Varrendo Internet...' : 'Varredura Global (Tudo)'}
+                </button>
               </div>
             </div>
 
-            {/* Input de Pesquisa & Seletor de IA */}
+            {/* Input de Pesquisa Específica & Seletor de IA */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
               <div className="md:col-span-6">
                 <label
                   htmlFor="input-research-topic"
                   className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-1"
                 >
-                  Tema de Pesquisa ou Gargalo a Solucionar
+                  Ou Pesquisar Tema Específico (Utilidade, Esquema, Princípio ou Nicho)
                 </label>
                 <input
                   id="input-research-topic"
@@ -1087,7 +1178,7 @@ export function AutonomousAgentView() {
                   type="text"
                   value={researchTopic}
                   onChange={(e) => setResearchTopic(e.target.value)}
-                  placeholder="Ex: Padrões de Engenharia Web, Checkout PIX, Prompts para Agentes..."
+                  placeholder="Ex: Clean Architecture TypeScript, Checkout PIX Idempotente, Schema.org Lojas..."
                   className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[#c59b27] focus:outline-none"
                 />
               </div>
@@ -1119,25 +1210,25 @@ export function AutonomousAgentView() {
                   id="btn-run-auto-research"
                   data-ref="run-auto-research"
                   type="button"
-                  disabled={isResearching}
+                  disabled={isResearching || isGlobalScanning}
                   onClick={() => void handleRunAutoResearch()}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37] text-xs font-semibold uppercase tracking-widest hover:bg-[#c59b27]/25 transition cursor-pointer disabled:opacity-50"
                 >
                   <Search className={`w-3.5 h-3.5 ${isResearching ? 'animate-spin' : ''}`} />
-                  {isResearching ? 'Pesquisando na Web...' : 'Pesquisar & Extrair'}
+                  {isResearching ? 'Pesquisando...' : 'Pesquisar Tema'}
                 </button>
               </div>
             </div>
 
             {/* Pílulas de Sugestão de Pesquisa */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-[10px] font-mono uppercase text-zinc-500">Sugestões de Pesquisa:</span>
+              <span className="text-[10px] font-mono uppercase text-zinc-500">Explorar por Trilha:</span>
               {[
-                'Padrões de Engenharia Web, IA & E-commerce 2026',
-                'Checkout Asaas PIX com Polling e Idempotência',
+                'TypeScript Utilities Hooks & Zod Schemas',
+                'Princípios SOLID Clean Architecture & Design Patterns',
+                'Checkout Asaas/Stripe PIX com Polling e Idempotência',
+                'E-commerce Schema.org JSON-LD & Core Web Vitals',
                 'Engenharia de Contexto para LLMs & AGENTS.md',
-                'UX Dark Luxury & Alta Conversão sem Sparkles',
-                'LGPD, Decreto 7.962 e ANVISA para E-commerce',
               ].map((sug) => (
                 <button
                   key={sug}
@@ -1156,14 +1247,39 @@ export function AutonomousAgentView() {
 
           {/* Grid de Soluções Aprendidas */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-3">
               <h3 className="text-sm font-display uppercase tracking-wider text-white flex items-center gap-2">
                 <Lightbulb className="w-4 h-4 text-[#c59b27]" />
-                Soluções &amp; Ideias Aprendidas pelo Agente na Web
+                Acervo Puxado da Internet (Utilidades, Esquemas, Princípios &amp; Lojas)
               </h3>
-              <span className="text-xs font-mono text-zinc-500">
-                {serverState.selfEvolution?.learnedSolutions?.length ?? 0} registradas no banco
-              </span>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    ['all', 'Todos'],
+                    ['utility', 'Utilidades'],
+                    ['schema', 'Esquemas'],
+                    ['principle', 'Princípios'],
+                    ['store_pattern', 'Lojas & Sistemas'],
+                    ['ai_rule', 'Regras IA'],
+                  ] as const
+                ).map(([kKey, kLabel]) => (
+                  <button
+                    key={kKey}
+                    id={`btn-filter-kind-${kKey}`}
+                    data-ref={`filter-kind-${kKey}`}
+                    type="button"
+                    onClick={() => setKindFilter(kKey)}
+                    className={`px-2.5 py-1 text-[10px] font-mono uppercase border transition cursor-pointer ${
+                      kindFilter === kKey
+                        ? 'border-[#c59b27] bg-[#c59b27]/20 text-[#d4af37]'
+                        : 'border-white/10 bg-[#050608] text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {kLabel}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {(!serverState.selfEvolution?.learnedSolutions ||
@@ -1171,27 +1287,30 @@ export function AutonomousAgentView() {
               <div className="bg-[#0e1017] border border-white/10 p-12 text-center space-y-3">
                 <Compass className="w-8 h-8 text-[#c59b27] mx-auto opacity-70" />
                 <h4 className="text-sm font-display uppercase tracking-wider text-white">
-                  Nenhuma Pesquisa de Auto-Evolução Realizada Ainda
+                  Nenhuma Varredura Global Realizada Ainda
                 </h4>
                 <p className="text-xs text-zinc-400 max-w-md mx-auto">
-                  Clique no botão acima ou em uma das sugestões para o agente pesquisar fontes
-                  reais da internet e trazer soluções aplicáveis com snippets de código prontos.
+                  Clique em Varredura Global para pesquisar lojas, sistemas, repositórios no GitHub e
+                  artigos técnicos, populando sua rede neural automaticamente.
                 </p>
                 <button
                   type="button"
-                  onClick={() => void handleRunAutoResearch()}
-                  disabled={isResearching}
+                  onClick={() => void handleRunGlobalScan(true)}
+                  disabled={isGlobalScanning}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#d4af37] cursor-pointer"
                 >
-                  <Search className="w-3.5 h-3.5" />
-                  Iniciar 1ª Pesquisa Agora
+                  <Globe className="w-3.5 h-3.5" />
+                  Iniciar Varredura Global Agora
                 </button>
               </div>
             )}
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {(serverState.selfEvolution?.learnedSolutions || []).map((sol) => {
+              {(serverState.selfEvolution?.learnedSolutions || [])
+                .filter((s) => kindFilter === 'all' || (s.kind || 'utility') === kindFilter)
+                .map((sol) => {
                 const isCopied = copiedSolSnippetId === sol.id;
+                const solKindLabel = KIND_LABELS[sol.kind || 'utility'] || 'Utilidade';
                 return (
                   <article
                     key={sol.id}
@@ -1203,8 +1322,11 @@ export function AutonomousAgentView() {
                       {/* Topo do Card */}
                       <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
                         <div className="space-y-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-[#c59b27]/40 text-[#d4af37] bg-[#c59b27]/10">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-[#c59b27]/50 text-[#d4af37] bg-[#c59b27]/15">
+                              {solKindLabel}
+                            </span>
+                            <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-white/15 text-zinc-300 bg-[#050608]">
                               {sol.category.toUpperCase()}
                             </span>
                             <span className="text-[10px] font-mono text-zinc-400 truncate">

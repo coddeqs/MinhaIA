@@ -25,15 +25,16 @@ export function App() {
     return unsubscribe;
   }, []);
 
-  // Sincroniza automaticamente as averiguações salvas no servidor com o Córtex Neural ao abrir
+  // Sincroniza automaticamente lojas, sistemas, utilidades, esquemas e princípios da internet com o Córtex Neural ao abrir
   useEffect(() => {
     fetch('/api/scout/state')
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { ok?: boolean; state?: ScoutServerState } | null) => {
-        if (data?.ok && data.state?.reports) {
-          data.state.reports.forEach((rep) => {
-            neuralGraphService.injectScoutReportIntoCortex(rep);
-          });
+        if (data?.ok && data.state) {
+          neuralGraphService.syncServerStateIntoCortex(
+            data.state.reports || [],
+            data.state.selfEvolution?.learnedSolutions || []
+          );
         }
       })
       .catch(() => {

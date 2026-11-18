@@ -6,6 +6,7 @@ import {
   Database,
   FolderSearch,
   GitBranch,
+  Globe,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -20,6 +21,7 @@ import {
   NeuralNode,
   NeuralSynapse,
   ScannedProjectInfo,
+  ScoutServerState,
 } from '../types';
 import { toast } from './Toast';
 
@@ -64,12 +66,23 @@ const CATEGORY_META: Record<
   },
 };
 
+function isInternetNode(node: NeuralNode): boolean {
+  return (
+    node.origin === 'internet' ||
+    node.id.startsWith('sol-') ||
+    node.id.startsWith('mkt-') ||
+    (node.id.startsWith('scout-') && node.sourcePaths.some((p) => p.startsWith('http')))
+  );
+}
+
 export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<'all' | NeuralCategory>('all');
+  const [selectedOrigin, setSelectedOrigin] = useState<'all' | 'local' | 'internet'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedNodeId, setSelectedNodeId] = useState<string>('arch-observable-services');
   const [zoom, setZoom] = useState(1);
   const [copiedSnippet, setCopiedSnippet] = useState(false);
+  const [isGlobalScanning, setIsGlobalScanning] = useState(false);
 
   // Live workspace scanner
   const [scannedProjects, setScannedProjects] = useState<ScannedProjectInfo[]>([]);
@@ -106,9 +119,46 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
     }
   };
 
+  const handleQuickInternetScan = async () => {
+    setIsGlobalScanning(true);
+    try {
+      const res = await fetch('/api/scout/global-scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ includeSites: false }),
+      });
+      const data = (await res.json()) as {
+        ok: boolean;
+        solutions?: unknown[];
+        state?: ScoutServerState;
+        error?: string;
+      };
+      if (!res.ok || !data.ok || !data.state) {
+        toast.error(data.error ?? 'Erro ao varrer a internet.');
+        return;
+      }
+      neuralGraphService.syncServerStateIntoCortex(
+        data.state.reports || [],
+        data.state.selfEvolution?.learnedSolutions || []
+      );
+      toast.success(
+        `Internet varrida! ${data.solutions?.length ?? 0} utilidades, esquemas, princípios e padrões populados no Córtex.`
+      );
+    } catch {
+      toast.error('Servidor local indisponível.');
+    } finally {
+      setIsGlobalScanning(false);
+    }
+  };
+
   useEffect(() => {
     void runWorkspaceScan();
   }, []);
+
+  const internetCount = useMemo(
+    () => nodes.filter((n) => isInternetNode(n)).length,
+    [nodes]
+  );
 
   const filteredNodeIds = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -117,6 +167,8 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
         .filter((n) => {
           const matchCat = selectedCategory === 'all' || n.category === selectedCategory;
           if (!matchCat) return false;
+          if (selectedOrigin === 'internet' && !isInternetNode(n)) return false;
+          if (selectedOrigin === 'local' && isInternetNode(n)) return false;
           if (!q) return true;
           return (
             n.label.toLowerCase().includes(q) ||
@@ -126,7 +178,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
         })
         .map((n) => n.id)
     );
-  }, [nodes, selectedCategory, searchQuery]);
+  }, [nodes, selectedCategory, selectedOrigin, searchQuery]);
 
   const selectedNode = useMemo(
     () => nodes.find((n) => n.id === selectedNodeId) ?? nodes[0],
@@ -223,6 +275,18 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
           </div>
 
           <button
+            id="btn-cortex-internet-scan"
+            data-ref="cortex-internet-scan"
+            type="button"
+            disabled={isGlobalScanning}
+            onClick={() => void handleQuickInternetScan()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#c59b27]/50 bg-[#c59b27]/10 text-[#d4af37] text-xs font-mono uppercase tracking-wider hover:bg-[#c59b27]/20 transition cursor-pointer disabled:opacity-50"
+          >
+            <Globe className={`w-3.5 h-3.5 ${isGlobalScanning ? 'animate-spin' : ''}`} />
+            {isGlobalScanning ? 'Varrendo Internet...' : 'Puxar da Internet'}
+          </button>
+
+          <button
             id="btn-open-train-modal"
             data-ref="open-train-modal"
             type="button"
@@ -249,46 +313,77 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
         </div>
       </div>
 
-      {/* Filtros por Categoria */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          id="btn-cat-all"
-          data-ref="neural-filter-all"
-          type="button"
-          onClick={() => setSelectedCategory('all')}
-          className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
-            selectedCategory === 'all'
-              ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-              : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
-          }`}
-        >
-          Todos ({nodes.length})
-        </button>
-        {(Object.keys(CATEGORY_META) as NeuralCategory[]).map((cat) => {
-          const meta = CATEGORY_META[cat];
-          const count = nodes.filter((n) => n.category === cat).length;
-          const active = selectedCategory === cat;
-          return (
-            <button
-              key={cat}
-              id={`btn-cat-${cat}`}
-              data-ref={`neural-filter-${cat}`}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
-                active
-                  ? 'border-[#c59b27] bg-[#c59b27]/15 text-white'
-                  : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
-              }`}
-            >
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ backgroundColor: meta.color }}
-              />
-              {meta.label} ({count})
-            </button>
-          );
-        })}
+      {/* Filtros por Categoria e Origem */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-cat-all"
+            data-ref="neural-filter-all"
+            type="button"
+            onClick={() => setSelectedCategory('all')}
+            className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
+              selectedCategory === 'all'
+                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
+                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+            }`}
+          >
+            Todos ({nodes.length})
+          </button>
+          {(Object.keys(CATEGORY_META) as NeuralCategory[]).map((cat) => {
+            const meta = CATEGORY_META[cat];
+            const count = nodes.filter((n) => n.category === cat).length;
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                id={`btn-cat-${cat}`}
+                data-ref={`neural-filter-${cat}`}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
+                  active
+                    ? 'border-[#c59b27] bg-[#c59b27]/15 text-white'
+                    : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                }`}
+              >
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{ backgroundColor: meta.color }}
+                />
+                {meta.label} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Filtro por Origem: Projetos Próprios vs Puxado da Internet */}
+        <div className="flex items-center gap-1.5 bg-[#050608] border border-white/10 p-1">
+          {(
+            [
+              ['all', `Tudo (${nodes.length})`],
+              ['local', `Meus Projetos (${nodes.length - internetCount})`],
+              ['internet', `Internet (${internetCount})`],
+            ] as const
+          ).map(([origKey, origLabel]) => {
+            const active = selectedOrigin === origKey;
+            return (
+              <button
+                key={origKey}
+                id={`btn-origin-${origKey}`}
+                data-ref={`neural-origin-${origKey}`}
+                type="button"
+                onClick={() => setSelectedOrigin(origKey)}
+                className={`px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider transition cursor-pointer ${
+                  active
+                    ? 'bg-[#c59b27] text-black font-semibold'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                {origLabel}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Área Principal: Grafo SVG + Inspetor */}

@@ -131,49 +131,56 @@ class NeuralGraphService {
     return node;
   }
 
-  injectLearnedSolutionIntoCortex(solution: LearnedSolution): NeuralNode {
-    const snap = this.getSnapshot();
+  private upsertSolutionIntoArrays(
+    nextNodes: NeuralNode[],
+    nextSynapses: NeuralSynapse[],
+    solution: LearnedSolution
+  ): NeuralNode {
     const nodeId = `sol-${solution.id}`;
-    const existingIdx = snap.nodes.findIndex((n) => n.id === nodeId);
+    const existingIdx = nextNodes.findIndex((n) => n.id === nodeId);
 
-    const angle = ((snap.nodes.length + 5) * 0.82) % (Math.PI * 2);
+    const angle = ((nextNodes.length + 5) * 0.72) % (Math.PI * 2);
     const x =
-      existingIdx >= 0 ? snap.nodes[existingIdx].x : Math.round(500 + Math.cos(angle) * 330);
+      existingIdx >= 0 ? nextNodes[existingIdx].x : Math.round(500 + Math.cos(angle) * 390);
     const y =
-      existingIdx >= 0 ? snap.nodes[existingIdx].y : Math.round(310 + Math.sin(angle) * 220);
+      existingIdx >= 0 ? nextNodes[existingIdx].y : Math.round(310 + Math.sin(angle) * 245);
 
     const categoryMap: Record<LearnedSolution['category'], NeuralCategory> = {
       architecture: 'architecture',
       ai_prompts: 'governance',
       commercial: 'governance',
-      ux_dark: 'architecture',
+      ux_dark: 'component',
       security: 'integration',
     };
 
     const node: NeuralNode = {
       id: nodeId,
-      label: `Solução: ${solution.title}`,
+      label: solution.title,
       category: categoryMap[solution.category] || 'architecture',
-      subtitle: `${solution.category.toUpperCase()} · Score ${solution.relevanceScore}/100 · ${solution.providerUsed}`,
-      description: `${solution.problemSolved} | Solução: ${solution.solutionDraft} (Fonte: ${solution.sourceTitle})`,
+      subtitle: `${(solution.kind || 'utility').toUpperCase()} · Score ${solution.relevanceScore}/100 · ${solution.sourceTitle}`,
+      description: `${solution.problemSolved} | Solução: ${solution.solutionDraft}`,
       weight: Math.round(solution.relevanceScore / 10),
-      tags: [solution.category, 'Web Research', ...solution.applicableSegments.slice(0, 2)],
+      tags: [
+        solution.kind || 'utility',
+        'Internet',
+        ...solution.applicableSegments.slice(0, 2),
+      ],
       sourcePaths: [solution.sourceUrl],
       codeSnippet: solution.actionableSnippet,
       snippetLanguage: solution.snippetLanguage || 'typescript',
       x,
       y,
       isCustom: true,
+      origin: 'internet',
+      knowledgeKind: solution.kind || 'utility',
     };
 
-    const nextNodes = [...snap.nodes];
     if (existingIdx >= 0) {
       nextNodes[existingIdx] = node;
     } else {
       nextNodes.push(node);
     }
 
-    const nextSynapses = [...snap.synapses];
     const targets = [
       'gov-agents-arquitetura',
       'arch-observable-services',
@@ -191,61 +198,69 @@ class NeuralGraphService {
           id: `syn-sol-${solution.id}-${idx}`,
           source: nodeId,
           target: targetId,
-          strength: 0.95,
-          label: 'solução web aprendida',
+          strength: 0.9,
+          label: `${solution.kind || 'utilidade'} web`,
         });
       }
     });
 
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(NODES_KEY, JSON.stringify(nextNodes));
-      localStorage.setItem(SYNAPSES_KEY, JSON.stringify(nextSynapses));
-    }
-    this.emit();
     return node;
   }
 
-  injectScoutReportIntoCortex(report: ScoutReport): NeuralNode {
-    const snap = this.getSnapshot();
+  private upsertReportIntoArrays(
+    nextNodes: NeuralNode[],
+    nextSynapses: NeuralSynapse[],
+    report: ScoutReport
+  ): NeuralNode {
     const nodeId = `scout-${report.targetId}`;
-    const existingIdx = snap.nodes.findIndex((n) => n.id === nodeId);
+    const existingIdx = nextNodes.findIndex((n) => n.id === nodeId);
 
-    const angle = ((snap.nodes.length + 3) * 0.78) % (Math.PI * 2);
-    const x = existingIdx >= 0 ? snap.nodes[existingIdx].x : Math.round(500 + Math.cos(angle) * 310);
-    const y = existingIdx >= 0 ? snap.nodes[existingIdx].y : Math.round(310 + Math.sin(angle) * 210);
+    const angle = ((nextNodes.length + 3) * 0.68) % (Math.PI * 2);
+    const x =
+      existingIdx >= 0 ? nextNodes[existingIdx].x : Math.round(500 + Math.cos(angle) * 340);
+    const y =
+      existingIdx >= 0 ? nextNodes[existingIdx].y : Math.round(310 + Math.sin(angle) * 225);
+
+    const utilitiesInfo = report.audit.extractedUtilities?.length
+      ? ` | Utilidades: ${report.audit.extractedUtilities.join(', ')}`
+      : '';
 
     const node: NeuralNode = {
       id: nodeId,
-      label: `Scout: ${report.targetName}`,
+      label: `Web: ${report.targetName}`,
       category: report.role === 'own_system' ? 'integration' : 'governance',
       subtitle: `HTTP ${report.audit.httpStatus} · ${report.audit.responseTimeMs}ms · Score ${report.score}/100`,
-      description: `${report.aiAnalysis.summary} | Padrões: ${report.insights.patternsToAbsorb.join(' ; ')}`,
+      description: `${report.aiAnalysis.summary} | Padrões: ${report.insights.patternsToAbsorb.join(' ; ')}${utilitiesInfo}`,
       weight: Math.max(6, Math.min(10, Math.round(report.score / 10))),
       tags: [
-        ...report.audit.techStack.slice(0, 3),
+        ...report.audit.techStack.slice(0, 2),
+        ...(report.audit.schemaTypes?.slice(0, 2) || []),
         `Score ${report.score}/100`,
-        `${report.audit.responseTimeMs}ms`,
       ],
       sourcePaths: [report.targetUrl],
+      codeSnippet: report.audit.jsonLdPreview || undefined,
+      snippetLanguage: report.audit.jsonLdPreview ? 'json' : undefined,
       x,
       y,
       isCustom: true,
+      origin: report.role === 'own_system' ? 'local' : 'internet',
+      knowledgeKind: 'store_pattern',
     };
 
-    const nextNodes = [...snap.nodes];
     if (existingIdx >= 0) {
       nextNodes[existingIdx] = node;
     } else {
       nextNodes.push(node);
     }
 
-    const nextSynapses = [...snap.synapses];
     const targetLinks: string[] = [];
     if (report.segment.includes('Relojoaria')) targetLinks.push('proj-iv-relojoaria', 'int-asaas-pix');
     else if (report.segment.includes('Tattoo')) targetLinks.push('proj-royal-tattoo', 'comp-smart-header');
     else if (report.segment.includes('Corridas')) targetLinks.push('proj-gorunn-gestao', 'proj-gorunn-web');
     else if (report.segment.includes('Moodle') || report.segment.includes('Educação'))
       targetLinks.push('proj-moodle-cco', 'proj-moodle-copasa');
+    else if (report.segment.includes('Design') || report.segment.includes('Lojas'))
+      targetLinks.push('arch-dark-editorial', 'proj-iv-relojoaria');
     else targetLinks.push('arch-observable-services', 'proj-datechnologia');
 
     targetLinks.forEach((targetId, idx) => {
@@ -260,10 +275,19 @@ class NeuralGraphService {
           source: nodeId,
           target: targetId,
           strength: 0.9,
-          label: 'averiguação agente',
+          label: 'varredura web',
         });
       }
     });
+
+    return node;
+  }
+
+  injectLearnedSolutionIntoCortex(solution: LearnedSolution): NeuralNode {
+    const snap = this.getSnapshot();
+    const nextNodes = [...snap.nodes];
+    const nextSynapses = [...snap.synapses];
+    const node = this.upsertSolutionIntoArrays(nextNodes, nextSynapses, solution);
 
     if (typeof window !== 'undefined') {
       localStorage.setItem(NODES_KEY, JSON.stringify(nextNodes));
@@ -271,6 +295,39 @@ class NeuralGraphService {
     }
     this.emit();
     return node;
+  }
+
+  injectScoutReportIntoCortex(report: ScoutReport): NeuralNode {
+    const snap = this.getSnapshot();
+    const nextNodes = [...snap.nodes];
+    const nextSynapses = [...snap.synapses];
+    const node = this.upsertReportIntoArrays(nextNodes, nextSynapses, report);
+
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(NODES_KEY, JSON.stringify(nextNodes));
+      localStorage.setItem(SYNAPSES_KEY, JSON.stringify(nextSynapses));
+    }
+    this.emit();
+    return node;
+  }
+
+  syncServerStateIntoCortex(reports: ScoutReport[], solutions: LearnedSolution[]): void {
+    const snap = this.getSnapshot();
+    const nextNodes = [...snap.nodes];
+    const nextSynapses = [...snap.synapses];
+
+    for (const rep of reports) {
+      this.upsertReportIntoArrays(nextNodes, nextSynapses, rep);
+    }
+    for (const sol of solutions) {
+      this.upsertSolutionIntoArrays(nextNodes, nextSynapses, sol);
+    }
+
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(NODES_KEY, JSON.stringify(nextNodes));
+      localStorage.setItem(SYNAPSES_KEY, JSON.stringify(nextSynapses));
+    }
+    this.emit();
   }
 
   registerGeneratedProject(record: Omit<GeneratedProjectRecord, 'id' | 'createdAt'>): void {

@@ -140,6 +140,46 @@ const INITIAL_TARGETS = [
     role: 'benchmark',
     notes: 'Sistema integrado para emissão de notas fiscais (DANFE), estoque sincronizado e expedição.',
   },
+  {
+    id: 'target-shopify-dev',
+    name: 'Shopify Dev — Storefront Architecture',
+    url: 'https://shopify.dev',
+    segment: 'Plataformas Globais de Lojas & Checkout',
+    role: 'benchmark',
+    notes: 'Referência global de arquitetura de lojas, JSON-LD, Webhooks e extensibilidade de checkout.',
+  },
+  {
+    id: 'target-stripe-docs',
+    name: 'Stripe — Payments & Idempotency',
+    url: 'https://stripe.com',
+    segment: 'SaaS & Backends Corporativos',
+    role: 'benchmark',
+    notes: 'Padrão ouro global de APIs de pagamento, chaves de idempotência, retry e UX de checkout.',
+  },
+  {
+    id: 'target-vtex-io',
+    name: 'VTEX Commerce Platform',
+    url: 'https://vtex.com',
+    segment: 'Plataformas Globais de Lojas & Checkout',
+    role: 'benchmark',
+    notes: 'Referência enterprise em arquitetura headless e catálogo omnichannel para grandes lojas.',
+  },
+  {
+    id: 'target-linear-app',
+    name: 'Linear — SaaS Speed & Dark UI',
+    url: 'https://linear.app',
+    segment: 'SaaS & Backends Corporativos',
+    role: 'benchmark',
+    notes: 'Referência global de interface dark editorial, atalhos keyboard-first e sincronização local-first.',
+  },
+  {
+    id: 'target-shadcn-ui',
+    name: 'shadcn/ui — Design System & Primitives',
+    url: 'https://ui.shadcn.com',
+    segment: 'Engenharia Web & Design Systems',
+    role: 'benchmark',
+    notes: 'Padrão aberto líder em primitivos acessíveis React + Tailwind com código copiável sem lock-in.',
+  },
 ];
 
 function createDefaultState() {
@@ -258,7 +298,7 @@ export function loadScoutState() {
     // Mesclar novos alvos de mercado padrão se ainda não constarem
     raw.targets = raw.targets || [];
     const existingIds = new Set(raw.targets.map((t) => t.id));
-    for (const defTarget of DEFAULT_TARGETS) {
+    for (const defTarget of INITIAL_TARGETS) {
       if (!existingIds.has(defTarget.id)) {
         raw.targets.push(defTarget);
       }
@@ -273,7 +313,9 @@ export function loadScoutState() {
 
 export function saveScoutState(state) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), 'utf8');
+  const tmpFile = `${STATE_FILE}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(state, null, 2), 'utf8');
+  fs.renameSync(tmpFile, STATE_FILE);
 }
 
 function appendLog(state, level, message) {
@@ -318,6 +360,82 @@ function extractTechStack(html, headers) {
 
   if (stack.length === 0) stack.push('HTML5 / Custom Stack');
   return Array.from(new Set(stack));
+}
+
+function extractDeepWebArtifacts(html, headersObj) {
+  const lower = html.toLowerCase();
+  const schemaTypes = [];
+  let jsonLdPreview = '';
+
+  const ldRegex = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let match;
+  while ((match = ldRegex.exec(html)) !== null) {
+    const rawJson = match[1].trim();
+    if (!jsonLdPreview && rawJson.length > 10) {
+      jsonLdPreview = rawJson.replace(/\s+/g, ' ').slice(0, 520);
+    }
+    try {
+      const parsed = JSON.parse(rawJson);
+      const collectTypes = (obj) => {
+        if (!obj || typeof obj !== 'object') return;
+        if (Array.isArray(obj)) {
+          obj.forEach(collectTypes);
+          return;
+        }
+        if (typeof obj['@type'] === 'string') schemaTypes.push(obj['@type']);
+        if (Array.isArray(obj['@type'])) obj['@type'].forEach((t) => schemaTypes.push(String(t)));
+        if (Array.isArray(obj['@graph'])) obj['@graph'].forEach(collectTypes);
+      };
+      collectTypes(parsed);
+    } catch {
+      const typeMatches = rawJson.matchAll(/"@type"\s*:\s*"([^"]+)"/g);
+      for (const tm of typeMatches) schemaTypes.push(tm[1]);
+    }
+  }
+
+  const securityHeadersPresent = [];
+  if (headersObj['strict-transport-security']) securityHeadersPresent.push('HSTS');
+  if (headersObj['content-security-policy']) securityHeadersPresent.push('CSP');
+  if (headersObj['x-frame-options']) securityHeadersPresent.push('X-Frame-Options');
+  if (headersObj['x-content-type-options']) securityHeadersPresent.push('X-Content-Type');
+  if (headersObj['referrer-policy']) securityHeadersPresent.push('Referrer-Policy');
+  if (headersObj['cache-control']) securityHeadersPresent.push('Cache-Control');
+
+  const extractedUtilities = [];
+  if (schemaTypes.length > 0) {
+    extractedUtilities.push(`Schema.org JSON-LD (${Array.from(new Set(schemaTypes)).slice(0, 4).join(', ')})`);
+  }
+  if (lower.includes('rel="preconnect"') || lower.includes("rel='preconnect'")) {
+    extractedUtilities.push('Resource Hint: preconnect');
+  }
+  if (lower.includes('rel="preload"') || lower.includes("rel='preload'")) {
+    extractedUtilities.push('LCP Optimization: preload');
+  }
+  if (lower.includes('fetchpriority="high"') || lower.includes('fetchpriority')) {
+    extractedUtilities.push('FetchPriority Tuning');
+  }
+  if (lower.includes('loading="lazy"')) {
+    extractedUtilities.push('Native Lazy Loading');
+  }
+  if (lower.includes('property="og:title"') || lower.includes("property='og:title'")) {
+    extractedUtilities.push('OpenGraph Social Graph');
+  }
+  if (lower.includes('manifest.json') || lower.includes('webmanifest')) {
+    extractedUtilities.push('PWA WebManifest');
+  }
+  if (lower.includes('parcel') || lower.includes('juros') || lower.includes('checkout')) {
+    extractedUtilities.push('Fluxo de Checkout / Parcelamento');
+  }
+  if (securityHeadersPresent.length >= 2) {
+    extractedUtilities.push(`Hardening HTTP (${securityHeadersPresent.slice(0, 3).join(' + ')})`);
+  }
+
+  return {
+    schemaTypes: Array.from(new Set(schemaTypes)),
+    securityHeadersPresent,
+    extractedUtilities: Array.from(new Set(extractedUtilities)),
+    jsonLdPreview,
+  };
 }
 
 function buildDomainInsights(target, audit) {
@@ -620,6 +738,7 @@ export async function inspectSingleTarget(target, aiConfig, specificProviderId =
     /\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/.test(html) || lower.includes('cnpj');
 
   const techStack = extractTechStack(html, headersObj);
+  const deepArtifacts = extractDeepWebArtifacts(html, headersObj);
 
   // Cálculo de Score (0 a 100)
   let score = 50;
@@ -627,10 +746,12 @@ export async function inspectSingleTarget(target, aiConfig, specificProviderId =
   else score -= 20;
   if (isHttps) score += 10;
   if (responseTimeMs < 900) score += 8;
-  if (hasWhatsAppLink) score += 5;
+  if (hasWhatsAppLink) score += 4;
   if (hasPixMention) score += 4;
-  if (hasLgpdBanner) score += 4;
-  if (hasCnpjInFooter) score += 4;
+  if (hasLgpdBanner) score += 3;
+  if (hasCnpjInFooter) score += 3;
+  if (deepArtifacts.schemaTypes.length > 0) score += 3;
+  if (deepArtifacts.securityHeadersPresent.length >= 2) score += 3;
   score = Math.max(15, Math.min(99, score));
 
   const audit = {
@@ -645,6 +766,10 @@ export async function inspectSingleTarget(target, aiConfig, specificProviderId =
     hasLgpdBanner,
     hasCnpjInFooter,
     techStack,
+    schemaTypes: deepArtifacts.schemaTypes,
+    securityHeadersPresent: deepArtifacts.securityHeadersPresent,
+    extractedUtilities: deepArtifacts.extractedUtilities,
+    jsonLdPreview: deepArtifacts.jsonLdPreview,
     fetchError,
   };
 
@@ -854,7 +979,38 @@ export async function fetchWebKnowledge(topic) {
           url: repo.html_url,
           snippet: `${repo.description || 'Repositório de engenharia'} (⭐ ${repo.stargazers_count} stars, stack: ${repo.language || 'TypeScript'})`,
           source: 'GitHub Open Source',
+          stars: repo.stargazers_count || 0,
+          language: repo.language || 'TypeScript',
         });
+      }
+    }
+  } catch {
+    // continua
+  }
+
+  // 3. Pesquisa em Artigos Técnicos no Dev.to (Public Articles API)
+  try {
+    const tagCandidate = query
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .find((w) => ['typescript', 'react', 'javascript', 'architecture', 'ecommerce', 'security', 'ai', 'node'].includes(w)) || 'typescript';
+    const devUrl = `https://dev.to/api/articles?tag=${encodeURIComponent(tagCandidate)}&top=30&per_page=4`;
+    const res = await fetch(devUrl, {
+      signal: AbortSignal.timeout(6000),
+      headers: { Accept: 'application/json', 'User-Agent': 'MinhaIA-AutonomousAgent/1.0' },
+    });
+    if (res.ok) {
+      const articles = await res.json();
+      for (const art of articles || []) {
+        if (art.title && art.url) {
+          results.push({
+            title: art.title,
+            url: art.url,
+            snippet: `${art.description || art.title} (${art.public_reactions_count || 0} reações · tags: ${(art.tag_list || []).slice(0, 3).join(', ')})`,
+            source: 'Dev.to Engineering',
+          });
+        }
       }
     }
   } catch {
@@ -894,31 +1050,38 @@ export async function fetchWebKnowledge(topic) {
   return results;
 }
 
-export async function synthesizeSolutionsFromWeb(topic, webItems, aiConfig, specificProviderId = null) {
+export async function synthesizeSolutionsFromWeb(
+  topic,
+  webItems,
+  aiConfig,
+  specificProviderId = null,
+  preferredKind = null
+) {
   const contextSummary = webItems
     .slice(0, 6)
     .map((w, idx) => `[Fonte ${idx + 1}] "${w.title}" (${w.source}): ${w.snippet} | Link: ${w.url}`)
     .join('\n');
 
-  const prompt = `Você é o Agente de Auto-Evolução e Pesquisa da Datechnologia.
+  const prompt = `Você é o Agente de Auto-Evolução e Pesquisa Global da Datechnologia.
 Tema pesquisado na internet: "${topic}"
 
-Fontes reais encontradas:
+Fontes reais encontradas na web (GitHub, Dev.to, HackerNews, Lojas):
 ${contextSummary}
 
-Com base nessas descobertas da internet, gere 2 a 3 soluções ou ideias de engenharia/negócio altamente práticas e aplicáveis ao ecossistema da Datechnologia (projetos de e-commerce de luxo, tattoo supply, corridas, saas, ou engenharia de IA).
+Com base nessas fontes reais da internet, extraia 2 a 3 artefatos práticos (utilidades de código, esquemas de dados/fluxo, princípios de programação ou padrões de lojas/sistemas).
 Responda EXCLUSIVAMENTE em formato JSON (um array de objetos válido), sem blocos de texto adicionais:
 [
   {
-    "title": "Título conciso da ideia/solução",
+    "title": "Título conciso da utilidade, esquema, princípio ou padrão",
+    "kind": "utility" | "schema" | "principle" | "store_pattern" | "ai_rule",
     "category": "architecture" | "ai_prompts" | "commercial" | "ux_dark" | "security",
-    "sourceTitle": "Nome da fonte ou repo de inspiração",
-    "sourceUrl": "URL de referência",
-    "problemSolved": "Qual gargalo ou limitação essa ideia resolve",
-    "solutionDraft": "Como aplicar a solução de forma prática",
-    "actionableSnippet": "// Código TypeScript, regra .mdc ou CSS demonstrando a solução",
-    "snippetLanguage": "typescript" | "markdown" | "css",
-    "applicableSegments": ["Alta Relojoaria", "Tattoo Supply", "Corridas", "SaaS"],
+    "sourceTitle": "Nome exato da fonte ou repositório encontrado acima",
+    "sourceUrl": "URL exata da fonte acima",
+    "problemSolved": "Qual gargalo ou limitação técnica/comercial resolve",
+    "solutionDraft": "Explicação prática de implementação ou princípio aplicado",
+    "actionableSnippet": "// Código TypeScript, JSON-LD Schema, regra .mdc ou blueprint prático",
+    "snippetLanguage": "typescript" | "markdown" | "css" | "json",
+    "applicableSegments": ["E-commerce & Lojas", "Sistemas SaaS", "Arquitetura Base"],
     "relevanceScore": 95
   }
 ]`;
@@ -937,45 +1100,97 @@ Responda EXCLUSIVAMENTE em formato JSON (um array de objetos válido), sem bloco
     }
   }
 
-  // Caso a IA não retorne JSON estruturado, geramos soluções enriquecidas heuristicamente com base nas fontes
+  // Fallback estruturado usando os dados reais retornados da Web (GitHub, Dev.to, HN)
   if (!Array.isArray(parsed) || parsed.length === 0) {
-    const primary = webItems[0] || {
-      title: 'Solução de Engenharia Moderna',
-      url: 'https://github.com',
-      source: 'Comunidade Web',
+    const ghItem = webItems.find((w) => w.source === 'GitHub Open Source') || webItems[0];
+    const artItem = webItems.find((w) => w.source !== 'GitHub Open Source') || webItems[1] || ghItem;
+
+    const kindResolved =
+      preferredKind ||
+      (/schema|json-ld|banco|fluxo|webhook/i.test(topic)
+        ? 'schema'
+        : /princ[ií]pio|solid|clean|pattern|arquitetura/i.test(topic)
+          ? 'principle'
+          : /loja|store|ecommerce|checkout|convers/i.test(topic)
+            ? 'store_pattern'
+            : /prompt|agents|cursor|ia|llm/i.test(topic)
+              ? 'ai_rule'
+              : 'utility');
+
+    const snippetByKind = {
+      utility: {
+        lang: 'typescript',
+        code: `// Utilidade extraída para fetch resiliente com Retry & Timeout\nexport async function fetchWithRetry<T>(url: string, retries = 2, timeoutMs = 6000): Promise<T> {\n  for (let attempt = 0; attempt <= retries; attempt++) {\n    try {\n      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });\n      if (!res.ok) throw new Error(\`HTTP \${res.status}\`);\n      return (await res.json()) as T;\n    } catch (err) {\n      if (attempt === retries) throw err;\n      await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));\n    }\n  }\n  throw new Error('Falha após retentativas');\n}`,
+        problem: 'Chamadas HTTP sem timeout nem retry travam a interface ou perdem webhooks em redes instáveis.',
+        draft: `Padrão absorvido de ${ghItem?.title || 'comunidade open-source'}: encapsular comunicação externa com AbortSignal.timeout e backoff exponencial leve.`,
+      },
+      schema: {
+        lang: 'json',
+        code: `{\n  "@context": "https://schema.org",\n  "@type": "Product",\n  "name": "Produto Referência",\n  "offers": {\n    "@type": "Offer",\n    "priceCurrency": "BRL",\n    "price": "1990.00",\n    "availability": "https://schema.org/InStock"\n  }\n}`,
+        problem: 'Lojas sem Schema.org JSON-LD estruturado perdem Rich Snippets no Google Shopping e indexação semântica.',
+        draft: `Esquema padrão extraído de grandes varejistas (${artItem?.title || 'Shopify/VTEX'}): injetar JSON-LD Product + Offer dinâmico no head de cada página de produto.`,
+      },
+      principle: {
+        lang: 'typescript',
+        code: `// Princípio: Inversão de Dependência + Early Return + Observable Store\nexport interface PaymentGateway {\n  createPixCharge(orderId: string, amountCents: number): Promise<{ qrCode: string; txId: string }>;\n}\n\nexport async function processCheckout(gateway: PaymentGateway, orderId: string, amount: number) {\n  if (amount <= 0) throw new Error('Valor inválido para checkout.'); // Early Return\n  return gateway.createPixCharge(orderId, amount);\n}`,
+        problem: 'Acoplamento direto da UI com SDKs de pagamento dificulta trocar de gateway (Asaas/Stripe) e quebra testes.',
+        draft: `Aplicação de Clean Architecture & SOLID (${ghItem?.title || 'engenharia de software'}): UI e regras de negócio dependem apenas da interface abstrata do gateway.`,
+      },
+      store_pattern: {
+        lang: 'typescript',
+        code: `// Padrão de Loja de Alta Conversão: Preload LCP + PIX Polling Idempotente\nexport function usePixStatusPolling(txId: string | null, onPaid: () => void) {\n  // Poll a cada 4000ms apenas enquanto modal PIX estiver visível (evita sobrecarga)\n  // Limpa intervalo imediatamente no unmount ou após confirmação.\n}`,
+        problem: 'Lojas lentas ou sem confirmação em tempo real do PIX perdem vendas por abandono no checkout mobile.',
+        draft: `Observado em ${artItem?.title || 'lojas líderes'}: combinar pré-carregamento da imagem principal (fetchpriority="high") com confirmação automática de pagamento.`,
+      },
+      ai_rule: {
+        lang: 'markdown',
+        code: `---\ndescription: Context Engineering & Boundaries\nglobs: "src/**/*.{ts,tsx}"\nalwaysApply: false\n---\n- ALWAYS: Tipagem estrita (tsc --noEmit 0 erros), Observable Services e Toast imperativo.\n- NEVER: Usar alert(), confirm() ou poluir UI com ícones Sparkles.`,
+        problem: 'Prompts longos causam context drift e fazem agentes gerarem código fora dos padrões consolidados.',
+        draft: `Baseado em ${ghItem?.title || 'regras modulares .mdc'}: carregar regras sob demanda por glob de arquivos.`,
+      },
     };
 
-    parsed = [
-      {
-        title: `Padrão de Resiliência & Micro-Otimização (${topic})`,
+    const chosen = snippetByKind[kindResolved] || snippetByKind.utility;
+    parsed = [];
+
+    if (ghItem) {
+      parsed.push({
+        title: `${ghItem.title} — Referência Extraída (${topic.split(',')[0].trim()})`,
+        kind: kindResolved,
+        category: kindResolved === 'ai_rule' ? 'ai_prompts' : kindResolved === 'store_pattern' ? 'commercial' : 'architecture',
+        sourceTitle: `${ghItem.title} (${ghItem.source})`,
+        sourceUrl: ghItem.url,
+        problemSolved: chosen.problem,
+        solutionDraft: `${ghItem.snippet}. ${chosen.draft}`,
+        actionableSnippet: chosen.code,
+        snippetLanguage: chosen.lang,
+        applicableSegments: ['E-commerce & Lojas', 'Sistemas SaaS', 'Arquitetura Base'],
+        relevanceScore: 95,
+      });
+    }
+
+    if (artItem && artItem.url !== ghItem?.url) {
+      parsed.push({
+        title: `${artItem.title.slice(0, 68)}`,
+        kind: kindResolved === 'utility' ? 'principle' : kindResolved,
         category: 'architecture',
-        sourceTitle: primary.title,
-        sourceUrl: primary.url,
-        problemSolved: 'Prevenção de gargalos de rede, concorrência e desperdício de tokens em chamadas assíncronas.',
-        solutionDraft: 'Estruturar store observável com fila de requisições idempotentes e timeout defensivo de 6 segundos.',
-        actionableSnippet: `export class ResilientStore<T> {\n  private abortCtrl: AbortController | null = null;\n  async fetchWithTimeout(url: string, ms = 6000): Promise<T> {\n    this.abortCtrl?.abort();\n    this.abortCtrl = new AbortController();\n    const res = await fetch(url, { signal: this.abortCtrl.signal });\n    return res.json() as Promise<T>;\n  }\n}`,
+        sourceTitle: `${artItem.source}`,
+        sourceUrl: artItem.url,
+        problemSolved: `Lacuna de padronização ou performance identificada em: ${artItem.title}`,
+        solutionDraft: `${artItem.snippet}`,
+        actionableSnippet: snippetByKind.principle.code,
         snippetLanguage: 'typescript',
-        applicableSegments: ['SaaS & Backends', 'Alta Relojoaria', 'Tattoo Supply'],
-        relevanceScore: 94,
-      },
-      {
-        title: `Governança de IA: Anti-Drift & Regras de Contexto (${topic})`,
-        category: 'ai_prompts',
-        sourceTitle: 'Anthropic & Cursor Best Practices',
-        sourceUrl: 'https://github.com/awesome-cursorrules',
-        problemSolved: 'IAs desobedecendo regras de design system e criando código prolixo fora do padrão da Datechnologia.',
-        solutionDraft: 'Isolar instruções em arquivos modulares .mdc com delimitação Always / Ask / Never e limite de 120 linhas.',
-        actionableSnippet: `---\ndescription: Regras Estritas de UI\nglobs: "src/components/**/*.tsx"\nalwaysApply: false\n---\n# Regras UI Datechnologia\n- ALWAYS: Paleta Dark Luxury (#08090c, #c59b27).\n- NEVER: Sparkles ✨, badges neon ou alert() nativo.`,
-        snippetLanguage: 'markdown',
-        applicableSegments: ['Engenharia de IA', 'Novos Projetos'],
-        relevanceScore: 97,
-      },
-    ];
+        applicableSegments: ['Projetos Web', 'Engenharia de Software'],
+        relevanceScore: 91,
+      });
+    }
   }
 
+  const validKinds = ['utility', 'schema', 'principle', 'store_pattern', 'ai_rule'];
   const solutions = parsed.map((item, idx) => ({
     id: `sol-${Date.now()}-${idx}-${Math.floor(Math.random() * 1000)}`,
     title: item.title || `Solução de ${topic}`,
+    kind: validKinds.includes(item.kind) ? item.kind : preferredKind || 'utility',
     category: ['architecture', 'ai_prompts', 'commercial', 'ux_dark', 'security'].includes(item.category)
       ? item.category
       : 'architecture',
@@ -995,46 +1210,37 @@ Responda EXCLUSIVAMENTE em formato JSON (um array de objetos válido), sem bloco
   return solutions;
 }
 
-export async function runAutoResearchCycle(topic = null, specificProviderId = null) {
-  const state = loadScoutState();
-  const searchTopic = (topic || state.selfEvolution?.activeTopic || 'Padrões de Engenharia Web, IA & E-commerce 2026').trim();
-
-  appendLog(
-    state,
-    'info',
-    `Iniciando Pesquisa na Web para Auto-Evolução do Agente sobre: "${searchTopic}"${specificProviderId ? ` via ${specificProviderId}` : ''}...`
-  );
-  saveScoutState(state);
-
-  const webItems = await fetchWebKnowledge(searchTopic);
-  const solutions = await synthesizeSolutionsFromWeb(searchTopic, webItems, state.aiConfig, specificProviderId);
-
+function mergeSolutionsIntoState(state, solutions) {
   state.selfEvolution = state.selfEvolution || {
     autoResearchEnabled: true,
     lastResearchAt: null,
     totalSolutionsLearned: 0,
-    activeTopic: searchTopic,
+    activeTopic: 'Varredura Global da Internet',
     learnedSolutions: [],
   };
 
-  state.selfEvolution.activeTopic = searchTopic;
+  const existingUrls = new Set(
+    (state.selfEvolution.learnedSolutions || []).map((s) => `${s.sourceUrl}::${s.kind || 'utility'}`)
+  );
+  const fresh = solutions.filter((s) => !existingUrls.has(`${s.sourceUrl}::${s.kind || 'utility'}`));
+  const toStore = fresh.length > 0 ? fresh : solutions;
+
   state.selfEvolution.lastResearchAt = new Date().toISOString();
-  state.selfEvolution.learnedSolutions = [...solutions, ...(state.selfEvolution.learnedSolutions || [])].slice(0, 50);
+  state.selfEvolution.learnedSolutions = [...toStore, ...(state.selfEvolution.learnedSolutions || [])].slice(0, 80);
   state.selfEvolution.totalSolutionsLearned = state.selfEvolution.learnedSolutions.length;
 
-  // Injetar cada solução aprendida como neurônio no Córtex Neural
   const currentNeurons = state.discoveredNeurons || [];
-  for (const sol of solutions) {
+  for (const sol of toStore) {
     const neuronId = `neuron-${sol.id}`;
     if (!currentNeurons.some((n) => n.id === neuronId)) {
       currentNeurons.unshift({
         id: neuronId,
-        label: `Solução: ${sol.title}`,
+        label: sol.title,
         category: sol.category === 'ai_prompts' || sol.category === 'security' ? 'governance' : 'architecture',
-        subtitle: `${sol.category.toUpperCase()} · Score ${sol.relevanceScore}/100 · ${sol.providerUsed}`,
-        description: `Gargalo resolvido: ${sol.problemSolved} | Solução: ${sol.solutionDraft} (Fonte: ${sol.sourceTitle})`,
+        subtitle: `${(sol.kind || 'utility').toUpperCase()} · Score ${sol.relevanceScore}/100 · ${sol.sourceTitle}`,
+        description: `Gargalo: ${sol.problemSolved} | Solução: ${sol.solutionDraft}`,
         weight: Math.round(sol.relevanceScore / 10),
-        tags: [sol.category, 'Auto-Evolução', 'Web Research', ...sol.applicableSegments.slice(0, 1)],
+        tags: [sol.kind || 'utility', sol.category, 'Web Research', ...sol.applicableSegments.slice(0, 1)],
         sourcePaths: [sol.sourceUrl],
         codeSnippet: sol.actionableSnippet,
         snippetLanguage: sol.snippetLanguage,
@@ -1043,16 +1249,99 @@ export async function runAutoResearchCycle(topic = null, specificProviderId = nu
       });
     }
   }
-  state.discoveredNeurons = currentNeurons;
+  state.discoveredNeurons = currentNeurons.slice(0, 120);
+  return toStore;
+}
+
+export async function runAutoResearchCycle(topic = null, specificProviderId = null) {
+  const state = loadScoutState();
+  const searchTopic = (topic || state.selfEvolution?.activeTopic || 'Padrões de Engenharia Web, IA & E-commerce 2026').trim();
+
+  appendLog(
+    state,
+    'info',
+    `Pesquisando na internet sobre "${searchTopic}"${specificProviderId ? ` via ${specificProviderId}` : ''}...`
+  );
+  saveScoutState(state);
+
+  const webItems = await fetchWebKnowledge(searchTopic);
+  const solutions = await synthesizeSolutionsFromWeb(searchTopic, webItems, state.aiConfig, specificProviderId);
+
+  state.selfEvolution = state.selfEvolution || {};
+  state.selfEvolution.activeTopic = searchTopic;
+  const added = mergeSolutionsIntoState(state, solutions);
 
   appendLog(
     state,
     'success',
-    `Auto-Evolução concluída: ${solutions.length} novas soluções e ideias extraídas da web sobre "${searchTopic}" e sincronizadas ao Córtex!`
+    `Pesquisa concluída: ${added.length} utilidades/esquemas/princípios extraídos de "${searchTopic}" e enviados ao Córtex!`
   );
   saveScoutState(state);
 
-  return { solutions, state };
+  return { solutions: added, state };
+}
+
+export async function runInternetWideDiscovery(specificProviderId = null) {
+  const state = loadScoutState();
+  appendLog(
+    state,
+    'info',
+    `Iniciando Varredura Global pela Internet (Utilidades, Esquemas, Princípios e Lojas)${specificProviderId ? ` via ${specificProviderId}` : ''}...`
+  );
+  saveScoutState(state);
+
+  const tracks = [
+    { topic: 'typescript react utility hooks validation', kind: 'utility' },
+    { topic: 'ecommerce json-ld schema webhook idempotency', kind: 'schema' },
+    { topic: 'clean architecture solid design patterns typescript', kind: 'principle' },
+    { topic: 'shopify vtex checkout conversion core web vitals', kind: 'store_pattern' },
+  ];
+
+  const allDiscovered = [];
+  for (const track of tracks) {
+    const webItems = await fetchWebKnowledge(track.topic);
+    const synthesized = await synthesizeSolutionsFromWeb(
+      track.topic,
+      webItems,
+      state.aiConfig,
+      specificProviderId,
+      track.kind
+    );
+    allDiscovered.push(...synthesized);
+  }
+
+  // Também inclui padrões extraídos de schemas reais dos relatórios de lojas/sistemas já auditados
+  for (const rep of (state.reports || []).slice(0, 4)) {
+    if (rep.audit?.schemaTypes?.length > 0 && rep.audit.jsonLdPreview) {
+      allDiscovered.push({
+        id: `sol-schema-${rep.targetId}-${Date.now()}`,
+        title: `Esquema JSON-LD Real: ${rep.targetName}`,
+        kind: 'schema',
+        category: 'commercial',
+        sourceTitle: rep.targetName,
+        sourceUrl: rep.targetUrl,
+        problemSolved: 'Falta de dados estruturados Schema.org reais em lojas e sistemas web.',
+        solutionDraft: `Tipos extraídos diretamente de ${rep.targetUrl}: ${rep.audit.schemaTypes.join(', ')}.`,
+        actionableSnippet: rep.audit.jsonLdPreview,
+        snippetLanguage: 'json',
+        applicableSegments: [rep.segment],
+        relevanceScore: Math.max(85, rep.score),
+        discoveredAt: new Date().toISOString(),
+        providerUsed: rep.providerUsed || 'Web Extractor',
+        incorporatedIntoCortex: true,
+      });
+    }
+  }
+
+  const added = mergeSolutionsIntoState(state, allDiscovered);
+  appendLog(
+    state,
+    'success',
+    `Varredura Global concluída: ${added.length} novos itens (utilidades, esquemas, princípios e padrões de lojas) populados no Córtex Neural!`
+  );
+  saveScoutState(state);
+
+  return { solutions: added, state };
 }
 
 export async function incorporateSolutionIntoCortex(solutionId) {
