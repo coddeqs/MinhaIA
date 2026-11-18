@@ -250,10 +250,14 @@ export async function handleApiRequest(req, res) {
         typeof body.providerId === 'string' && body.providerId.trim()
           ? body.providerId.trim()
           : null;
+      const model =
+        typeof body.model === 'string' && body.model.trim() ? body.model.trim() : null;
       if (body.includeSites !== false) {
-        await runFullScoutCycle('varredura-global-lojas-sistemas', providerId);
+        await runFullScoutCycle('varredura-global-lojas-sistemas', providerId, {
+          skipAiPerTarget: true,
+        });
       }
-      const { solutions, state } = await runInternetWideDiscovery(providerId);
+      const { solutions, state } = await runInternetWideDiscovery(providerId, model);
       sendJson(res, 200, { ok: true, solutions, state });
     } catch (err) {
       sendJson(res, 500, {

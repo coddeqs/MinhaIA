@@ -144,6 +144,30 @@ const KIND_LABELS: Record<KnowledgeKind, string> = {
   ai_rule: 'Regra de IA',
 };
 
+const PROVIDER_MODEL_PRESETS: Record<string, string[]> = {
+  gemini: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+  openai: ['gpt-4o-mini', 'gpt-4o', 'o3-mini'],
+  anthropic: ['claude-3-7-sonnet-latest', 'claude-3-5-haiku-latest'],
+  groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'deepseek-r1-distill-llama-70b'],
+  openrouter: ['google/gemini-2.5-flash', 'anthropic/claude-3.7-sonnet', 'openai/gpt-4o-mini'],
+  ollama: ['qwen2.5-coder:7b', 'qwen2.5-coder:14b'],
+};
+
+function getModelsForProvider(
+  providerId: string,
+  providers: AiProviderConfig[],
+  ollamaRuntime: OllamaRuntimeStatus | null
+): string[] {
+  if (providerId === 'auto-rotate') return ['Rotação Multi-IA'];
+  if (providerId === 'ollama') {
+    const installed = ollamaRuntime?.models || [];
+    return installed.length > 0 ? installed : PROVIDER_MODEL_PRESETS.ollama;
+  }
+  const configured = providers.find((p) => p.id === providerId)?.model;
+  const presets = PROVIDER_MODEL_PRESETS[providerId] || [];
+  return Array.from(new Set([configured, ...presets].filter((x): x is string => Boolean(x))));
+}
+
 export function AutonomousAgentView() {
   const [subView, setSubView] = useState<'scout' | 'auto-research' | 'audit' | 'ai-hub'>('scout');
   const [serverState, setServerState] = useState<ScoutServerState>(FALLBACK_STATE);
@@ -349,7 +373,7 @@ export function AutonomousAgentView() {
           input: evalInput,
           focus: evalFocus,
           providerId: evalProviderId,
-          model: evalProviderId === 'ollama' ? evalModel : undefined,
+          model: evalModel,
         }),
       });
       const data = (await res.json()) as {
@@ -1422,20 +1446,36 @@ export function AutonomousAgentView() {
                   htmlFor="select-mining-provider"
                   className="block text-[10px] font-mono uppercase text-zinc-400 mb-1"
                 >
-                  Motor de Mineração
+                  Motor de Mineração (Qual IA)
                 </label>
                 <select
                   id="select-mining-provider"
                   data-ref="mining-provider-select"
                   value={serverState.mining?.providerId || 'ollama'}
-                  onChange={(e) => void handleUpdateMining({ providerId: e.target.value })}
+                  onChange={(e) => {
+                    const nextProv = e.target.value;
+                    const validModels = getModelsForProvider(nextProv, editableProviders, ollamaRuntime);
+                    void handleUpdateMining({
+                      providerId: nextProv,
+                      model: validModels[0],
+                    });
+                  }}
                   className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
                 >
-                  {editableProviders.map((prov) => (
-                    <option key={prov.id} value={prov.id} className="bg-[#08090c] text-white">
-                      {prov.name}
-                    </option>
-                  ))}
+                  <option value="auto-rotate" className="bg-[#08090c] text-[#d4af37]">
+                    Rotação Multi-IA (Alternar IAs Prontas)
+                  </option>
+                  {editableProviders.map((prov) => {
+                    const isReady =
+                      prov.id === 'ollama'
+                        ? Boolean(ollamaRuntime?.installed || ollamaRuntime?.running)
+                        : Boolean(prov.apiKey?.trim());
+                    return (
+                      <option key={prov.id} value={prov.id} className="bg-[#08090c] text-white">
+                        {prov.name} {isReady ? '· Pronta' : '· Sem Chave'}
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
 
@@ -1444,18 +1484,25 @@ export function AutonomousAgentView() {
                   htmlFor="select-mining-model"
                   className="block text-[10px] font-mono uppercase text-zinc-400 mb-1"
                 >
-                  Modelo Local (Ollama)
+                  Modelo da IA Selecionada
                 </label>
                 <select
                   id="select-mining-model"
                   data-ref="mining-model-select"
-                  value={serverState.mining?.model || 'qwen2.5-coder:7b'}
+                  disabled={(serverState.mining?.providerId || 'ollama') === 'auto-rotate'}
+                  value={(() => {
+                    const pId = serverState.mining?.providerId || 'ollama';
+                    const opts = getModelsForProvider(pId, editableProviders, ollamaRuntime);
+                    const curr = serverState.mining?.model || '';
+                    return opts.includes(curr) ? curr : opts[0];
+                  })()}
                   onChange={(e) => void handleUpdateMining({ model: e.target.value })}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none disabled:opacity-50"
                 >
-                  {(ollamaRuntime?.models?.length
-                    ? ollamaRuntime.models
-                    : ['qwen2.5-coder:7b', 'qwen2.5-coder:14b']
+                  {getModelsForProvider(
+                    serverState.mining?.providerId || 'ollama',
+                    editableProviders,
+                    ollamaRuntime
                   ).map((m) => (
                     <option key={m} value={m} className="bg-[#08090c] text-white">
                       {m}
@@ -2034,7 +2081,16 @@ export function AutonomousAgentView() {
                   id="select-eval-provider"
                   data-ref="eval-provider-select"
                   value={evalProviderId}
-                  onChange={(e) => setEvalProviderId(e.target.value)}
+                  onChange={(e) => {
+                    const nextProv = e.target.value;
+                    setEvalProviderId(nextProv);
+                    const opts = getModelsForProvider(nextProv, editableProviders, ollamaRuntime);
+                    setEvalModel(
+                      nextProv === 'ollama'
+                        ? opts.find((m) => m.includes('14b')) || opts[0]
+                        : opts[0]
+                    );
+                  }}
                   className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
                 >
                   {editableProviders.map((prov) => (
@@ -2050,20 +2106,19 @@ export function AutonomousAgentView() {
                   htmlFor="select-eval-model"
                   className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-1"
                 >
-                  Modelo (Ollama)
+                  Modelo Auditor
                 </label>
                 <select
                   id="select-eval-model"
                   data-ref="eval-model-select"
-                  disabled={evalProviderId !== 'ollama'}
-                  value={evalModel}
+                  value={(() => {
+                    const opts = getModelsForProvider(evalProviderId, editableProviders, ollamaRuntime);
+                    return opts.includes(evalModel) ? evalModel : opts[0];
+                  })()}
                   onChange={(e) => setEvalModel(e.target.value)}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none disabled:opacity-40"
+                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
                 >
-                  {(ollamaRuntime?.models?.length
-                    ? ollamaRuntime.models
-                    : ['qwen2.5-coder:14b', 'qwen2.5-coder:7b']
-                  ).map((m) => (
+                  {getModelsForProvider(evalProviderId, editableProviders, ollamaRuntime).map((m) => (
                     <option key={m} value={m} className="bg-[#08090c] text-white">
                       {m}
                     </option>

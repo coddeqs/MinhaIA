@@ -2,10 +2,10 @@
   "scheduler": {
     "enabled": true,
     "intervalMinutes": 60,
-    "lastRunAt": "2026-11-18T01:03:05.777Z",
-    "nextRunAt": "2026-11-18T02:03:05.777Z",
+    "lastRunAt": "2026-11-18T01:32:41.922Z",
+    "nextRunAt": "2026-11-18T02:32:41.922Z",
     "isRunning": false,
-    "totalScansCompleted": 3,
+    "totalScansCompleted": 4,
     "lastProviderUsed": "gemini"
   },
   "aiConfig": {
@@ -221,12 +221,12 @@
       "targetUrl": "https://iv-relojoalheria.onrender.com",
       "segment": "Alta Relojoaria & Luxury E-commerce",
       "role": "own_system",
-      "scannedAt": "2026-11-18T01:18:02.013Z",
+      "scannedAt": "2026-11-18T01:32:39.410Z",
       "score": 97,
-      "providerUsed": "Ollama Local (qwen2.5-coder:7b)",
+      "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 343,
+        "responseTimeMs": 491,
         "isHttps": true,
         "pageTitle": "IV Relojoaria | Relógios Que Acompanham o Seu Tempo",
         "metaDescription": "Compre relógios originais Seiko, Bulova, Citizen e Tissot na IV Relojoaria. Ganhe 10% OFF no pagamento à vista e parcele em até 10x sem juros com frete para todo o Brasil.",
@@ -261,7 +261,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (343ms).",
+          "Excelente tempo de resposta (491ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Identificação empresarial (CNPJ) localizada no corpo da página (Decreto 7.962/2013)."
@@ -275,15 +275,15 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 343ms via stack [Cloudflare CDN, Render Cloud, React / SPA, Google Tag Manager, Node.js / Express]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 491ms via stack [Cloudflare CDN, Render Cloud, React / SPA, Google Tag Manager, Node.js / Express]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Ticket elevado exige canal consultivo no WhatsApp e destaque para PIX com 5% a 10% de desconto à vista. Proposta comercial estruturada em módulos claros com prazo garantido de 7 a 10 dias úteis e 5 dias corridos de homologação.",
         "compliance": "Atenção: Adicionar CookieBanner LGPD essencial no rodapé (Lei nº 13.709/2018). Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Certificado documental de autenticidade (Swiss Made/COSC) e apólice de carga averbada (Melhor Envio com seguro). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Direção visual Dark Luxury Realism: fundo Obsidian (#08090c), superfícies elevadas #0e1017 e acento Royal Gold (#c59b27). Tipografia Cinzel uppercase com tracking 0.15em para títulos nobres e Plus Jakarta Sans para corpo. Proibição irrevogável de vícios de IA (zero estrelinhas Sparkles ou pílulas neon genéricas)."
       },
       "aiAnalysis": {
-        "usedAi": true,
-        "providerName": "Ollama Local (qwen2.5-coder:7b)",
-        "summary": "O IV Relojoaria Oficial demonstra uma boa estrutura e performance, com tempo de resposta eficiente e conexão HTTPS ativa. No entanto, a falta de aviso de cookies/LGPD no HTML inicial é um ponto a ser considerado para melhorias de conformidade legal. A Datechnologia pode absorver o padrão de implementação de cookies/LGPD e propor a adição deste elemento para garantir a conformidade e a confiança dos usuários. Além disso, a Datechnologia pode oferecer soluções de otimização de SEO e marketing de conteúdo para aprimorar ainda mais a presença online do IV Relojoaria."
+        "usedAi": false,
+        "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"IV Relojoaria Oficial (Produção)\" (Alta Relojoaria & Luxury E-commerce) respondeu em 491ms com stack [Cloudflare CDN, Render Cloud, React / SPA, Google Tag Manager, Node.js / Express]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: Aviso de cookies/LGPD não detectado no HTML inicial."
       }
     },
     {
@@ -293,12 +293,12 @@
       "targetUrl": "https://www.caminitotattoosupply.com.br",
       "segment": "Tattoo Supply & Biossegurança ANVISA",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:02:59.366Z",
+      "scannedAt": "2026-11-18T01:32:39.583Z",
       "score": 99,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 331,
+        "responseTimeMs": 638,
         "isHttps": true,
         "pageTitle": "Caminito Tattoo Suply",
         "metaDescription": "",
@@ -332,7 +332,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (331ms).",
+          "Excelente tempo de resposta (638ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD).",
@@ -347,7 +347,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 331ms via stack [Cloudflare CDN, WordPress, WooCommerce, jQuery, PHP]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 638ms via stack [Cloudflare CDN, WordPress, WooCommerce, jQuery, PHP]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Distribuição B2B: catálogo com proteção noindex para preservar a tabela de profissionais e compras em escala com frete unificado e fechamento assistido.",
         "compliance": "Consentimento LGPD ativo no DOM. Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Obrigatoriedade de registro ANVISA/MS para cada pigmento e laudo de esterilização de cartuchos descartáveis. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Direção visual Dark Luxury Realism: fundo Obsidian (#08090c), superfícies elevadas #0e1017 e acento Royal Gold (#c59b27). Tipografia Cinzel uppercase com tracking 0.15em para títulos nobres e Plus Jakarta Sans para corpo. Proibição irrevogável de vícios de IA (zero estrelinhas Sparkles ou pílulas neon genéricas)."
@@ -355,7 +355,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Caminito Tattoo Supply\" (Tattoo Supply & Biossegurança ANVISA) respondeu em 331ms com stack [Cloudflare CDN, WordPress, WooCommerce, jQuery, PHP]. Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Caminito Tattoo Supply\" (Tattoo Supply & Biossegurança ANVISA) respondeu em 638ms com stack [Cloudflare CDN, WordPress, WooCommerce, jQuery, PHP]. Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4."
       }
     },
     {
@@ -365,12 +365,12 @@
       "targetUrl": "https://www.electricink.com.br",
       "segment": "Tattoo Supply & Biossegurança ANVISA",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:02:59.627Z",
+      "scannedAt": "2026-11-18T01:32:39.403Z",
       "score": 99,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 181,
+        "responseTimeMs": 369,
         "isHttps": true,
         "pageTitle": "✔ Electric Ink | A maior indústria de materiais para tatuagem no Brasil",
         "metaDescription": "Todos os materiais de tattoo para o seu trabalho com qualidade e garantia de fábrica.",
@@ -409,7 +409,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (181ms).",
+          "Excelente tempo de resposta (369ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD).",
@@ -422,7 +422,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 181ms via stack [React / SPA, VTEX, Google Tag Manager, Meta Pixel]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 369ms via stack [React / SPA, VTEX, Google Tag Manager, Meta Pixel]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Distribuição B2B: catálogo com proteção noindex para preservar a tabela de profissionais e compras em escala com frete unificado e fechamento assistido.",
         "compliance": "Consentimento LGPD ativo no DOM. Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Obrigatoriedade de registro ANVISA/MS para cada pigmento e laudo de esterilização de cartuchos descartáveis. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Direção visual Dark Luxury Realism: fundo Obsidian (#08090c), superfícies elevadas #0e1017 e acento Royal Gold (#c59b27). Tipografia Cinzel uppercase com tracking 0.15em para títulos nobres e Plus Jakarta Sans para corpo. Proibição irrevogável de vícios de IA (zero estrelinhas Sparkles ou pílulas neon genéricas)."
@@ -430,7 +430,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Electric Ink Store Brasil\" (Tattoo Supply & Biossegurança ANVISA) respondeu em 181ms com stack [React / SPA, VTEX, Google Tag Manager, Meta Pixel]. Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). Conformidade técnica e legal sólida."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Electric Ink Store Brasil\" (Tattoo Supply & Biossegurança ANVISA) respondeu em 369ms com stack [React / SPA, VTEX, Google Tag Manager, Meta Pixel]. Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). Conformidade técnica e legal sólida."
       }
     },
     {
@@ -440,12 +440,12 @@
       "targetUrl": "https://www.ticketsports.com.br",
       "segment": "Gestão de Corridas & Inscrições Esportivas",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:02:59.929Z",
+      "scannedAt": "2026-11-18T01:32:39.439Z",
       "score": 96,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 299,
+        "responseTimeMs": 501,
         "isHttps": true,
         "pageTitle": "Ticket Sports",
         "metaDescription": "Calendario de eventos esportivos e inscricoes online.",
@@ -481,7 +481,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (299ms).",
+          "Excelente tempo de resposta (501ms).",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD).",
           "Identificação empresarial (CNPJ) localizada no corpo da página (Decreto 7.962/2013)."
@@ -495,7 +495,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 299ms via stack [Cloudflare CDN, Vercel, Next.js]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 501ms via stack [Cloudflare CDN, Vercel, Next.js]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Conversão guiada por lotes promocionais regressivos, compras em grupo para assessorias esportivas e confirmação instantânea de inscrição via PIX com QR Code dinâmico.",
         "compliance": "Consentimento LGPD ativo no DOM. Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Layout atlético e responsivo, dados numéricos e distâncias em font-mono, Header Smart Scroll (oculta na rolagem para baixo e revela ao subir) e botões rápidos de inscrição com id/data-ref."
@@ -503,7 +503,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Ticket Sports Brasil\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 299ms com stack [Cloudflare CDN, Vercel, Next.js]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Ticket Sports Brasil\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 501ms com stack [Cloudflare CDN, Vercel, Next.js]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
       }
     },
     {
@@ -513,12 +513,12 @@
       "targetUrl": "https://www.atletis.com.br",
       "segment": "Gestão de Corridas & Inscrições Esportivas",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:00.469Z",
+      "scannedAt": "2026-11-18T01:32:39.968Z",
       "score": 94,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 538,
+        "responseTimeMs": 563,
         "isHttps": true,
         "pageTitle": "Atletis - Onde os eventos esportivos acontecem",
         "metaDescription": "Plataforma online para organizadores de eventos esportivos e atletas. Crie sua competição ou encontre a sua próxima prova.",
@@ -549,7 +549,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (538ms).",
+          "Excelente tempo de resposta (563ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD)."
@@ -564,7 +564,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 538ms via stack [Cloudflare CDN, jQuery, Google Tag Manager]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 563ms via stack [Cloudflare CDN, jQuery, Google Tag Manager]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Conversão guiada por lotes promocionais regressivos, compras em grupo para assessorias esportivas e confirmação instantânea de inscrição via PIX com QR Code dinâmico.",
         "compliance": "Consentimento LGPD ativo no DOM. Exigência legal: exibir CNPJ, razão social e canais oficiais visíveis no rodapé. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Layout atlético e responsivo, dados numéricos e distâncias em font-mono, Header Smart Scroll (oculta na rolagem para baixo e revela ao subir) e botões rápidos de inscrição com id/data-ref."
@@ -572,7 +572,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Atletis — Gestão de Competições\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 538ms com stack [Cloudflare CDN, jQuery, Google Tag Manager]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: CNPJ não visível em texto plano no HTML inicial (verificar Decreto do E-commerce)."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Atletis — Gestão de Competições\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 563ms com stack [Cloudflare CDN, jQuery, Google Tag Manager]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: CNPJ não visível em texto plano no HTML inicial (verificar Decreto do E-commerce)."
       }
     },
     {
@@ -582,12 +582,12 @@
       "targetUrl": "https://www.centraldacorrida.com.br",
       "segment": "Gestão de Corridas & Inscrições Esportivas",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:01.589Z",
+      "scannedAt": "2026-11-18T01:32:40.633Z",
       "score": 78,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 1119,
+        "responseTimeMs": 1222,
         "isHttps": true,
         "pageTitle": "Central da Corrida",
         "metaDescription": "Encontre tudo sobre corridas na Central da Corrida: os melhores eventos, dicas de treinamento e muita tecnologia. Explore o universo das corridas de forma completa e personalizada.",
@@ -634,7 +634,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 1119ms via stack [Cloudflare CDN, jQuery, Google Tag Manager, Node.js / Express]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 1222ms via stack [Cloudflare CDN, jQuery, Google Tag Manager, Node.js / Express]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Conversão guiada por lotes promocionais regressivos, compras em grupo para assessorias esportivas e confirmação instantânea de inscrição via PIX com QR Code dinâmico.",
         "compliance": "Atenção: Adicionar CookieBanner LGPD essencial no rodapé (Lei nº 13.709/2018). Exigência legal: exibir CNPJ, razão social e canais oficiais visíveis no rodapé. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Layout atlético e responsivo, dados numéricos e distâncias em font-mono, Header Smart Scroll (oculta na rolagem para baixo e revela ao subir) e botões rápidos de inscrição com id/data-ref."
@@ -642,7 +642,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Central da Corrida\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 1119ms com stack [Cloudflare CDN, jQuery, Google Tag Manager, Node.js / Express]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Central da Corrida\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 1222ms com stack [Cloudflare CDN, jQuery, Google Tag Manager, Node.js / Express]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
       }
     },
     {
@@ -652,12 +652,12 @@
       "targetUrl": "https://www.etiquetaunica.com.br",
       "segment": "Alta Relojoaria & Luxury E-commerce",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:01.722Z",
+      "scannedAt": "2026-11-18T01:32:39.697Z",
       "score": 99,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 112,
+        "responseTimeMs": 244,
         "isHttps": true,
         "pageTitle": "Etiqueta Única | Brechó Online de Luxo | Bolsas, Roupas, Sapatos Originais",
         "metaDescription": "Etiqueta Única é o Brechó Online de Luxo onde você encontra produtos das melhores marcas com preços incríveis ✓ Certificado de Autenticidade garante sua peça Original ✓ Aproveite Agora o Pagamento Facilitado em até 10X S",
@@ -697,7 +697,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (112ms).",
+          "Excelente tempo de resposta (244ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD).",
@@ -712,7 +712,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 112ms via stack [WordPress, jQuery, Google Tag Manager, Meta Pixel, PHP]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 244ms via stack [WordPress, jQuery, Google Tag Manager, Meta Pixel, PHP]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Ticket elevado exige canal consultivo no WhatsApp e destaque para PIX com 5% a 10% de desconto à vista. Proposta comercial estruturada em módulos claros com prazo garantido de 7 a 10 dias úteis e 5 dias corridos de homologação.",
         "compliance": "Consentimento LGPD ativo no DOM. Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Certificado documental de autenticidade (Swiss Made/COSC) e apólice de carga averbada (Melhor Envio com seguro). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Direção visual Dark Luxury Realism: fundo Obsidian (#08090c), superfícies elevadas #0e1017 e acento Royal Gold (#c59b27). Tipografia Cinzel uppercase com tracking 0.15em para títulos nobres e Plus Jakarta Sans para corpo. Proibição irrevogável de vícios de IA (zero estrelinhas Sparkles ou pílulas neon genéricas)."
@@ -720,7 +720,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Etiqueta Única (Relógios Certificados)\" (Alta Relojoaria & Luxury E-commerce) respondeu em 112ms com stack [WordPress, jQuery, Google Tag Manager, Meta Pixel, PHP]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Etiqueta Única (Relógios Certificados)\" (Alta Relojoaria & Luxury E-commerce) respondeu em 244ms com stack [WordPress, jQuery, Google Tag Manager, Meta Pixel, PHP]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4."
       }
     },
     {
@@ -730,12 +730,12 @@
       "targetUrl": "https://www.vivara.com.br",
       "segment": "Alta Relojoaria & Luxury E-commerce",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:01.858Z",
+      "scannedAt": "2026-11-18T01:32:39.797Z",
       "score": 97,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 127,
+        "responseTimeMs": 206,
         "isHttps": true,
         "pageTitle": "Joias, Anéis, Alianças e Relógios | Vivara Oficial",
         "metaDescription": "Encontre presentes inesquecíveis na Vivara. Compre alianças, anéis, colares, brincos, pulseiras e pingentes. Aproveite frete grátis em todas as compras acima de R$ 699.",
@@ -770,7 +770,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (127ms).",
+          "Excelente tempo de resposta (206ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD)."
@@ -784,7 +784,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 127ms via stack [Next.js, VTEX]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 206ms via stack [Next.js, VTEX]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Ticket elevado exige canal consultivo no WhatsApp e destaque para PIX com 5% a 10% de desconto à vista. Proposta comercial estruturada em módulos claros com prazo garantido de 7 a 10 dias úteis e 5 dias corridos de homologação.",
         "compliance": "Consentimento LGPD ativo no DOM. Exigência legal: exibir CNPJ, razão social e canais oficiais visíveis no rodapé. Certificado documental de autenticidade (Swiss Made/COSC) e apólice de carga averbada (Melhor Envio com seguro). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Direção visual Dark Luxury Realism: fundo Obsidian (#08090c), superfícies elevadas #0e1017 e acento Royal Gold (#c59b27). Tipografia Cinzel uppercase com tracking 0.15em para títulos nobres e Plus Jakarta Sans para corpo. Proibição irrevogável de vícios de IA (zero estrelinhas Sparkles ou pílulas neon genéricas)."
@@ -792,7 +792,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Vivara — Alta Joalheria & Relógios\" (Alta Relojoaria & Luxury E-commerce) respondeu em 127ms com stack [Next.js, VTEX]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: CNPJ não visível em texto plano no HTML inicial (verificar Decreto do E-commerce)."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Vivara — Alta Joalheria & Relógios\" (Alta Relojoaria & Luxury E-commerce) respondeu em 206ms com stack [Next.js, VTEX]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: CNPJ não visível em texto plano no HTML inicial (verificar Decreto do E-commerce)."
       }
     },
     {
@@ -802,12 +802,12 @@
       "targetUrl": "https://moodle.org",
       "segment": "Educação Corporativa & LMS CCO",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:01.983Z",
+      "scannedAt": "2026-11-18T01:32:40.103Z",
       "score": 54,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 403,
-        "responseTimeMs": 123,
+        "responseTimeMs": 404,
         "isHttps": true,
         "pageTitle": "Moodle challenge",
         "metaDescription": "",
@@ -835,7 +835,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (123ms).",
+          "Excelente tempo de resposta (404ms).",
           "Conformidade com aviso de privacidade/cookies (LGPD)."
         ],
         "gaps": [
@@ -847,7 +847,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 123ms via stack [Cloudflare CDN, Moodle LMS]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 404ms via stack [Cloudflare CDN, Moodle LMS]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Funil com proposta Datechnologia: escopo fechado, entrada de 50% + 50% na homologação e suporte a PIX com desconto imediato.",
         "compliance": "Consentimento LGPD ativo no DOM. Exigência legal: exibir CNPJ, razão social e canais oficiais visíveis no rodapé. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -855,7 +855,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Moodle LMS Oficial\" (Educação Corporativa & LMS CCO) respondeu em 123ms com stack [Cloudflare CDN, Moodle LMS]. Trilhas modulares de microlearning (vídeos curtos Full HD + banco de questões GIFT + guia rápido de bolso). Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Moodle LMS Oficial\" (Educação Corporativa & LMS CCO) respondeu em 404ms com stack [Cloudflare CDN, Moodle LMS]. Trilhas modulares de microlearning (vídeos curtos Full HD + banco de questões GIFT + guia rápido de bolso). Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
       }
     },
     {
@@ -865,12 +865,12 @@
       "targetUrl": "https://sistemando.com",
       "segment": "SaaS & Backends Corporativos",
       "role": "own_system",
-      "scannedAt": "2026-11-18T01:03:02.164Z",
-      "score": 83,
+      "scannedAt": "2026-11-18T01:32:41.156Z",
+      "score": 75,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 181,
+        "responseTimeMs": 1359,
         "isHttps": true,
         "pageTitle": "Sistemando — Desenvolvimento de Sistemas Web",
         "metaDescription": "Sistemando — Desenvolvimento de sistemas web, plataformas digitais e engenharia de software.",
@@ -893,8 +893,7 @@
       },
       "insights": {
         "strengths": [
-          "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (181ms)."
+          "Conexão HTTPS/TLS ativa."
         ],
         "gaps": [
           "Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile.",
@@ -906,7 +905,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 181ms via stack [Nginx, PHP]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 1359ms via stack [Nginx, PHP]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Previsibilidade de receita: cobrança automatizada via Asaas (PIX/Boleto/Cartão), emissão de DANFE e controle de inadimplência no Cockpit.",
         "compliance": "Atenção: Adicionar CookieBanner LGPD essencial no rodapé (Lei nº 13.709/2018). Exigência legal: exibir CNPJ, razão social e canais oficiais visíveis no rodapé. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -914,7 +913,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Sistemando API Medoo (GoRunn)\" (SaaS & Backends Corporativos) respondeu em 181ms com stack [Nginx, PHP]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Sistemando API Medoo (GoRunn)\" (SaaS & Backends Corporativos) respondeu em 1359ms com stack [Nginx, PHP]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
       }
     },
     {
@@ -924,12 +923,12 @@
       "targetUrl": "https://www.asaas.com",
       "segment": "SaaS & Backends Corporativos",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:02.406Z",
+      "scannedAt": "2026-11-18T01:32:40.253Z",
       "score": 99,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 240,
+        "responseTimeMs": 283,
         "isHttps": true,
         "pageTitle": "Conta digital PJ completa e sem mensalidade",
         "metaDescription": "Ofereça diferentes formas de pagamento, gerencie cobranças, emita notas, antecipe recebíveis e pague fornecedores. Tudo em um só lugar.",
@@ -971,7 +970,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (240ms).",
+          "Excelente tempo de resposta (283ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD).",
@@ -983,7 +982,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 240ms via stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop, Google Tag Manager]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 283ms via stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop, Google Tag Manager]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Previsibilidade de receita: cobrança automatizada via Asaas (PIX/Boleto/Cartão), emissão de DANFE e controle de inadimplência no Cockpit.",
         "compliance": "Consentimento LGPD ativo no DOM. Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -991,7 +990,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Asaas Gestão Financeira & PIX\" (SaaS & Backends Corporativos) respondeu em 240ms com stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop, Google Tag Manager]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Conformidade técnica e legal sólida."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Asaas Gestão Financeira & PIX\" (SaaS & Backends Corporativos) respondeu em 283ms com stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop, Google Tag Manager]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Conformidade técnica e legal sólida."
       }
     },
     {
@@ -1001,12 +1000,12 @@
       "targetUrl": "https://www.bling.com.br",
       "segment": "SaaS & Backends Corporativos",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:02.702Z",
+      "scannedAt": "2026-11-18T01:32:40.339Z",
       "score": 99,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 286,
+        "responseTimeMs": 231,
         "isHttps": true,
         "pageTitle": "Bling: sua plataforma completa de negócios",
         "metaDescription": "Veja o poder do Bling ERP para a gestão do seu negócio! Integre e automatize processos, gerencie estoques, e eleve suas vendas com +250 integrações",
@@ -1051,7 +1050,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (286ms).",
+          "Excelente tempo de resposta (231ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD).",
@@ -1065,7 +1064,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 286ms via stack [Cloudflare CDN, React / SPA, WordPress, Shopify, Nuvemshop, jQuery, Google Tag Manager, Meta Pixel]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 231ms via stack [Cloudflare CDN, React / SPA, WordPress, Shopify, Nuvemshop, jQuery, Google Tag Manager, Meta Pixel]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Previsibilidade de receita: cobrança automatizada via Asaas (PIX/Boleto/Cartão), emissão de DANFE e controle de inadimplência no Cockpit.",
         "compliance": "Consentimento LGPD ativo no DOM. Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -1073,7 +1072,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Bling ERP Oficial\" (SaaS & Backends Corporativos) respondeu em 286ms com stack [Cloudflare CDN, React / SPA, WordPress, Shopify, Nuvemshop, jQuery, Google Tag Manager, Meta Pixel]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Bling ERP Oficial\" (SaaS & Backends Corporativos) respondeu em 231ms com stack [Cloudflare CDN, React / SPA, WordPress, Shopify, Nuvemshop, jQuery, Google Tag Manager, Meta Pixel]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4."
       }
     },
     {
@@ -1083,12 +1082,12 @@
       "targetUrl": "https://shopify.dev",
       "segment": "Plataformas Globais de Lojas & Checkout",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:02.993Z",
+      "scannedAt": "2026-11-18T01:32:40.782Z",
       "score": 96,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 282,
+        "responseTimeMs": 520,
         "isHttps": true,
         "pageTitle": "Shopify Dev Docs",
         "metaDescription": "Learn how to build an app, theme, custom storefront, or marketplace. Whether you&#x27;re just getting started, deep in the development process, or ready to distribute and monetize your work, Shopify&#x27;s docs, dev tool",
@@ -1126,7 +1125,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (282ms).",
+          "Excelente tempo de resposta (520ms).",
           "Destaque para pagamento instantâneo via PIX.",
           "Conformidade com aviso de privacidade/cookies (LGPD)."
         ],
@@ -1139,7 +1138,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 282ms via stack [Cloudflare CDN, React / SPA, Shopify]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 520ms via stack [Cloudflare CDN, React / SPA, Shopify]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Funil com proposta Datechnologia: escopo fechado, entrada de 50% + 50% na homologação e suporte a PIX com desconto imediato.",
         "compliance": "Consentimento LGPD ativo no DOM. Exigência legal: exibir CNPJ, razão social e canais oficiais visíveis no rodapé. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -1147,7 +1146,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Shopify Dev — Storefront Architecture\" (Plataformas Globais de Lojas & Checkout) respondeu em 282ms com stack [Cloudflare CDN, React / SPA, Shopify]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Shopify Dev — Storefront Architecture\" (Plataformas Globais de Lojas & Checkout) respondeu em 520ms com stack [Cloudflare CDN, React / SPA, Shopify]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
       }
     },
     {
@@ -1157,12 +1156,12 @@
       "targetUrl": "https://stripe.com",
       "segment": "SaaS & Backends Corporativos",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:04.533Z",
+      "scannedAt": "2026-11-18T01:32:41.915Z",
       "score": 87,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 1526,
+        "responseTimeMs": 1557,
         "isHttps": true,
         "pageTitle": "Stripe | Infraestrutura financeira para aumentar suas receitas",
         "metaDescription": "Stripe é uma plataforma de serviços financeiros que ajuda todos os tipos de empresas a aceitar pagamentos, construir modelos flexíveis de faturamento e gerenciar movimentação de dinheiro.",
@@ -1216,7 +1215,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 1526ms via stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 1557ms via stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Previsibilidade de receita: cobrança automatizada via Asaas (PIX/Boleto/Cartão), emissão de DANFE e controle de inadimplência no Cockpit.",
         "compliance": "Consentimento LGPD ativo no DOM. Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -1224,7 +1223,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Stripe — Payments & Idempotency\" (SaaS & Backends Corporativos) respondeu em 1526ms com stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Stripe — Payments & Idempotency\" (SaaS & Backends Corporativos) respondeu em 1557ms com stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
       }
     },
     {
@@ -1234,12 +1233,12 @@
       "targetUrl": "https://vtex.com",
       "segment": "Plataformas Globais de Lojas & Checkout",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:05.037Z",
+      "scannedAt": "2026-11-18T01:32:41.219Z",
       "score": 99,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 499,
+        "responseTimeMs": 581,
         "isHttps": true,
         "pageTitle": "The AI-Native commerce suite of choice for bold CIOs and CEOs",
         "metaDescription": "Modernize your stack and drive operational results with an AI-Native unified commerce solution.",
@@ -1283,7 +1282,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (499ms).",
+          "Excelente tempo de resposta (581ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Conformidade com aviso de privacidade/cookies (LGPD).",
           "Identificação empresarial (CNPJ) localizada no corpo da página (Decreto 7.962/2013)."
@@ -1294,7 +1293,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 499ms via stack [Vercel, React / SPA, VTEX, Google Tag Manager, Node.js / Express]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 581ms via stack [Vercel, React / SPA, VTEX, Google Tag Manager, Node.js / Express]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Funil com proposta Datechnologia: escopo fechado, entrada de 50% + 50% na homologação e suporte a PIX com desconto imediato.",
         "compliance": "Consentimento LGPD ativo no DOM. Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -1302,7 +1301,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"VTEX Commerce Platform\" (Plataformas Globais de Lojas & Checkout) respondeu em 499ms com stack [Vercel, React / SPA, VTEX, Google Tag Manager, Node.js / Express]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Conformidade técnica e legal sólida."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"VTEX Commerce Platform\" (Plataformas Globais de Lojas & Checkout) respondeu em 581ms com stack [Vercel, React / SPA, VTEX, Google Tag Manager, Node.js / Express]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Conformidade técnica e legal sólida."
       }
     },
     {
@@ -1312,12 +1311,12 @@
       "targetUrl": "https://linear.app",
       "segment": "SaaS & Backends Corporativos",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:05.611Z",
+      "scannedAt": "2026-11-18T01:32:41.429Z",
       "score": 89,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 549,
+        "responseTimeMs": 610,
         "isHttps": true,
         "pageTitle": "Linear – The system for product development",
         "metaDescription": "Purpose-built for planning and building products with AI agents.",
@@ -1354,7 +1353,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (549ms).",
+          "Excelente tempo de resposta (610ms).",
           "Conformidade com aviso de privacidade/cookies (LGPD)."
         ],
         "gaps": [
@@ -1367,7 +1366,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 549ms via stack [Cloudflare CDN, Next.js, Bootstrap]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 610ms via stack [Cloudflare CDN, Next.js, Bootstrap]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Previsibilidade de receita: cobrança automatizada via Asaas (PIX/Boleto/Cartão), emissão de DANFE e controle de inadimplência no Cockpit.",
         "compliance": "Consentimento LGPD ativo no DOM. Exigência legal: exibir CNPJ, razão social e canais oficiais visíveis no rodapé. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -1375,7 +1374,7 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Linear — SaaS Speed & Dark UI\" (SaaS & Backends Corporativos) respondeu em 549ms com stack [Cloudflare CDN, Next.js, Bootstrap]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Linear — SaaS Speed & Dark UI\" (SaaS & Backends Corporativos) respondeu em 610ms com stack [Cloudflare CDN, Next.js, Bootstrap]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
       }
     },
     {
@@ -1385,12 +1384,12 @@
       "targetUrl": "https://ui.shadcn.com",
       "segment": "Engenharia Web & Design Systems",
       "role": "benchmark",
-      "scannedAt": "2026-11-18T01:03:05.772Z",
+      "scannedAt": "2026-11-18T01:32:41.471Z",
       "score": 89,
       "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 136,
+        "responseTimeMs": 294,
         "isHttps": true,
         "pageTitle": "shadcn/ui - The Foundation for your Design System",
         "metaDescription": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
@@ -1425,7 +1424,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (136ms)."
+          "Excelente tempo de resposta (294ms)."
         ],
         "gaps": [
           "Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile.",
@@ -1437,7 +1436,7 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 136ms via stack [Vercel, Next.js, Tailwind CSS]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 294ms via stack [Vercel, Next.js, Tailwind CSS]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Funil com proposta Datechnologia: escopo fechado, entrada de 50% + 50% na homologação e suporte a PIX com desconto imediato.",
         "compliance": "Atenção: Adicionar CookieBanner LGPD essencial no rodapé (Lei nº 13.709/2018). Exigência legal: exibir CNPJ, razão social e canais oficiais visíveis no rodapé. Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Cockpit administrativo de alta densidade, tabelas com no máximo 2 ações visíveis por linha e secundárias em menu MoreHorizontal (···), paleta sóbria com indicadores funcionais."
@@ -1445,17 +1444,42 @@
       "aiAnalysis": {
         "usedAi": false,
         "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"shadcn/ui — Design System & Primitives\" (Engenharia Web & Design Systems) respondeu em 136ms com stack [Vercel, Next.js, Tailwind CSS]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
+        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"shadcn/ui — Design System & Primitives\" (Engenharia Web & Design Systems) respondeu em 294ms com stack [Vercel, Next.js, Tailwind CSS]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile."
       }
     }
   ],
   "discoveredNeurons": [
     {
+      "id": "neuron-sol-1794965562945-0-14",
+      "label": "Yes, {} + [] = 0. No, JavaScript Isn’t Broken — Referência Extraída (shopify vtex checkout conversion core web vitals)",
+      "category": "architecture",
+      "subtitle": "STORE_PATTERN · Score 95/100 · Yes, {} + [] = 0. No, JavaScript Isn’t Broken (Dev.to Engineering)",
+      "description": "Gargalo: Lojas lentas ou sem confirmação em tempo real do PIX perdem vendas por abandono no checkout mobile. | Solução: JavaScript is a legendary programming language. Created in the mid-1990s in just 10 days, it was born... (171 reações · tags: javascript, webdev, node). Observado em Yes, {} + [] = 0. No, JavaScript Isn’t Broken: combinar pré-carregamento da imagem principal (fetchpriority=\"high\") com confirmação automática de pagamento.",
+      "weight": 10,
+      "tags": [
+        "store_pattern",
+        "commercial",
+        "Web Research",
+        "E-commerce & Lojas"
+      ],
+      "sourcePaths": [
+        "https://dev.to/sylwia-lask/yes-0-no-javascript-isnt-broken-14ob"
+      ],
+      "codeSnippet": "// Padrão de Loja de Alta Conversão: Preload LCP + PIX Polling Idempotente\nexport function usePixStatusPolling(txId: string | null, onPaid: () => void) {\n  // Poll a cada 4000ms apenas enquanto modal PIX estiver visível (evita sobrecarga)\n  // Limpa intervalo imediatamente no unmount ou após confirmação.\n}",
+      "snippetLanguage": "typescript",
+      "connectTo": [
+        "gov-agents-arquitetura",
+        "arch-observable-services",
+        "proj-iv-relojoaria"
+      ],
+      "scannedAt": "2026-11-18T01:32:42.945Z"
+    },
+    {
       "id": "scout-node-target-iv-relojoaria",
       "label": "Averiguação: IV Relojoaria Oficial (Produção)",
       "category": "project",
-      "subtitle": "Alta Relojoaria & Luxury E-commerce · Score 97/100 · 343ms",
-      "description": "O IV Relojoaria Oficial demonstra uma boa estrutura e performance, com tempo de resposta eficiente e conexão HTTPS ativa. No entanto, a falta de aviso de cookies/LGPD no HTML inicial é um ponto a ser considerado para melhorias de conformidade legal. A Datechnologia pode absorver o padrão de implementação de cookies/LGPD e propor a adição deste elemento para garantir a conformidade e a confiança dos usuários. Além disso, a Datechnologia pode oferecer soluções de otimização de SEO e marketing de conteúdo para aprimorar ainda mais a presença online do IV Relojoaria. Padrões extraídos: Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. | Envio com seguro averbado (Melhor Envio / Sedex Segurado) e checkout PIX com polling em tempo real.",
+      "subtitle": "Alta Relojoaria & Luxury E-commerce · Score 97/100 · 491ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"IV Relojoaria Oficial (Produção)\" (Alta Relojoaria & Luxury E-commerce) respondeu em 491ms com stack [Cloudflare CDN, Render Cloud, React / SPA, Google Tag Manager, Node.js / Express]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: Aviso de cookies/LGPD não detectado no HTML inicial. Padrões extraídos: Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. | Envio com seguro averbado (Melhor Envio / Sedex Segurado) e checkout PIX com polling em tempo real.",
       "weight": 10,
       "tags": [
         "Cloudflare CDN",
@@ -1471,14 +1495,14 @@
         "proj-iv-relojoaria",
         "int-asaas-pix"
       ],
-      "scannedAt": "2026-11-18T01:18:02.013Z"
+      "scannedAt": "2026-11-18T01:32:39.410Z"
     },
     {
       "id": "scout-node-target-caminito-supply",
       "label": "Averiguação: Caminito Tattoo Supply",
       "category": "governance",
-      "subtitle": "Tattoo Supply & Biossegurança ANVISA · Score 99/100 · 331ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Caminito Tattoo Supply\" (Tattoo Supply & Biossegurança ANVISA) respondeu em 331ms com stack [Cloudflare CDN, WordPress, WooCommerce, jQuery, PHP]. Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4. Padrões extraídos: Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). | Separação entre vitrine institucional aberta (SEO Local) e tabela B2B restrita para profissionais.",
+      "subtitle": "Tattoo Supply & Biossegurança ANVISA · Score 99/100 · 638ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Caminito Tattoo Supply\" (Tattoo Supply & Biossegurança ANVISA) respondeu em 638ms com stack [Cloudflare CDN, WordPress, WooCommerce, jQuery, PHP]. Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4. Padrões extraídos: Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). | Separação entre vitrine institucional aberta (SEO Local) e tabela B2B restrita para profissionais.",
       "weight": 10,
       "tags": [
         "Cloudflare CDN",
@@ -1494,14 +1518,14 @@
         "proj-royal-tattoo",
         "comp-smart-header"
       ],
-      "scannedAt": "2026-11-18T01:02:59.366Z"
+      "scannedAt": "2026-11-18T01:32:39.583Z"
     },
     {
       "id": "scout-node-target-electric-ink",
       "label": "Averiguação: Electric Ink Store Brasil",
       "category": "governance",
-      "subtitle": "Tattoo Supply & Biossegurança ANVISA · Score 99/100 · 181ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Electric Ink Store Brasil\" (Tattoo Supply & Biossegurança ANVISA) respondeu em 181ms com stack [React / SPA, VTEX, Google Tag Manager, Meta Pixel]. Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). Conformidade técnica e legal sólida. Padrões extraídos: Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). | Separação entre vitrine institucional aberta (SEO Local) e tabela B2B restrita para profissionais.",
+      "subtitle": "Tattoo Supply & Biossegurança ANVISA · Score 99/100 · 369ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Electric Ink Store Brasil\" (Tattoo Supply & Biossegurança ANVISA) respondeu em 369ms com stack [React / SPA, VTEX, Google Tag Manager, Meta Pixel]. Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). Conformidade técnica e legal sólida. Padrões extraídos: Filtro de homologação ANVISA visível por item (registro MS no card e modal técnico). | Separação entre vitrine institucional aberta (SEO Local) e tabela B2B restrita para profissionais.",
       "weight": 10,
       "tags": [
         "React / SPA",
@@ -1517,14 +1541,14 @@
         "proj-royal-tattoo",
         "comp-smart-header"
       ],
-      "scannedAt": "2026-11-18T01:02:59.627Z"
+      "scannedAt": "2026-11-18T01:32:39.403Z"
     },
     {
       "id": "scout-node-target-ticketsports",
       "label": "Averiguação: Ticket Sports Brasil",
       "category": "governance",
-      "subtitle": "Gestão de Corridas & Inscrições Esportivas · Score 96/100 · 299ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Ticket Sports Brasil\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 299ms com stack [Cloudflare CDN, Vercel, Next.js]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. | Check-in de retirada de kit via QR Code mobile e escolha obrigatória de tamanho de camiseta.",
+      "subtitle": "Gestão de Corridas & Inscrições Esportivas · Score 96/100 · 501ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Ticket Sports Brasil\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 501ms com stack [Cloudflare CDN, Vercel, Next.js]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. | Check-in de retirada de kit via QR Code mobile e escolha obrigatória de tamanho de camiseta.",
       "weight": 10,
       "tags": [
         "Cloudflare CDN",
@@ -1540,14 +1564,14 @@
         "proj-gorunn-gestao",
         "proj-gorunn-web"
       ],
-      "scannedAt": "2026-11-18T01:02:59.929Z"
+      "scannedAt": "2026-11-18T01:32:39.439Z"
     },
     {
       "id": "scout-node-target-atletis",
       "label": "Averiguação: Atletis — Gestão de Competições",
       "category": "governance",
-      "subtitle": "Gestão de Corridas & Inscrições Esportivas · Score 94/100 · 538ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Atletis — Gestão de Competições\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 538ms com stack [Cloudflare CDN, jQuery, Google Tag Manager]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: CNPJ não visível em texto plano no HTML inicial (verificar Decreto do E-commerce). Padrões extraídos: Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. | Check-in de retirada de kit via QR Code mobile e escolha obrigatória de tamanho de camiseta.",
+      "subtitle": "Gestão de Corridas & Inscrições Esportivas · Score 94/100 · 563ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Atletis — Gestão de Competições\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 563ms com stack [Cloudflare CDN, jQuery, Google Tag Manager]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: CNPJ não visível em texto plano no HTML inicial (verificar Decreto do E-commerce). Padrões extraídos: Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. | Check-in de retirada de kit via QR Code mobile e escolha obrigatória de tamanho de camiseta.",
       "weight": 9,
       "tags": [
         "Cloudflare CDN",
@@ -1563,14 +1587,14 @@
         "proj-gorunn-gestao",
         "proj-gorunn-web"
       ],
-      "scannedAt": "2026-11-18T01:03:00.469Z"
+      "scannedAt": "2026-11-18T01:32:39.968Z"
     },
     {
       "id": "scout-node-target-central-corrida",
       "label": "Averiguação: Central da Corrida",
       "category": "governance",
-      "subtitle": "Gestão de Corridas & Inscrições Esportivas · Score 78/100 · 1119ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Central da Corrida\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 1119ms com stack [Cloudflare CDN, jQuery, Google Tag Manager, Node.js / Express]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. | Check-in de retirada de kit via QR Code mobile e escolha obrigatória de tamanho de camiseta.",
+      "subtitle": "Gestão de Corridas & Inscrições Esportivas · Score 78/100 · 1222ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Central da Corrida\" (Gestão de Corridas & Inscrições Esportivas) respondeu em 1222ms com stack [Cloudflare CDN, jQuery, Google Tag Manager, Node.js / Express]. Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Virada automática de lotes por data/quantidade e compra em grupo para assessorias esportivas. | Check-in de retirada de kit via QR Code mobile e escolha obrigatória de tamanho de camiseta.",
       "weight": 8,
       "tags": [
         "Cloudflare CDN",
@@ -1586,14 +1610,14 @@
         "proj-gorunn-gestao",
         "proj-gorunn-web"
       ],
-      "scannedAt": "2026-11-18T01:03:01.589Z"
+      "scannedAt": "2026-11-18T01:32:40.633Z"
     },
     {
       "id": "scout-node-target-etiqueta-unica",
       "label": "Averiguação: Etiqueta Única (Relógios Certificados)",
       "category": "governance",
-      "subtitle": "Alta Relojoaria & Luxury E-commerce · Score 99/100 · 112ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Etiqueta Única (Relógios Certificados)\" (Alta Relojoaria & Luxury E-commerce) respondeu em 112ms com stack [WordPress, jQuery, Google Tag Manager, Meta Pixel, PHP]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4. Padrões extraídos: Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. | Envio com seguro averbado (Melhor Envio / Sedex Segurado) e checkout PIX com polling em tempo real.",
+      "subtitle": "Alta Relojoaria & Luxury E-commerce · Score 99/100 · 244ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Etiqueta Única (Relógios Certificados)\" (Alta Relojoaria & Luxury E-commerce) respondeu em 244ms com stack [WordPress, jQuery, Google Tag Manager, Meta Pixel, PHP]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4. Padrões extraídos: Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. | Envio com seguro averbado (Melhor Envio / Sedex Segurado) e checkout PIX com polling em tempo real.",
       "weight": 10,
       "tags": [
         "WordPress",
@@ -1609,14 +1633,14 @@
         "proj-iv-relojoaria",
         "int-asaas-pix"
       ],
-      "scannedAt": "2026-11-18T01:03:01.722Z"
+      "scannedAt": "2026-11-18T01:32:39.697Z"
     },
     {
       "id": "scout-node-target-vivara-luxo",
       "label": "Averiguação: Vivara — Alta Joalheria & Relógios",
       "category": "governance",
-      "subtitle": "Alta Relojoaria & Luxury E-commerce · Score 97/100 · 127ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Vivara — Alta Joalheria & Relógios\" (Alta Relojoaria & Luxury E-commerce) respondeu em 127ms com stack [Next.js, VTEX]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: CNPJ não visível em texto plano no HTML inicial (verificar Decreto do E-commerce). Padrões extraídos: Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. | Envio com seguro averbado (Melhor Envio / Sedex Segurado) e checkout PIX com polling em tempo real.",
+      "subtitle": "Alta Relojoaria & Luxury E-commerce · Score 97/100 · 206ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Vivara — Alta Joalheria & Relógios\" (Alta Relojoaria & Luxury E-commerce) respondeu em 206ms com stack [Next.js, VTEX]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: CNPJ não visível em texto plano no HTML inicial (verificar Decreto do E-commerce). Padrões extraídos: Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. | Envio com seguro averbado (Melhor Envio / Sedex Segurado) e checkout PIX com polling em tempo real.",
       "weight": 10,
       "tags": [
         "Next.js",
@@ -1631,14 +1655,14 @@
         "proj-iv-relojoaria",
         "int-asaas-pix"
       ],
-      "scannedAt": "2026-11-18T01:03:01.858Z"
+      "scannedAt": "2026-11-18T01:32:39.797Z"
     },
     {
       "id": "scout-node-target-moodle-org",
       "label": "Averiguação: Moodle LMS Oficial",
       "category": "governance",
-      "subtitle": "Educação Corporativa & LMS CCO · Score 54/100 · 123ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Moodle LMS Oficial\" (Educação Corporativa & LMS CCO) respondeu em 123ms com stack [Cloudflare CDN, Moodle LMS]. Trilhas modulares de microlearning (vídeos curtos Full HD + banco de questões GIFT + guia rápido de bolso). Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Trilhas modulares de microlearning (vídeos curtos Full HD + banco de questões GIFT + guia rápido de bolso).",
+      "subtitle": "Educação Corporativa & LMS CCO · Score 54/100 · 404ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Moodle LMS Oficial\" (Educação Corporativa & LMS CCO) respondeu em 404ms com stack [Cloudflare CDN, Moodle LMS]. Trilhas modulares de microlearning (vídeos curtos Full HD + banco de questões GIFT + guia rápido de bolso). Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Trilhas modulares de microlearning (vídeos curtos Full HD + banco de questões GIFT + guia rápido de bolso).",
       "weight": 6,
       "tags": [
         "Cloudflare CDN",
@@ -1653,19 +1677,19 @@
         "proj-moodle-cco",
         "proj-moodle-copasa"
       ],
-      "scannedAt": "2026-11-18T01:03:01.983Z"
+      "scannedAt": "2026-11-18T01:32:40.103Z"
     },
     {
       "id": "scout-node-target-sistemando-medoo",
       "label": "Averiguação: Sistemando API Medoo (GoRunn)",
       "category": "project",
-      "subtitle": "SaaS & Backends Corporativos · Score 83/100 · 181ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Sistemando API Medoo (GoRunn)\" (SaaS & Backends Corporativos) respondeu em 181ms com stack [Nginx, PHP]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
+      "subtitle": "SaaS & Backends Corporativos · Score 75/100 · 1359ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Sistemando API Medoo (GoRunn)\" (SaaS & Backends Corporativos) respondeu em 1359ms com stack [Nginx, PHP]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
       "weight": 8,
       "tags": [
         "Nginx",
         "PHP",
-        "Score 83",
+        "Score 75",
         "SaaS"
       ],
       "sourcePaths": [
@@ -1675,14 +1699,14 @@
         "arch-observable-services",
         "proj-datechnologia"
       ],
-      "scannedAt": "2026-11-18T01:03:02.164Z"
+      "scannedAt": "2026-11-18T01:32:41.156Z"
     },
     {
       "id": "scout-node-target-asaas-oficial",
       "label": "Averiguação: Asaas Gestão Financeira & PIX",
       "category": "governance",
-      "subtitle": "SaaS & Backends Corporativos · Score 99/100 · 240ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Asaas Gestão Financeira & PIX\" (SaaS & Backends Corporativos) respondeu em 240ms com stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop, Google Tag Manager]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Conformidade técnica e legal sólida. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
+      "subtitle": "SaaS & Backends Corporativos · Score 99/100 · 283ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Asaas Gestão Financeira & PIX\" (SaaS & Backends Corporativos) respondeu em 283ms com stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop, Google Tag Manager]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Conformidade técnica e legal sólida. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
       "weight": 10,
       "tags": [
         "Nginx",
@@ -1698,14 +1722,14 @@
         "arch-observable-services",
         "proj-datechnologia"
       ],
-      "scannedAt": "2026-11-18T01:03:02.406Z"
+      "scannedAt": "2026-11-18T01:32:40.253Z"
     },
     {
       "id": "scout-node-target-bling-erp",
       "label": "Averiguação: Bling ERP Oficial",
       "category": "governance",
-      "subtitle": "SaaS & Backends Corporativos · Score 99/100 · 286ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Bling ERP Oficial\" (SaaS & Backends Corporativos) respondeu em 286ms com stack [Cloudflare CDN, React / SPA, WordPress, Shopify, Nuvemshop, jQuery, Google Tag Manager, Meta Pixel]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
+      "subtitle": "SaaS & Backends Corporativos · Score 99/100 · 231ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Bling ERP Oficial\" (SaaS & Backends Corporativos) respondeu em 231ms com stack [Cloudflare CDN, React / SPA, WordPress, Shopify, Nuvemshop, jQuery, Google Tag Manager, Meta Pixel]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Uso de bibliotecas legadas (jQuery/Bootstrap): oportunidade para modernização Dark Editorial Tailwind v4. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
       "weight": 10,
       "tags": [
         "Cloudflare CDN",
@@ -1721,14 +1745,14 @@
         "arch-observable-services",
         "proj-datechnologia"
       ],
-      "scannedAt": "2026-11-18T01:03:02.702Z"
+      "scannedAt": "2026-11-18T01:32:40.339Z"
     },
     {
       "id": "scout-node-target-shopify-dev",
       "label": "Averiguação: Shopify Dev — Storefront Architecture",
       "category": "governance",
-      "subtitle": "Plataformas Globais de Lojas & Checkout · Score 96/100 · 282ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Shopify Dev — Storefront Architecture\" (Plataformas Globais de Lojas & Checkout) respondeu em 282ms com stack [Cloudflare CDN, React / SPA, Shopify]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo.",
+      "subtitle": "Plataformas Globais de Lojas & Checkout · Score 96/100 · 520ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Shopify Dev — Storefront Architecture\" (Plataformas Globais de Lojas & Checkout) respondeu em 520ms com stack [Cloudflare CDN, React / SPA, Shopify]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo.",
       "weight": 10,
       "tags": [
         "Cloudflare CDN",
@@ -1744,14 +1768,14 @@
         "arch-observable-services",
         "proj-datechnologia"
       ],
-      "scannedAt": "2026-11-18T01:03:02.993Z"
+      "scannedAt": "2026-11-18T01:32:40.782Z"
     },
     {
       "id": "scout-node-target-stripe-docs",
       "label": "Averiguação: Stripe — Payments & Idempotency",
       "category": "governance",
-      "subtitle": "SaaS & Backends Corporativos · Score 87/100 · 1526ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Stripe — Payments & Idempotency\" (SaaS & Backends Corporativos) respondeu em 1526ms com stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
+      "subtitle": "SaaS & Backends Corporativos · Score 87/100 · 1557ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Stripe — Payments & Idempotency\" (SaaS & Backends Corporativos) respondeu em 1557ms com stack [Nginx, Next.js, WooCommerce, Shopify, Nuvemshop]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
       "weight": 9,
       "tags": [
         "Nginx",
@@ -1767,14 +1791,14 @@
         "arch-observable-services",
         "proj-datechnologia"
       ],
-      "scannedAt": "2026-11-18T01:03:04.533Z"
+      "scannedAt": "2026-11-18T01:32:41.915Z"
     },
     {
       "id": "scout-node-target-vtex-io",
       "label": "Averiguação: VTEX Commerce Platform",
       "category": "governance",
-      "subtitle": "Plataformas Globais de Lojas & Checkout · Score 99/100 · 499ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"VTEX Commerce Platform\" (Plataformas Globais de Lojas & Checkout) respondeu em 499ms com stack [Vercel, React / SPA, VTEX, Google Tag Manager, Node.js / Express]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Conformidade técnica e legal sólida. Padrões extraídos: Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo.",
+      "subtitle": "Plataformas Globais de Lojas & Checkout · Score 99/100 · 581ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"VTEX Commerce Platform\" (Plataformas Globais de Lojas & Checkout) respondeu em 581ms com stack [Vercel, React / SPA, VTEX, Google Tag Manager, Node.js / Express]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Conformidade técnica e legal sólida. Padrões extraídos: Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo.",
       "weight": 10,
       "tags": [
         "Vercel",
@@ -1790,14 +1814,14 @@
         "arch-observable-services",
         "proj-datechnologia"
       ],
-      "scannedAt": "2026-11-18T01:03:05.037Z"
+      "scannedAt": "2026-11-18T01:32:41.219Z"
     },
     {
       "id": "scout-node-target-linear-app",
       "label": "Averiguação: Linear — SaaS Speed & Dark UI",
       "category": "governance",
-      "subtitle": "SaaS & Backends Corporativos · Score 89/100 · 549ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Linear — SaaS Speed & Dark UI\" (SaaS & Backends Corporativos) respondeu em 549ms com stack [Cloudflare CDN, Next.js, Bootstrap]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
+      "subtitle": "SaaS & Backends Corporativos · Score 89/100 · 610ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"Linear — SaaS Speed & Dark UI\" (SaaS & Backends Corporativos) respondeu em 610ms com stack [Cloudflare CDN, Next.js, Bootstrap]. Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Serviço PIX Asaas com polling a cada 4s, emissão automática de DANFE via Bling ERP e interceptores Axios 401/422.",
       "weight": 9,
       "tags": [
         "Cloudflare CDN",
@@ -1813,14 +1837,14 @@
         "arch-observable-services",
         "proj-datechnologia"
       ],
-      "scannedAt": "2026-11-18T01:03:05.611Z"
+      "scannedAt": "2026-11-18T01:32:41.429Z"
     },
     {
       "id": "scout-node-target-shadcn-ui",
       "label": "Averiguação: shadcn/ui — Design System & Primitives",
       "category": "governance",
-      "subtitle": "Engenharia Web & Design Systems · Score 89/100 · 136ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"shadcn/ui — Design System & Primitives\" (Engenharia Web & Design Systems) respondeu em 136ms com stack [Vercel, Next.js, Tailwind CSS]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo.",
+      "subtitle": "Engenharia Web & Design Systems · Score 89/100 · 294ms",
+      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"shadcn/ui — Design System & Primitives\" (Engenharia Web & Design Systems) respondeu em 294ms com stack [Vercel, Next.js, Tailwind CSS]. Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo. Oportunidade detectada: Sem botão direto de WhatsApp (`wa.me`): perda de conversão imediata no mobile. Padrões extraídos: Arquitetura desacoplada com Observable Services, ErrorBoundary global e Cockpit Administrativo.",
       "weight": 9,
       "tags": [
         "Vercel",
@@ -1836,15 +1860,239 @@
         "arch-observable-services",
         "proj-datechnologia"
       ],
-      "scannedAt": "2026-11-18T01:03:05.772Z"
+      "scannedAt": "2026-11-18T01:32:41.471Z"
+    },
+    {
+      "id": "neuron-sol-1794965054961-1-173",
+      "label": "Canada's only watchmaking school still ticking after 80 years",
+      "category": "architecture",
+      "subtitle": "PRINCIPLE · Score 91/100 · HackerNews Community",
+      "description": "Gargalo: Lacuna de padronização ou performance identificada em: Canada's only watchmaking school still ticking after 80 years | Solução: HackerNews discussion: Canada's only watchmaking school still ticking after 80 years (245 points, 151 comments).",
+      "weight": 9,
+      "tags": [
+        "principle",
+        "architecture",
+        "Web Research",
+        "Projetos Web"
+      ],
+      "sourcePaths": [
+        "https://www.cbc.ca/news/canada/montreal/canada-s-only-watchmaking-school-9.7254211"
+      ],
+      "codeSnippet": "// Princípio: Inversão de Dependência + Early Return + Observable Store\nexport interface PaymentGateway {\n  createPixCharge(orderId: string, amountCents: number): Promise<{ qrCode: string; txId: string }>;\n}\n\nexport async function processCheckout(gateway: PaymentGateway, orderId: string, amount: number) {\n  if (amount <= 0) throw new Error('Valor inválido para checkout.'); // Early Return\n  return gateway.createPixCharge(orderId, amount);\n}",
+      "snippetLanguage": "typescript",
+      "connectTo": [
+        "gov-agents-arquitetura",
+        "arch-observable-services",
+        "proj-iv-relojoaria"
+      ],
+      "scannedAt": "2026-11-18T01:24:14.961Z"
+    },
+    {
+      "id": "neuron-sol-1794965054961-0-656",
+      "label": "yuschick/horologist — Referência Extraída (watchmaking)",
+      "category": "architecture",
+      "subtitle": "UTILITY · Score 95/100 · yuschick/horologist (GitHub Open Source)",
+      "description": "Gargalo: Chamadas HTTP sem timeout nem retry travam a interface ou perdem webhooks em redes instáveis. | Solução: Horologist is a JavaScript library for animating DOM elements to represent time in the same ways as many of the world's greatest haute horologist watchmakers (⭐ 26 stars, stack: TypeScript). Padrão absorvido de yuschick/horologist: encapsular comunicação externa com AbortSignal.timeout e backoff exponencial leve.",
+      "weight": 10,
+      "tags": [
+        "utility",
+        "architecture",
+        "Web Research",
+        "E-commerce & Lojas"
+      ],
+      "sourcePaths": [
+        "https://github.com/yuschick/horologist"
+      ],
+      "codeSnippet": "// Utilidade extraída para fetch resiliente com Retry & Timeout\nexport async function fetchWithRetry<T>(url: string, retries = 2, timeoutMs = 6000): Promise<T> {\n  for (let attempt = 0; attempt <= retries; attempt++) {\n    try {\n      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });\n      if (!res.ok) throw new Error(`HTTP ${res.status}`);\n      return (await res.json()) as T;\n    } catch (err) {\n      if (attempt === retries) throw err;\n      await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));\n    }\n  }\n  throw new Error('Falha após retentativas');\n}",
+      "snippetLanguage": "typescript",
+      "connectTo": [
+        "gov-agents-arquitetura",
+        "arch-observable-services",
+        "proj-iv-relojoaria"
+      ],
+      "scannedAt": "2026-11-18T01:24:14.961Z"
+    },
+    {
+      "id": "neuron-sol-1794965048332-1-329",
+      "label": "Canada's only watchmaking school still ticking after 80 years",
+      "category": "architecture",
+      "subtitle": "PRINCIPLE · Score 91/100 · HackerNews Community",
+      "description": "Gargalo: Lacuna de padronização ou performance identificada em: Canada's only watchmaking school still ticking after 80 years | Solução: HackerNews discussion: Canada's only watchmaking school still ticking after 80 years (245 points, 151 comments).",
+      "weight": 9,
+      "tags": [
+        "principle",
+        "architecture",
+        "Web Research",
+        "Projetos Web"
+      ],
+      "sourcePaths": [
+        "https://www.cbc.ca/news/canada/montreal/canada-s-only-watchmaking-school-9.7254211"
+      ],
+      "codeSnippet": "// Princípio: Inversão de Dependência + Early Return + Observable Store\nexport interface PaymentGateway {\n  createPixCharge(orderId: string, amountCents: number): Promise<{ qrCode: string; txId: string }>;\n}\n\nexport async function processCheckout(gateway: PaymentGateway, orderId: string, amount: number) {\n  if (amount <= 0) throw new Error('Valor inválido para checkout.'); // Early Return\n  return gateway.createPixCharge(orderId, amount);\n}",
+      "snippetLanguage": "typescript",
+      "connectTo": [
+        "gov-agents-arquitetura",
+        "arch-observable-services",
+        "proj-iv-relojoaria"
+      ],
+      "scannedAt": "2026-11-18T01:24:08.332Z"
+    },
+    {
+      "id": "neuron-sol-1794965048332-0-629",
+      "label": "yuschick/horologist — Referência Extraída (watchmaking)",
+      "category": "architecture",
+      "subtitle": "UTILITY · Score 95/100 · yuschick/horologist (GitHub Open Source)",
+      "description": "Gargalo: Chamadas HTTP sem timeout nem retry travam a interface ou perdem webhooks em redes instáveis. | Solução: Horologist is a JavaScript library for animating DOM elements to represent time in the same ways as many of the world's greatest haute horologist watchmakers (⭐ 26 stars, stack: TypeScript). Padrão absorvido de yuschick/horologist: encapsular comunicação externa com AbortSignal.timeout e backoff exponencial leve.",
+      "weight": 10,
+      "tags": [
+        "utility",
+        "architecture",
+        "Web Research",
+        "E-commerce & Lojas"
+      ],
+      "sourcePaths": [
+        "https://github.com/yuschick/horologist"
+      ],
+      "codeSnippet": "// Utilidade extraída para fetch resiliente com Retry & Timeout\nexport async function fetchWithRetry<T>(url: string, retries = 2, timeoutMs = 6000): Promise<T> {\n  for (let attempt = 0; attempt <= retries; attempt++) {\n    try {\n      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });\n      if (!res.ok) throw new Error(`HTTP ${res.status}`);\n      return (await res.json()) as T;\n    } catch (err) {\n      if (attempt === retries) throw err;\n      await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));\n    }\n  }\n  throw new Error('Falha após retentativas');\n}",
+      "snippetLanguage": "typescript",
+      "connectTo": [
+        "gov-agents-arquitetura",
+        "arch-observable-services",
+        "proj-iv-relojoaria"
+      ],
+      "scannedAt": "2026-11-18T01:24:08.332Z"
     }
   ],
   "selfEvolution": {
     "autoResearchEnabled": true,
-    "lastResearchAt": "2026-11-18T01:17:47.113Z",
-    "totalSolutionsLearned": 27,
-    "activeTopic": "Systems",
+    "lastResearchAt": "2026-11-18T01:32:43.055Z",
+    "totalSolutionsLearned": 33,
+    "activeTopic": "watchmaking",
     "learnedSolutions": [
+      {
+        "id": "sol-1794965562945-0-14",
+        "title": "Yes, {} + [] = 0. No, JavaScript Isn’t Broken — Referência Extraída (shopify vtex checkout conversion core web vitals)",
+        "kind": "store_pattern",
+        "category": "commercial",
+        "sourceTitle": "Yes, {} + [] = 0. No, JavaScript Isn’t Broken (Dev.to Engineering)",
+        "sourceUrl": "https://dev.to/sylwia-lask/yes-0-no-javascript-isnt-broken-14ob",
+        "problemSolved": "Lojas lentas ou sem confirmação em tempo real do PIX perdem vendas por abandono no checkout mobile.",
+        "solutionDraft": "JavaScript is a legendary programming language. Created in the mid-1990s in just 10 days, it was born... (171 reações · tags: javascript, webdev, node). Observado em Yes, {} + [] = 0. No, JavaScript Isn’t Broken: combinar pré-carregamento da imagem principal (fetchpriority=\"high\") com confirmação automática de pagamento.",
+        "actionableSnippet": "// Padrão de Loja de Alta Conversão: Preload LCP + PIX Polling Idempotente\nexport function usePixStatusPolling(txId: string | null, onPaid: () => void) {\n  // Poll a cada 4000ms apenas enquanto modal PIX estiver visível (evita sobrecarga)\n  // Limpa intervalo imediatamente no unmount ou após confirmação.\n}",
+        "snippetLanguage": "typescript",
+        "applicableSegments": [
+          "E-commerce & Lojas",
+          "Sistemas SaaS",
+          "Arquitetura Base"
+        ],
+        "relevanceScore": 95,
+        "discoveredAt": "2026-11-18T01:32:42.945Z",
+        "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
+        "incorporatedIntoCortex": false
+      },
+      {
+        "id": "sol-1794965054961-0-656",
+        "title": "yuschick/horologist — Referência Extraída (watchmaking)",
+        "kind": "utility",
+        "category": "architecture",
+        "sourceTitle": "yuschick/horologist (GitHub Open Source)",
+        "sourceUrl": "https://github.com/yuschick/horologist",
+        "problemSolved": "Chamadas HTTP sem timeout nem retry travam a interface ou perdem webhooks em redes instáveis.",
+        "solutionDraft": "Horologist is a JavaScript library for animating DOM elements to represent time in the same ways as many of the world's greatest haute horologist watchmakers (⭐ 26 stars, stack: TypeScript). Padrão absorvido de yuschick/horologist: encapsular comunicação externa com AbortSignal.timeout e backoff exponencial leve.",
+        "actionableSnippet": "// Utilidade extraída para fetch resiliente com Retry & Timeout\nexport async function fetchWithRetry<T>(url: string, retries = 2, timeoutMs = 6000): Promise<T> {\n  for (let attempt = 0; attempt <= retries; attempt++) {\n    try {\n      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });\n      if (!res.ok) throw new Error(`HTTP ${res.status}`);\n      return (await res.json()) as T;\n    } catch (err) {\n      if (attempt === retries) throw err;\n      await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));\n    }\n  }\n  throw new Error('Falha após retentativas');\n}",
+        "snippetLanguage": "typescript",
+        "applicableSegments": [
+          "E-commerce & Lojas",
+          "Sistemas SaaS",
+          "Arquitetura Base"
+        ],
+        "relevanceScore": 95,
+        "discoveredAt": "2026-11-18T01:24:14.961Z",
+        "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
+        "incorporatedIntoCortex": false
+      },
+      {
+        "id": "sol-1794965054961-1-173",
+        "title": "Canada's only watchmaking school still ticking after 80 years",
+        "kind": "principle",
+        "category": "architecture",
+        "sourceTitle": "HackerNews Community",
+        "sourceUrl": "https://www.cbc.ca/news/canada/montreal/canada-s-only-watchmaking-school-9.7254211",
+        "problemSolved": "Lacuna de padronização ou performance identificada em: Canada's only watchmaking school still ticking after 80 years",
+        "solutionDraft": "HackerNews discussion: Canada's only watchmaking school still ticking after 80 years (245 points, 151 comments).",
+        "actionableSnippet": "// Princípio: Inversão de Dependência + Early Return + Observable Store\nexport interface PaymentGateway {\n  createPixCharge(orderId: string, amountCents: number): Promise<{ qrCode: string; txId: string }>;\n}\n\nexport async function processCheckout(gateway: PaymentGateway, orderId: string, amount: number) {\n  if (amount <= 0) throw new Error('Valor inválido para checkout.'); // Early Return\n  return gateway.createPixCharge(orderId, amount);\n}",
+        "snippetLanguage": "typescript",
+        "applicableSegments": [
+          "Projetos Web",
+          "Engenharia de Software"
+        ],
+        "relevanceScore": 91,
+        "discoveredAt": "2026-11-18T01:24:14.961Z",
+        "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
+        "incorporatedIntoCortex": false
+      },
+      {
+        "id": "sol-1794965048332-0-629",
+        "title": "yuschick/horologist — Referência Extraída (watchmaking)",
+        "kind": "utility",
+        "category": "architecture",
+        "sourceTitle": "yuschick/horologist (GitHub Open Source)",
+        "sourceUrl": "https://github.com/yuschick/horologist",
+        "problemSolved": "Chamadas HTTP sem timeout nem retry travam a interface ou perdem webhooks em redes instáveis.",
+        "solutionDraft": "Horologist is a JavaScript library for animating DOM elements to represent time in the same ways as many of the world's greatest haute horologist watchmakers (⭐ 26 stars, stack: TypeScript). Padrão absorvido de yuschick/horologist: encapsular comunicação externa com AbortSignal.timeout e backoff exponencial leve.",
+        "actionableSnippet": "// Utilidade extraída para fetch resiliente com Retry & Timeout\nexport async function fetchWithRetry<T>(url: string, retries = 2, timeoutMs = 6000): Promise<T> {\n  for (let attempt = 0; attempt <= retries; attempt++) {\n    try {\n      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });\n      if (!res.ok) throw new Error(`HTTP ${res.status}`);\n      return (await res.json()) as T;\n    } catch (err) {\n      if (attempt === retries) throw err;\n      await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));\n    }\n  }\n  throw new Error('Falha após retentativas');\n}",
+        "snippetLanguage": "typescript",
+        "applicableSegments": [
+          "E-commerce & Lojas",
+          "Sistemas SaaS",
+          "Arquitetura Base"
+        ],
+        "relevanceScore": 95,
+        "discoveredAt": "2026-11-18T01:24:08.332Z",
+        "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
+        "incorporatedIntoCortex": false
+      },
+      {
+        "id": "sol-1794965048332-1-329",
+        "title": "Canada's only watchmaking school still ticking after 80 years",
+        "kind": "principle",
+        "category": "architecture",
+        "sourceTitle": "HackerNews Community",
+        "sourceUrl": "https://www.cbc.ca/news/canada/montreal/canada-s-only-watchmaking-school-9.7254211",
+        "problemSolved": "Lacuna de padronização ou performance identificada em: Canada's only watchmaking school still ticking after 80 years",
+        "solutionDraft": "HackerNews discussion: Canada's only watchmaking school still ticking after 80 years (245 points, 151 comments).",
+        "actionableSnippet": "// Princípio: Inversão de Dependência + Early Return + Observable Store\nexport interface PaymentGateway {\n  createPixCharge(orderId: string, amountCents: number): Promise<{ qrCode: string; txId: string }>;\n}\n\nexport async function processCheckout(gateway: PaymentGateway, orderId: string, amount: number) {\n  if (amount <= 0) throw new Error('Valor inválido para checkout.'); // Early Return\n  return gateway.createPixCharge(orderId, amount);\n}",
+        "snippetLanguage": "typescript",
+        "applicableSegments": [
+          "Projetos Web",
+          "Engenharia de Software"
+        ],
+        "relevanceScore": 91,
+        "discoveredAt": "2026-11-18T01:24:08.332Z",
+        "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
+        "incorporatedIntoCortex": false
+      },
+      {
+        "id": "sol-1794965017701-0-319",
+        "title": "Building a price comparison tool for Ghanaian shops. The hard part wasn't fetching prices, it was matching them — Referência Extraída (ecommerce json-ld schema.org checkout pix webhook)",
+        "kind": "schema",
+        "category": "architecture",
+        "sourceTitle": "Building a price comparison tool for Ghanaian shops. The hard part wasn't fetching prices, it was matching them (Dev.to Engineering)",
+        "sourceUrl": "https://dev.to/elliot_brenya/building-a-price-comparison-tool-for-ghanaian-shops-the-hard-part-wasnt-fetching-prices-it-was-84d",
+        "problemSolved": "Lojas sem Schema.org JSON-LD estruturado perdem Rich Snippets no Google Shopping e indexação semântica.",
+        "solutionDraft": "In Ghana, the same phone can cost very different amounts depending on where you look. Electronics... (6 reações · tags: php, laravel, ecommerce). Esquema padrão extraído de grandes varejistas (Building a price comparison tool for Ghanaian shops. The hard part wasn't fetching prices, it was matching them): injetar JSON-LD Product + Offer dinâmico no head de cada página de produto.",
+        "actionableSnippet": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"Produto Referência\",\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"priceCurrency\": \"BRL\",\n    \"price\": \"1990.00\",\n    \"availability\": \"https://schema.org/InStock\"\n  }\n}",
+        "snippetLanguage": "json",
+        "applicableSegments": [
+          "E-commerce & Lojas",
+          "Sistemas SaaS",
+          "Arquitetura Base"
+        ],
+        "relevanceScore": 95,
+        "discoveredAt": "2026-11-18T01:23:37.701Z",
+        "providerUsed": "Ollama Local (qwen2.5-coder:7b)",
+        "incorporatedIntoCortex": false
+      },
       {
         "id": "sol-1794964667102-0-806",
         "title": "vikramsamak/react-api-utils — Referência Extraída (typescript react custom hooks utility library)",
@@ -2393,9 +2641,76 @@
         "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
         "incorporatedIntoCortex": true
       }
-    ]
+    ],
+    "globalScanCursor": 4
   },
   "agentLogs": [
+    {
+      "id": "log-1794965563055-777",
+      "timestamp": "2026-11-18T01:32:43.055Z",
+      "level": "success",
+      "message": "Varredura Global concluída: 1 novos itens inéditos adicionados ao acervo (total: 33)."
+    },
+    {
+      "id": "log-1794965561937-343",
+      "timestamp": "2026-11-18T01:32:41.937Z",
+      "level": "info",
+      "message": "Iniciando Varredura Global (página 1, trilhas utility/schema/principle/store_pattern)..."
+    },
+    {
+      "id": "log-1794965561922-811",
+      "timestamp": "2026-11-18T01:32:41.922Z",
+      "level": "success",
+      "message": "Ciclo concluído (varredura-global-lojas-sistemas): 17 negócios/sistemas averiguados sob 4 visões especializadas e sincronizados ao Córtex Neural."
+    },
+    {
+      "id": "log-1794965558941-164",
+      "timestamp": "2026-11-18T01:32:38.941Z",
+      "level": "info",
+      "message": "Mineração Contínua pausada pelo usuário."
+    },
+    {
+      "id": "log-1794965558913-847",
+      "timestamp": "2026-11-18T01:32:38.913Z",
+      "level": "info",
+      "message": "Iniciando ciclo de averiguação (varredura-global-lojas-sistemas) em 17 alvos..."
+    },
+    {
+      "id": "log-1794965208185-547",
+      "timestamp": "2026-11-18T01:26:48.185Z",
+      "level": "success",
+      "message": "Auditoria IA concluída (https://iv-relojoalheria.onrender.com) via Ollama Local (Servidor na Sua Máquina) (Fallback Heurístico) · Nota: 78/100."
+    },
+    {
+      "id": "log-1794965054961-844",
+      "timestamp": "2026-11-18T01:24:14.961Z",
+      "level": "success",
+      "message": "Pesquisa concluída: 2 utilidades/esquemas/princípios extraídos de \"watchmaking\" e enviados ao Córtex!"
+    },
+    {
+      "id": "log-1794965054415-847",
+      "timestamp": "2026-11-18T01:24:14.415Z",
+      "level": "info",
+      "message": "Pesquisando na internet sobre \"watchmaking\" via gemini..."
+    },
+    {
+      "id": "log-1794965048332-180",
+      "timestamp": "2026-11-18T01:24:08.332Z",
+      "level": "success",
+      "message": "Pesquisa concluída: 2 utilidades/esquemas/princípios extraídos de \"watchmaking\" e enviados ao Córtex!"
+    },
+    {
+      "id": "log-1794965047247-349",
+      "timestamp": "2026-11-18T01:24:07.247Z",
+      "level": "info",
+      "message": "Pesquisando na internet sobre \"watchmaking\" via gemini..."
+    },
+    {
+      "id": "log-1794965030669-84",
+      "timestamp": "2026-11-18T01:23:50.669Z",
+      "level": "success",
+      "message": "[Mineração #2 · execucao-manual] 1 itens extraídos de \"ecommerce json-ld schema.org checkout pix webhook\" via OLLAMA (qwen2.5-coder:7b)."
+    },
     {
       "id": "log-1794964682013-51",
       "timestamp": "2026-11-18T01:18:02.013Z",
@@ -2502,18 +2817,52 @@
   "mining": {
     "enabled": false,
     "isMiningNow": false,
-    "providerId": "ollama",
-    "model": "qwen2.5-coder:7b",
+    "providerId": "gemini",
+    "model": "gemini-2.5-flash",
     "intervalSeconds": 180,
-    "cyclesCompleted": 1,
-    "totalMinedItems": 1,
-    "currentTopicIndex": 1,
-    "currentTaskLabel": "Ciclo concluído (typescript react custom hooks utility library)",
-    "lastCycleAt": "2026-11-18T01:18:02.013Z",
+    "cyclesCompleted": 2,
+    "totalMinedItems": 2,
+    "currentTopicIndex": 2,
+    "currentTaskLabel": "Mineração contínua pausada",
+    "lastCycleAt": "2026-11-18T01:23:50.669Z",
     "nextCycleAt": null,
     "autoStartOllama": true
   },
   "evaluations": [
+    {
+      "id": "eval-1794965208185",
+      "targetType": "url",
+      "targetLabel": "https://iv-relojoalheria.onrender.com",
+      "focus": "Auditoria Completa (4 Lentes Datechnologia)",
+      "providerId": "ollama",
+      "providerName": "Ollama Local (Servidor na Sua Máquina) (Fallback Heurístico)",
+      "usedAi": false,
+      "overallScore": 78,
+      "scores": {
+        "engineering": 88,
+        "security": 64,
+        "commercial": 84,
+        "uxDark": 75
+      },
+      "verdict": "Auditoria concluída sobre \"https://iv-relojoalheria.onrender.com\" sob foco \"Auditoria Completa (4 Lentes Datechnologia)\". Nota média calculada: 78/100.",
+      "strengths": [
+        "Conexão HTTPS/TLS ativa.",
+        "Excelente tempo de resposta (673ms).",
+        "Canal de conversão rápida via WhatsApp detectado no DOM.",
+        "Destaque para pagamento instantâneo via PIX.",
+        "Identificação empresarial (CNPJ) localizada no corpo da página (Decreto 7.962/2013)."
+      ],
+      "risks": [
+        "Aviso de cookies/LGPD não detectado no HTML inicial."
+      ],
+      "recommendations": [
+        "Aplicar arquitetura desacoplada (Observable Services) e tipagem TypeScript estrita (tsc --noEmit).",
+        "Garantir LGPD, headers HTTP de segurança e identificação clara no rodapé."
+      ],
+      "commercialOpportunity": "Propor modernização editorial Dark Luxury + Checkout PIX Asaas + Termo de Resguardo (entrega 7-10 dias úteis).",
+      "rawSummary": "",
+      "createdAt": "2026-11-18T01:26:48.185Z"
+    },
     {
       "id": "eval-1794964630461",
       "targetType": "project",

@@ -1068,10 +1068,30 @@ function syncDiscoveredNeuronsFromReports(state) {
     });
   }
 
-  state.discoveredNeurons = neurons;
+  const preservedNonScout = (state.discoveredNeurons || []).filter(
+    (n) => !String(n.id).startsWith('scout-node-')
+  );
+  state.discoveredNeurons = [...neurons, ...preservedNonScout].slice(0, 150);
 }
 
-export async function runFullScoutCycle(reason = 'manual', specificProviderId = null) {
+async function runWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  });
+  await Promise.all(runners);
+  return results;
+}
+
+export async function runFullScoutCycle(
+  reason = 'manual',
+  specificProviderId = null,
+  options = {}
+) {
   const state = loadScoutState();
   if (state.scheduler.isRunning) {
     return state;
@@ -1085,30 +1105,42 @@ export async function runFullScoutCycle(reason = 'manual', specificProviderId = 
   );
   saveScoutState(state);
 
-  const reports = [];
-  for (const target of state.targets) {
-    const report = await inspectSingleTarget(target, state.aiConfig, specificProviderId);
-    reports.push(report);
+  try {
+    const providerForTargets = options?.skipAiPerTarget ? null : specificProviderId;
+    const reports = await runWithConcurrency(state.targets, 4, (target) =>
+      inspectSingleTarget(target, state.aiConfig, providerForTargets)
+    );
+
+    const updated = loadScoutState();
+    updated.reports = reports;
+    updated.scheduler.isRunning = false;
+    updated.scheduler.lastRunAt = new Date().toISOString();
+    updated.scheduler.lastProviderUsed =
+      specificProviderId || updated.aiConfig?.activeProviderId || 'gemini';
+    updated.scheduler.totalScansCompleted = (updated.scheduler.totalScansCompleted || 0) + 1;
+    updated.scheduler.nextRunAt = new Date(
+      Date.now() + (updated.scheduler.intervalMinutes || 60) * 60 * 1000
+    ).toISOString();
+
+    syncDiscoveredNeuronsFromReports(updated);
+    appendLog(
+      updated,
+      'success',
+      `Ciclo concluído (${reason}): ${reports.length} negócios/sistemas averiguados sob 4 visões especializadas e sincronizados ao Córtex Neural.`
+    );
+    saveScoutState(updated);
+    return updated;
+  } catch (err) {
+    const recovered = loadScoutState();
+    recovered.scheduler.isRunning = false;
+    appendLog(
+      recovered,
+      'error',
+      `Erro no ciclo de averiguação: ${err instanceof Error ? err.message : 'erro inesperado'}`
+    );
+    saveScoutState(recovered);
+    return recovered;
   }
-
-  const updated = loadScoutState();
-  updated.reports = reports;
-  updated.scheduler.isRunning = false;
-  updated.scheduler.lastRunAt = new Date().toISOString();
-  updated.scheduler.lastProviderUsed = specificProviderId || updated.aiConfig?.activeProvider || 'gemini';
-  updated.scheduler.totalScansCompleted = (updated.scheduler.totalScansCompleted || 0) + 1;
-  updated.scheduler.nextRunAt = new Date(
-    Date.now() + (updated.scheduler.intervalMinutes || 60) * 60 * 1000
-  ).toISOString();
-
-  syncDiscoveredNeuronsFromReports(updated);
-  appendLog(
-    updated,
-    'success',
-    `Ciclo concluído (${reason}): ${reports.length} negócios/sistemas averiguados sob 4 visões especializadas e sincronizados ao Córtex Neural.`
-  );
-  saveScoutState(updated);
-  return updated;
 }
 
 export async function inspectAndSaveSingleTarget(targetId, specificProviderId = null) {
@@ -1167,15 +1199,16 @@ export function startBackgroundScoutScheduler() {
 
 // === MOTOR DE AUTO-EVOLUÇÃO & PESQUISA ATIVA NA INTERNET ===
 
-export async function fetchWebKnowledge(topic) {
+export async function fetchWebKnowledge(topic, page = 1) {
   const query = (topic || 'web engineering patterns e-commerce').trim();
+  const safePage = Math.max(1, Number(page) || 1);
   const results = [];
 
   // 1. Pesquisa em Hacker News Stories (Algolia Search API pública)
   try {
-    const hnUrl = `https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(query)}&tags=story&hitsPerPage=5`;
+    const hnUrl = `https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(query)}&tags=story&hitsPerPage=5&page=${safePage - 1}`;
     const res = await fetch(hnUrl, {
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(5500),
       headers: { Accept: 'application/json' },
     });
     if (res.ok) {
@@ -1197,9 +1230,9 @@ export async function fetchWebKnowledge(topic) {
 
   // 2. Pesquisa em Repositórios do GitHub (GitHub Search API pública)
   try {
-    const ghUrl = `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=5`;
+    const ghUrl = `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=5&page=${safePage}`;
     const res = await fetch(ghUrl, {
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(5500),
       headers: {
         'User-Agent': 'MinhaIA-AutonomousAgent/1.0',
         Accept: 'application/vnd.github.v3+json',
@@ -1228,8 +1261,8 @@ export async function fetchWebKnowledge(topic) {
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, ' ')
       .split(/\s+/)
-      .find((w) => ['typescript', 'react', 'javascript', 'architecture', 'ecommerce', 'security', 'ai', 'node'].includes(w)) || 'typescript';
-    const devUrl = `https://dev.to/api/articles?tag=${encodeURIComponent(tagCandidate)}&top=30&per_page=4`;
+      .find((w) => ['typescript', 'react', 'javascript', 'architecture', 'ecommerce', 'security', 'ai', 'node', 'nextjs', 'tailwind', 'webdev'].includes(w)) || 'webdev';
+    const devUrl = `https://dev.to/api/articles?tag=${encodeURIComponent(tagCandidate)}&top=30&per_page=4&page=${safePage}`;
     const res = await fetch(devUrl, {
       signal: AbortSignal.timeout(6000),
       headers: { Accept: 'application/json', 'User-Agent': 'MinhaIA-AutonomousAgent/1.0' },
@@ -1451,21 +1484,30 @@ function mergeSolutionsIntoState(state, solutions) {
     lastResearchAt: null,
     totalSolutionsLearned: 0,
     activeTopic: 'Varredura Global da Internet',
+    globalScanCursor: 0,
     learnedSolutions: [],
   };
 
-  const existingUrls = new Set(
-    (state.selfEvolution.learnedSolutions || []).map((s) => `${s.sourceUrl}::${s.kind || 'utility'}`)
+  const existingKeys = new Set(
+    (state.selfEvolution.learnedSolutions || []).map(
+      (s) => `${String(s.sourceUrl || '').trim().toLowerCase()}::${String(s.title || '').trim().toLowerCase()}`
+    )
   );
-  const fresh = solutions.filter((s) => !existingUrls.has(`${s.sourceUrl}::${s.kind || 'utility'}`));
-  const toStore = fresh.length > 0 ? fresh : solutions;
+  const fresh = [];
+  for (const s of solutions) {
+    const key = `${String(s.sourceUrl || '').trim().toLowerCase()}::${String(s.title || '').trim().toLowerCase()}`;
+    if (!existingKeys.has(key)) {
+      existingKeys.add(key);
+      fresh.push(s);
+    }
+  }
 
   state.selfEvolution.lastResearchAt = new Date().toISOString();
-  state.selfEvolution.learnedSolutions = [...toStore, ...(state.selfEvolution.learnedSolutions || [])].slice(0, 80);
+  state.selfEvolution.learnedSolutions = [...fresh, ...(state.selfEvolution.learnedSolutions || [])].slice(0, 150);
   state.selfEvolution.totalSolutionsLearned = state.selfEvolution.learnedSolutions.length;
 
   const currentNeurons = state.discoveredNeurons || [];
-  for (const sol of toStore) {
+  for (const sol of fresh) {
     const neuronId = `neuron-${sol.id}`;
     if (!currentNeurons.some((n) => n.id === neuronId)) {
       currentNeurons.unshift({
@@ -1484,8 +1526,8 @@ function mergeSolutionsIntoState(state, solutions) {
       });
     }
   }
-  state.discoveredNeurons = currentNeurons.slice(0, 120);
-  return toStore;
+  state.discoveredNeurons = currentNeurons.slice(0, 180);
+  return fresh;
 }
 
 export async function runAutoResearchCycle(topic = null, specificProviderId = null) {
@@ -1516,34 +1558,62 @@ export async function runAutoResearchCycle(topic = null, specificProviderId = nu
   return { solutions: added, state };
 }
 
-export async function runInternetWideDiscovery(specificProviderId = null) {
+const GLOBAL_DISCOVERY_TRACKS = [
+  { topic: 'typescript react utility hooks validation', kind: 'utility' },
+  { topic: 'ecommerce json-ld schema webhook idempotency', kind: 'schema' },
+  { topic: 'clean architecture solid design patterns typescript', kind: 'principle' },
+  { topic: 'shopify vtex checkout conversion core web vitals', kind: 'store_pattern' },
+  { topic: 'zod trpc state management react performance', kind: 'utility' },
+  { topic: 'payment gateway pix stripe webhook queue schema', kind: 'schema' },
+  { topic: 'domain driven design hexagonal architecture node', kind: 'principle' },
+  { topic: 'luxury ecommerce branding dark ui accessibility', kind: 'store_pattern' },
+  { topic: 'llm context engineering cursor rules agents.md', kind: 'ai_rule' },
+  { topic: 'nodejs express rate limiting cache security headers', kind: 'utility' },
+  { topic: 'owasp api security lgpd compliance audit', kind: 'principle' },
+  { topic: 'watchmaking luxury jewelry ecommerce storefront', kind: 'store_pattern' },
+];
+
+export async function runInternetWideDiscovery(specificProviderId = null, overrideModel = null) {
   const state = loadScoutState();
+  const cursor = state.selfEvolution?.globalScanCursor || 0;
+  const page = (Math.floor(cursor / GLOBAL_DISCOVERY_TRACKS.length) % 4) + 1;
+
+  const selectedTracks = Array.from({ length: 4 }, (_, offset) => {
+    const idx = (cursor + offset) % GLOBAL_DISCOVERY_TRACKS.length;
+    return GLOBAL_DISCOVERY_TRACKS[idx];
+  });
+
+  const effectiveProvider =
+    specificProviderId === 'auto-rotate'
+      ? (await resolveEffectiveMiningProvider(state, { providerId: 'auto-rotate', cyclesCompleted: cursor })).providerId
+      : specificProviderId;
+
+  if (effectiveProvider === 'ollama') {
+    await ensureOllamaRunning();
+  }
+
   appendLog(
     state,
     'info',
-    `Iniciando Varredura Global pela Internet (Utilidades, Esquemas, Princípios e Lojas)${specificProviderId ? ` via ${specificProviderId}` : ''}...`
+    `Iniciando Varredura Global (página ${page}, trilhas ${selectedTracks.map((t) => t.kind).join('/')})${effectiveProvider ? ` via ${effectiveProvider}` : ''}...`
   );
   saveScoutState(state);
 
-  const tracks = [
-    { topic: 'typescript react utility hooks validation', kind: 'utility' },
-    { topic: 'ecommerce json-ld schema webhook idempotency', kind: 'schema' },
-    { topic: 'clean architecture solid design patterns typescript', kind: 'principle' },
-    { topic: 'shopify vtex checkout conversion core web vitals', kind: 'store_pattern' },
-  ];
+  const trackResults = await Promise.all(
+    selectedTracks.map(async (track) => {
+      const webItems = await fetchWebKnowledge(track.topic, page);
+      return synthesizeSolutionsFromWeb(
+        track.topic,
+        webItems,
+        state.aiConfig,
+        effectiveProvider,
+        track.kind,
+        overrideModel
+      );
+    })
+  );
 
-  const allDiscovered = [];
-  for (const track of tracks) {
-    const webItems = await fetchWebKnowledge(track.topic);
-    const synthesized = await synthesizeSolutionsFromWeb(
-      track.topic,
-      webItems,
-      state.aiConfig,
-      specificProviderId,
-      track.kind
-    );
-    allDiscovered.push(...synthesized);
-  }
+  const allDiscovered = trackResults.flat();
 
   // Também inclui padrões extraídos de schemas reais dos relatórios de lojas/sistemas já auditados
   for (const rep of (state.reports || []).slice(0, 4)) {
@@ -1568,15 +1638,26 @@ export async function runInternetWideDiscovery(specificProviderId = null) {
     }
   }
 
-  const added = mergeSolutionsIntoState(state, allDiscovered);
-  appendLog(
-    state,
-    'success',
-    `Varredura Global concluída: ${added.length} novos itens (utilidades, esquemas, princípios e padrões de lojas) populados no Córtex Neural!`
-  );
-  saveScoutState(state);
+  const freshState = loadScoutState();
+  freshState.selfEvolution = freshState.selfEvolution || {
+    autoResearchEnabled: true,
+    lastResearchAt: null,
+    totalSolutionsLearned: 0,
+    activeTopic: 'Varredura Global da Internet',
+    globalScanCursor: 0,
+    learnedSolutions: [],
+  };
+  freshState.selfEvolution.globalScanCursor = cursor + 4;
 
-  return { solutions: added, state };
+  const added = mergeSolutionsIntoState(freshState, allDiscovered);
+  appendLog(
+    freshState,
+    'success',
+    `Varredura Global concluída: ${added.length} novos itens inéditos adicionados ao acervo (total: ${freshState.selfEvolution.totalSolutionsLearned}).`
+  );
+  saveScoutState(freshState);
+
+  return { solutions: added, state: freshState };
 }
 
 export async function incorporateSolutionIntoCortex(solutionId) {
@@ -1610,6 +1691,38 @@ const MINING_QUEUE = [
   { topic: 'lgpd security headers owasp api protection', kind: 'principle' },
 ];
 
+async function resolveEffectiveMiningProvider(state, miningCfg) {
+  const providers = state.aiConfig?.providers || [];
+
+  if (miningCfg.providerId === 'auto-rotate') {
+    const ollamaRuntime = await inspectOllamaRuntime();
+    const ready = providers.filter((p) => {
+      if (p.id === 'ollama') return ollamaRuntime.installed || ollamaRuntime.running;
+      if (p.id === 'gemini') return Boolean((p.apiKey || process.env.GEMINI_API_KEY || '').trim());
+      return Boolean((p.apiKey || '').trim());
+    });
+    if (ready.length === 0) {
+      return { providerId: 'gemini', model: 'gemini-2.5-flash' };
+    }
+    const chosen = ready[(miningCfg.cyclesCompleted || 0) % ready.length];
+    return { providerId: chosen.id, model: chosen.model };
+  }
+
+  const targetProv = providers.find((p) => p.id === miningCfg.providerId);
+  if (!targetProv) {
+    return { providerId: miningCfg.providerId, model: miningCfg.model };
+  }
+
+  // Evita enviar nome de modelo do Ollama (ex: qwen2.5-coder:7b) para OpenAI/Gemini/Claude/Groq
+  const looksLikeOllamaModel = /:|\bqwen\b|\bllama3\.2\b/i.test(miningCfg.model || '');
+  const resolvedModel =
+    miningCfg.providerId !== 'ollama' && looksLikeOllamaModel
+      ? targetProv.model
+      : miningCfg.model || targetProv.model;
+
+  return { providerId: targetProv.id, model: resolvedModel };
+}
+
 export async function updateMiningConfig(patch) {
   const state = loadScoutState();
   const prev = state.mining || defaultMiningState('qwen2.5-coder:7b');
@@ -1619,8 +1732,19 @@ export async function updateMiningConfig(patch) {
     typeof patch.providerId === 'string' && patch.providerId.trim()
       ? patch.providerId.trim()
       : prev.providerId;
-  const nextModel =
+
+  let nextModel =
     typeof patch.model === 'string' && patch.model.trim() ? patch.model.trim() : prev.model;
+
+  if (nextProviderId !== prev.providerId && !patch.model) {
+    if (nextProviderId === 'auto-rotate') {
+      nextModel = 'Rotação Multi-IA';
+    } else {
+      const prov = (state.aiConfig?.providers || []).find((p) => p.id === nextProviderId);
+      if (prov?.model) nextModel = prov.model;
+    }
+  }
+
   const autoStartOllama =
     typeof patch.autoStartOllama === 'boolean' ? patch.autoStartOllama : prev.autoStartOllama;
 
@@ -1639,7 +1763,7 @@ export async function updateMiningConfig(patch) {
       : 'Mineração contínua pausada',
   };
 
-  if (nextEnabled && nextProviderId === 'ollama' && autoStartOllama) {
+  if (nextEnabled && (nextProviderId === 'ollama' || nextProviderId === 'auto-rotate') && autoStartOllama) {
     await ensureOllamaRunning();
   }
 
@@ -1663,27 +1787,29 @@ export async function runSingleMiningStep(reason = 'manual') {
   const miningCfg = initialState.mining || defaultMiningState('qwen2.5-coder:7b');
   const trackIdx = (miningCfg.currentTopicIndex || 0) % MINING_QUEUE.length;
   const track = MINING_QUEUE[trackIdx];
+  const resolved = await resolveEffectiveMiningProvider(initialState, miningCfg);
 
   initialState.mining = {
     ...miningCfg,
     isMiningNow: true,
-    currentTaskLabel: `Minerando [${track.kind.toUpperCase()}]: ${track.topic}`,
+    currentTaskLabel: `Minerando [${track.kind.toUpperCase()}] via ${resolved.providerId.toUpperCase()} (${resolved.model}): ${track.topic}`,
   };
   saveScoutState(initialState);
 
   try {
-    if (miningCfg.providerId === 'ollama' && miningCfg.autoStartOllama) {
+    if (resolved.providerId === 'ollama' && miningCfg.autoStartOllama) {
       await ensureOllamaRunning();
     }
 
-    const webItems = await fetchWebKnowledge(track.topic);
+    const page = (Math.floor((miningCfg.cyclesCompleted || 0) / MINING_QUEUE.length) % 4) + 1;
+    const webItems = await fetchWebKnowledge(track.topic, page);
     const minedSolutions = await synthesizeSolutionsFromWeb(
       track.topic,
       webItems,
       initialState.aiConfig,
-      miningCfg.providerId,
+      resolved.providerId,
       track.kind,
-      miningCfg.model
+      resolved.model
     );
 
     const freshState = loadScoutState();
@@ -1694,7 +1820,7 @@ export async function runSingleMiningStep(reason = 'manual') {
       const targetIdx = (miningCfg.cyclesCompleted || 0) % freshState.targets.length;
       const targetToRefresh = freshState.targets[targetIdx];
       try {
-        const rep = await inspectSingleTarget(targetToRefresh, freshState.aiConfig, miningCfg.providerId);
+        const rep = await inspectSingleTarget(targetToRefresh, freshState.aiConfig, resolved.providerId);
         const repIdx = (freshState.reports || []).findIndex((r) => r.targetId === targetToRefresh.id);
         if (repIdx >= 0) freshState.reports[repIdx] = rep;
         else freshState.reports.unshift(rep);
@@ -1716,14 +1842,14 @@ export async function runSingleMiningStep(reason = 'manual') {
       lastCycleAt: new Date().toISOString(),
       nextCycleAt: miningCfg.enabled ? new Date(Date.now() + intervalMs).toISOString() : null,
       currentTaskLabel: miningCfg.enabled
-        ? `Último: ${track.topic} · Próximo: ${MINING_QUEUE[nextIdx].topic}`
+        ? `Último (${resolved.providerId.toUpperCase()}): ${track.topic} · Próximo: ${MINING_QUEUE[nextIdx].topic}`
         : `Ciclo concluído (${track.topic})`,
     };
 
     appendLog(
       freshState,
       'success',
-      `[Mineração #${freshState.mining.cyclesCompleted} · ${reason}] ${added.length} itens extraídos de "${track.topic}" via ${miningCfg.providerId.toUpperCase()} (${miningCfg.model}).`
+      `[Mineração #${freshState.mining.cyclesCompleted} · ${reason}] +${added.length} itens de "${track.topic}" via ${resolved.providerId.toUpperCase()} (${resolved.model}).`
     );
     saveScoutState(freshState);
     return { skipped: false, state: freshState, minedItems: added };
