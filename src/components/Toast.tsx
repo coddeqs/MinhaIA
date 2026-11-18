@@ -57,33 +57,29 @@ export const toast = {
 
 const KIND_STYLE: Record<
   ToastKind,
-  { border: string; bg: string; color: string; Icon: typeof CheckCircle; defaultTitle: string }
+  { border: string; color: string; Icon: typeof CheckCircle; defaultTitle: string }
 > = {
   success: {
-    border: 'border-emerald-500/35',
-    bg: 'bg-[#0b1611]',
-    color: 'text-emerald-400',
+    border: 'border-l-emerald-500',
+    color: 'text-emerald-500',
     Icon: CheckCircle,
     defaultTitle: 'Concluído',
   },
   error: {
-    border: 'border-red-500/35',
-    bg: 'bg-[#180c0d]',
-    color: 'text-red-400',
+    border: 'border-l-red-500',
+    color: 'text-red-500',
     Icon: XCircle,
     defaultTitle: 'Erro',
   },
   warning: {
-    border: 'border-amber-500/35',
-    bg: 'bg-[#171209]',
-    color: 'text-amber-400',
+    border: 'border-l-amber-500',
+    color: 'text-amber-500',
     Icon: AlertTriangle,
     defaultTitle: 'Atenção',
   },
   info: {
-    border: 'border-[#c59b27]/40',
-    bg: 'bg-[#0e1017]',
-    color: 'text-[#c59b27]',
+    border: 'border-l-blue-500',
+    color: 'text-blue-500',
     Icon: Info,
     defaultTitle: 'MinhaIA',
   },
@@ -115,21 +111,21 @@ export function ToastHost() {
           <div
             key={item.id}
             data-ref={`toast-${item.kind}`}
-            className={`pointer-events-auto border ${cfg.border} ${cfg.bg} p-4 shadow-2xl flex items-start gap-3`}
+            className={`pointer-events-auto rounded-xl border border-[var(--border-hairline)] border-l-4 ${cfg.border} bg-[var(--bg-surface)] p-4 shadow-xl flex items-start gap-3`}
           >
             <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${cfg.color}`} />
             <div className="flex-1 min-w-0">
-              <p className={`text-[11px] font-mono uppercase tracking-wider ${cfg.color}`}>
+              <p className={`text-[11px] font-mono font-semibold uppercase tracking-wider ${cfg.color}`}>
                 {item.title ?? cfg.defaultTitle}
               </p>
-              <p className="text-xs text-zinc-200 mt-1 leading-relaxed">{item.message}</p>
+              <p className="text-xs text-[var(--text-primary)] mt-1 leading-relaxed">{item.message}</p>
             </div>
             <button
               id={`btn-toast-close-${item.id}`}
               data-ref="toast-close"
               type="button"
               onClick={() => dismiss(item.id)}
-              className="text-zinc-500 hover:text-white transition cursor-pointer"
+              className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition cursor-pointer"
               aria-label="Fechar notificação"
             >
               <X className="w-3.5 h-3.5" />

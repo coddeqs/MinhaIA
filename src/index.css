@@ -1,47 +1,176 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cinzel", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Tokens Base Datechnologia (TOKENS_TAILWIND_V4) */
+  --color-bg-cockpit: #0b0d12;
+  --color-surface-elevated: #12151e;
+  --color-surface-card: #181c28;
+  --color-border-hairline: rgba(255, 255, 255, 0.09);
+  --color-status-success: #00e676;
+  --color-status-info: #3b82f6;
+  --color-status-warning: #f59e0b;
 }
 
-:root {
+:root,
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-obsidian: #08090c;
-  --bg-studio-dark: #050608;
-  --bg-surface: #0e1017;
-  --bg-card: #141416;
-  --accent-gold: #c59b27;
-  --accent-gold-glow: #d4af37;
-  --border-hairline: rgba(255, 255, 255, 0.1);
+  --bg-app: #0b0d12;
+  --bg-sidebar: #0e1118;
+  --bg-surface: #12151e;
+  --bg-card: #181c28;
+  --bg-input: #0d1017;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-contrast: #ffffff;
+  --status-success: #00e676;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
 }
 
-html,
-body {
-  background-color: var(--bg-obsidian);
-  color: #f5f5f5;
-  font-family: var(--font-sans);
-  overflow-x: hidden;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-app: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-card: #f1f5f9;
+  --bg-input: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-hairline: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-contrast: #ffffff;
+  --status-success: #059669;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 20px -10px rgba(15, 23, 42, 0.08);
 }
 
-/* Scrollbar Editorial Dark */
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent-primary) 28%, transparent);
+    color: var(--text-primary);
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Scrollbar Moderna Adaptativa */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050608;
+  background: var(--bg-app);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2e;
-  border-radius: 3px;
+  background: var(--border-strong);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c59b27;
+  background: var(--accent-primary);
+}
+
+/* Suavização Bento & Ponte de Tema para componentes internos */
+.bento-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  box-shadow: var(--card-shadow);
+}
+
+/* Adaptação limpa para views internas ao alternar entre Dark Cockpit e Light Studio */
+[data-theme="light"] main .bg-\[\#0e1017\],
+[data-theme="light"] main .bg-\[\#08090c\],
+[data-theme="light"] main .bg-\[\#141416\] {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] main .bg-\[\#050608\],
+[data-theme="light"] main .bg-\[\#08090c\]\/70,
+[data-theme="light"] main .bg-\[\#08090c\]\/80 {
+  background-color: var(--bg-card) !important;
+}
+
+[data-theme="light"] main .border-white\/10,
+[data-theme="light"] main .border-white\/15,
+[data-theme="light"] main .border-white\/20,
+[data-theme="light"] main .border-white\/5 {
+  border-color: var(--border-hairline) !important;
+}
+
+[data-theme="light"] main .text-white {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] main .text-zinc-300,
+[data-theme="light"] main .text-zinc-400 {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] main .text-zinc-500 {
+  color: var(--text-muted) !important;
+}
+
+/* Modernização de geometria: cantos suaves nos cards e botões internos */
+main section > div.grid > div,
+main section > div.grid > article,
+main section > form {
+  border-radius: 0.75rem;
+}
+
+main input,
+main select,
+main textarea {
+  border-radius: 0.5rem;
+}
+
+/* Suporte a Forced Colors (Windows Alto Contraste) */
+@media (forced-colors: active) {
+  .bento-card,
+  [aria-current="page"] {
+    border: 1px solid CanvasText;
+  }
 }
 
 @keyframes pulseSynapse {

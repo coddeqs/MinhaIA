@@ -48,14 +48,14 @@ export function AntigravityBrainView({ history }: AntigravityBrainViewProps) {
       data-ref="antigravity-brain-view"
       className="max-w-7xl mx-auto px-6 py-8 space-y-8"
     >
-      <div className="border-b border-white/10 pb-6 space-y-1.5">
-        <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#c59b27]">
+      <div className="border-b border-[var(--border-hairline)] pb-6 space-y-1.5">
+        <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--accent-primary)]">
           Integração Nativa com o Agente
         </p>
-        <h2 className="text-2xl font-display uppercase tracking-[0.12em] text-white">
+        <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
           Plugin Global &ldquo;minha-ia&rdquo; no Antigravity
         </h2>
-        <p className="text-sm text-zinc-400 max-w-3xl">
+        <p className="text-sm text-[var(--text-secondary)] max-w-3xl">
           Além desta aplicação web, seu padrão foi empacotado em um plugin global no Antigravity.
           Em qualquer nova conversa ou pasta que você abrir no futuro, o agente já conhece sua stack,
           suas restrições visuais e seus contratos da Datechnologia.
@@ -66,15 +66,15 @@ export function AntigravityBrainView({ history }: AntigravityBrainViewProps) {
         <div
           id="plugin-card-rules"
           data-ref="plugin-component-card"
-          className="bg-[#0e1017] border border-white/10 p-6 space-y-3"
+          className="bento-card p-6 space-y-3"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#c59b27]">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--accent-primary)]">
               Regra Global (Always On)
             </span>
-            <Cpu className="w-4 h-4 text-[#c59b27]" />
+            <Cpu className="w-4 h-4 text-[var(--accent-primary)]" />
           </div>
-          <h3 className="font-display text-base uppercase tracking-wider text-white">
+          <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
             rules/AGENTS.md
           </h3>
           <p className="text-xs text-zinc-400 leading-relaxed">
