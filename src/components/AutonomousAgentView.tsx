@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import {
   Activity,
-  BookOpen,
   Bot,
   Check,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
   Code2,
   Compass,
@@ -18,21 +18,27 @@ import {
   Lightbulb,
   Network,
   Palette,
+  Pause,
   Play,
   Plus,
+  Power,
   RefreshCw,
   Save,
   Scale,
   Search,
   ShieldCheck,
+  Terminal,
   Trash2,
   XCircle,
 } from 'lucide-react';
 import { neuralGraphService } from '../services/neuralGraphService';
 import {
+  AiEvaluationRecord,
   AiProviderConfig,
   KnowledgeKind,
   LearnedSolution,
+  OllamaRuntimeStatus,
+  ScannedProjectInfo,
   ScoutReport,
   ScoutServerState,
 } from '../types';
@@ -139,7 +145,7 @@ const KIND_LABELS: Record<KnowledgeKind, string> = {
 };
 
 export function AutonomousAgentView() {
-  const [subView, setSubView] = useState<'scout' | 'auto-research' | 'ai-hub'>('scout');
+  const [subView, setSubView] = useState<'scout' | 'auto-research' | 'audit' | 'ai-hub'>('scout');
   const [serverState, setServerState] = useState<ScoutServerState>(FALLBACK_STATE);
   const [isLoading, setIsLoading] = useState(false);
   const [runningTargetId, setRunningTargetId] = useState<string | null>(null);
@@ -150,6 +156,20 @@ export function AutonomousAgentView() {
   const [isGlobalScanning, setIsGlobalScanning] = useState(false);
   const [kindFilter, setKindFilter] = useState<'all' | KnowledgeKind>('all');
   const [copiedSolSnippetId, setCopiedSolSnippetId] = useState<string | null>(null);
+
+  // Ollama & Mineração Contínua por Tempo Indeterminado
+  const [ollamaRuntime, setOllamaRuntime] = useState<OllamaRuntimeStatus | null>(null);
+  const [isStartingOllama, setIsStartingOllama] = useState(false);
+  const [isMiningStepRunning, setIsMiningStepRunning] = useState(false);
+
+  // Auditoria & Avaliação Sob Demanda por IA
+  const [evalTargetType, setEvalTargetType] = useState<'url' | 'project' | 'code'>('url');
+  const [evalInput, setEvalInput] = useState('https://iv-relojoalheria.onrender.com');
+  const [evalFocus, setEvalFocus] = useState('Auditoria Completa (4 Lentes Datechnologia)');
+  const [evalProviderId, setEvalProviderId] = useState<string>('ollama');
+  const [evalModel, setEvalModel] = useState<string>('qwen2.5-coder:14b');
+  const [isEvaluating, setIsEvaluating] = useState(false);
+  const [workspaceProjects, setWorkspaceProjects] = useState<ScannedProjectInfo[]>([]);
 
   // Novo alvo
   const [newName, setNewName] = useState('');
@@ -187,13 +207,171 @@ export function AutonomousAgentView() {
     }
   };
 
+  const fetchOllamaStatus = async () => {
+    try {
+      const res = await fetch('/api/ollama/status');
+      if (!res.ok) return;
+      const data = (await res.json()) as { ok: boolean; runtime?: OllamaRuntimeStatus };
+      if (data.ok && data.runtime) {
+        setOllamaRuntime(data.runtime);
+        if (data.runtime.models.length > 0) {
+          const auditPreferred =
+            data.runtime.models.find((m) => m.includes('14b')) || data.runtime.models[0];
+          setEvalModel((curr) => (data.runtime?.models.includes(curr) ? curr : auditPreferred));
+        }
+      }
+    } catch {
+      // ignora
+    }
+  };
+
+  const fetchProjectsList = async () => {
+    try {
+      const res = await fetch('/api/projects-scan');
+      if (!res.ok) return;
+      const data = (await res.json()) as { projects?: ScannedProjectInfo[] };
+      if (Array.isArray(data.projects)) setWorkspaceProjects(data.projects);
+    } catch {
+      // ignora
+    }
+  };
+
   useEffect(() => {
     void fetchServerState();
+    void fetchOllamaStatus();
+    void fetchProjectsList();
     const timer = window.setInterval(() => {
       void fetchServerState();
-    }, 12000);
+      void fetchOllamaStatus();
+    }, 10000);
     return () => window.clearInterval(timer);
   }, []);
+
+  const handleStartOllama = async () => {
+    setIsStartingOllama(true);
+    try {
+      const res = await fetch('/api/ollama/start', { method: 'POST' });
+      const data = (await res.json()) as { ok: boolean; runtime?: OllamaRuntimeStatus };
+      if (data.ok && data.runtime) {
+        setOllamaRuntime(data.runtime);
+        if (data.runtime.running) {
+          toast.success(
+            `Ollama Local ONLINE (${data.runtime.models.length} modelos prontos: ${data.runtime.models.join(', ')})`
+          );
+        } else {
+          toast.warning('Não foi possível iniciar o Ollama automaticamente nesta máquina.');
+        }
+      }
+    } catch {
+      toast.error('Erro ao comunicar com o servidor para iniciar Ollama.');
+    } finally {
+      setIsStartingOllama(false);
+    }
+  };
+
+  const handleUpdateMining = async (patch: {
+    enabled?: boolean;
+    intervalSeconds?: number;
+    providerId?: string;
+    model?: string;
+    runSoon?: boolean;
+  }) => {
+    try {
+      const res = await fetch('/api/mining/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+      const data = (await res.json()) as { ok: boolean; state?: ScoutServerState; error?: string };
+      if (!res.ok || !data.ok || !data.state) {
+        toast.error(data.error ?? 'Erro ao atualizar mineração contínua.');
+        return;
+      }
+      setServerState(data.state);
+      void fetchOllamaStatus();
+      toast.info(
+        data.state.mining?.enabled
+          ? `Mineração Contínua ATIVA (${data.state.mining.providerId.toUpperCase()} · ${data.state.mining.model}).`
+          : 'Mineração Contínua pausada.'
+      );
+    } catch {
+      toast.error('Falha ao atualizar configuração de mineração.');
+    }
+  };
+
+  const handleRunMiningStep = async () => {
+    setIsMiningStepRunning(true);
+    try {
+      const res = await fetch('/api/mining/step', { method: 'POST' });
+      const data = (await res.json()) as {
+        ok: boolean;
+        skipped?: boolean;
+        minedItems?: LearnedSolution[];
+        state?: ScoutServerState;
+        error?: string;
+      };
+      if (!res.ok || !data.ok || !data.state) {
+        toast.error(data.error ?? 'Erro ao executar ciclo de mineração.');
+        return;
+      }
+      setServerState(data.state);
+      if (data.skipped) {
+        toast.info('Já existe uma mineração em execução agora.');
+        return;
+      }
+      neuralGraphService.syncServerStateIntoCortex(
+        data.state.reports || [],
+        data.state.selfEvolution?.learnedSolutions || []
+      );
+      toast.success(
+        `Ciclo minerado! +${data.minedItems?.length ?? 0} itens incorporados no Córtex Neural.`
+      );
+    } catch {
+      toast.error('Erro de comunicação ao minerar ciclo.');
+    } finally {
+      setIsMiningStepRunning(false);
+    }
+  };
+
+  const handleRunAiEvaluation = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!evalInput.trim()) {
+      toast.warning('Informe uma URL, projeto ou código para auditar.');
+      return;
+    }
+    setIsEvaluating(true);
+    try {
+      const res = await fetch('/api/ai/evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targetType: evalTargetType,
+          input: evalInput,
+          focus: evalFocus,
+          providerId: evalProviderId,
+          model: evalProviderId === 'ollama' ? evalModel : undefined,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok: boolean;
+        evaluation?: AiEvaluationRecord;
+        state?: ScoutServerState;
+        error?: string;
+      };
+      if (!res.ok || !data.ok || !data.state) {
+        toast.error(data.error ?? 'Erro na auditoria por IA.');
+        return;
+      }
+      setServerState(data.state);
+      toast.success(
+        `Avaliação concluída (${data.evaluation?.overallScore ?? 0}/100) via ${data.evaluation?.providerName}.`
+      );
+    } catch {
+      toast.error('Erro ao conectar com o servidor local durante a auditoria.');
+    } finally {
+      setIsEvaluating(false);
+    }
+  };
 
   const handleRunAllNow = async (overrideProvider?: string) => {
     setIsLoading(true);
@@ -561,7 +739,21 @@ export function AutonomousAgentView() {
             }`}
           >
             <Compass className="w-4 h-4 text-[#c59b27]" />
-            Auto-Evolução &amp; Pesquisa Web ({serverState.selfEvolution?.learnedSolutions?.length ?? 0})
+            Mineração Ollama &amp; Radar ({serverState.selfEvolution?.learnedSolutions?.length ?? 0})
+          </button>
+          <button
+            id="btn-subtab-audit"
+            data-ref="subtab-audit"
+            type="button"
+            onClick={() => setSubView('audit')}
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
+              subView === 'audit'
+                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
+                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+            }`}
+          >
+            <ClipboardCheck className="w-4 h-4 text-emerald-400" />
+            Auditoria &amp; Avaliação IA ({serverState.evaluations?.length ?? 0})
           </button>
           <button
             id="btn-subtab-ai-hub"
@@ -1113,9 +1305,219 @@ export function AutonomousAgentView() {
         </>
       )}
 
-      {/* SUB-ABA 2: AUTO-EVOLUÇÃO & RADAR GLOBAL DA INTERNET */}
+      {/* SUB-ABA 2: AUTO-EVOLUÇÃO, MINERAÇÃO CONTÍNUA (OLLAMA) & RADAR GLOBAL */}
       {subView === 'auto-research' && (
         <div className="space-y-8">
+          {/* Painel de Mineração Contínua na Máquina (Ollama por Tempo Indeterminado) */}
+          <div
+            id="ollama-continuous-mining-panel"
+            data-ref="ollama-mining-panel"
+            className={`bg-[#0e1017] border p-6 space-y-5 ${
+              serverState.mining?.enabled ? 'border-emerald-500/45' : 'border-[#c59b27]/35'
+            }`}
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full ${
+                      serverState.mining?.enabled
+                        ? serverState.mining.isMiningNow
+                          ? 'bg-[#c59b27] animate-pulse'
+                          : 'bg-emerald-400'
+                        : 'bg-zinc-500'
+                    }`}
+                  />
+                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#c59b27]">
+                    Mineração Contínua Local · Tempo Indeterminado (Custo Zero)
+                  </span>
+                  {ollamaRuntime && (
+                    <span
+                      className={`text-[10px] font-mono px-2 py-0.5 border ${
+                        ollamaRuntime.running
+                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                          : 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+                      }`}
+                    >
+                      Ollama: {ollamaRuntime.running ? 'ONLINE (11434)' : ollamaRuntime.installed ? 'PARADO' : 'NÃO DETECTADO'}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-lg font-display uppercase tracking-wider text-white">
+                  Minerador Autônomo de Dados com Ollama Local
+                </h3>
+                <p className="text-xs text-zinc-400 max-w-2xl leading-relaxed">
+                  Deixe sua máquina minerando repositórios GitHub, lojas, esquemas e princípios em fila
+                  rotativa sem custo de API e com controle seguro de intervalo para não sobrecarregar a CPU.
+                </p>
+              </div>
+
+              {/* Ações Principais Ollama & Daemon */}
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                {ollamaRuntime && !ollamaRuntime.running && ollamaRuntime.installed && (
+                  <button
+                    id="btn-start-ollama-daemon"
+                    data-ref="start-ollama"
+                    type="button"
+                    disabled={isStartingOllama}
+                    onClick={() => void handleStartOllama()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-xs font-mono uppercase tracking-wider hover:bg-emerald-500/20 cursor-pointer disabled:opacity-50"
+                  >
+                    <Power className={`w-3.5 h-3.5 ${isStartingOllama ? 'animate-spin' : ''}`} />
+                    {isStartingOllama ? 'Ligando Ollama...' : 'Ligar Ollama Local'}
+                  </button>
+                )}
+
+                <button
+                  id="btn-toggle-continuous-mining"
+                  data-ref="toggle-continuous-mining"
+                  type="button"
+                  onClick={() =>
+                    void handleUpdateMining({
+                      enabled: !serverState.mining?.enabled,
+                      runSoon: !serverState.mining?.enabled,
+                    })
+                  }
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-widest transition cursor-pointer ${
+                    serverState.mining?.enabled
+                      ? 'bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/30'
+                      : 'bg-[#c59b27] text-black hover:bg-[#d4af37]'
+                  }`}
+                >
+                  {serverState.mining?.enabled ? (
+                    <>
+                      <Pause className="w-3.5 h-3.5" />
+                      Pausar Mineração
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-3.5 h-3.5" />
+                      Ativar Mineração Contínua
+                    </>
+                  )}
+                </button>
+
+                <button
+                  id="btn-run-mining-step"
+                  data-ref="run-mining-step"
+                  type="button"
+                  disabled={isMiningStepRunning || serverState.mining?.isMiningNow}
+                  onClick={() => void handleRunMiningStep()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/15 bg-[#050608] text-xs font-mono text-zinc-200 hover:border-[#c59b27] cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw
+                    className={`w-3.5 h-3.5 text-[#c59b27] ${
+                      isMiningStepRunning || serverState.mining?.isMiningNow ? 'animate-spin' : ''
+                    }`}
+                  />
+                  Minerar 1 Ciclo Agora
+                </button>
+              </div>
+            </div>
+
+            {/* Controles de Modelo, Cadência & Telemetria da Mineração */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div className="md:col-span-3">
+                <label
+                  htmlFor="select-mining-provider"
+                  className="block text-[10px] font-mono uppercase text-zinc-400 mb-1"
+                >
+                  Motor de Mineração
+                </label>
+                <select
+                  id="select-mining-provider"
+                  data-ref="mining-provider-select"
+                  value={serverState.mining?.providerId || 'ollama'}
+                  onChange={(e) => void handleUpdateMining({ providerId: e.target.value })}
+                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+                >
+                  {editableProviders.map((prov) => (
+                    <option key={prov.id} value={prov.id} className="bg-[#08090c] text-white">
+                      {prov.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="md:col-span-3">
+                <label
+                  htmlFor="select-mining-model"
+                  className="block text-[10px] font-mono uppercase text-zinc-400 mb-1"
+                >
+                  Modelo Local (Ollama)
+                </label>
+                <select
+                  id="select-mining-model"
+                  data-ref="mining-model-select"
+                  value={serverState.mining?.model || 'qwen2.5-coder:7b'}
+                  onChange={(e) => void handleUpdateMining({ model: e.target.value })}
+                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                >
+                  {(ollamaRuntime?.models?.length
+                    ? ollamaRuntime.models
+                    : ['qwen2.5-coder:7b', 'qwen2.5-coder:14b']
+                  ).map((m) => (
+                    <option key={m} value={m} className="bg-[#08090c] text-white">
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="md:col-span-3">
+                <label
+                  htmlFor="select-mining-interval"
+                  className="block text-[10px] font-mono uppercase text-zinc-400 mb-1"
+                >
+                  Pausa Entre Ciclos (Controle CPU)
+                </label>
+                <select
+                  id="select-mining-interval"
+                  data-ref="mining-interval-select"
+                  value={serverState.mining?.intervalSeconds ?? 180}
+                  onChange={(e) =>
+                    void handleUpdateMining({ intervalSeconds: Number(e.target.value) })
+                  }
+                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                >
+                  <option value={60}>1 minuto (Agressivo)</option>
+                  <option value={180}>3 minutos (Equilibrado)</option>
+                  <option value={300}>5 minutos (Leve p/ CPU)</option>
+                  <option value={900}>15 minutos (Ultra Leve)</option>
+                  <option value={1800}>30 minutos</option>
+                </select>
+              </div>
+
+              <div className="md:col-span-3 bg-[#050608] border border-white/10 px-3.5 py-2 flex items-center justify-between">
+                <div>
+                  <p className="text-[10px] font-mono uppercase text-zinc-500">Ciclos</p>
+                  <p className="text-base font-mono font-semibold text-white">
+                    {serverState.mining?.cyclesCompleted ?? 0}
+                  </p>
+                </div>
+                <div className="w-px h-7 bg-white/10" />
+                <div className="text-right">
+                  <p className="text-[10px] font-mono uppercase text-zinc-500">Minerados</p>
+                  <p className="text-base font-mono font-semibold text-[#c59b27]">
+                    {serverState.mining?.totalMinedItems ?? 0}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#050608] border border-white/10 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
+              <span className="flex items-center gap-2 truncate">
+                <Terminal className="w-3.5 h-3.5 text-[#c59b27] shrink-0" />
+                {serverState.mining?.currentTaskLabel || 'Aguardando ativação'}
+              </span>
+              {serverState.mining?.lastCycleAt && (
+                <span className="text-zinc-500 shrink-0">
+                  Última mineração: {new Date(serverState.mining.lastCycleAt).toLocaleTimeString('pt-BR')}
+                </span>
+              )}
+            </div>
+          </div>
+
           {/* Painel de Controle de Auto-Evolução */}
           <div className="bg-[#0e1017] border border-white/10 p-6 space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
@@ -1455,7 +1857,406 @@ export function AutonomousAgentView() {
         </div>
       )}
 
-      {/* SUB-ABA 3: HUB MULTI-IA & CONTA GOOGLE GEMINI */}
+      {/* SUB-ABA 3: AUDITORIA & AVALIAÇÃO SOB DEMANDA POR IA */}
+      {subView === 'audit' && (
+        <div className="space-y-8">
+          <form
+            id="form-ai-evaluation"
+            data-ref="ai-evaluation-form"
+            onSubmit={(e) => void handleRunAiEvaluation(e)}
+            className="bg-[#0e1017] border border-white/10 p-6 space-y-5"
+          >
+            <div className="border-b border-white/10 pb-4 space-y-1">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-emerald-400 flex items-center gap-1.5">
+                <ClipboardCheck className="w-3.5 h-3.5" />
+                Parecer Técnico, Comercial, Segurança &amp; UX
+              </span>
+              <h3 className="text-lg font-display uppercase tracking-wider text-white">
+                Pedir para a IA Auditar e Avaliar Site, Projeto ou Código
+              </h3>
+              <p className="text-xs text-zinc-400 max-w-3xl leading-relaxed">
+                Submeta qualquer URL da internet, um dos seus projetos em <code className="font-mono text-[#c59b27]">Desktop\Projetos</code> ou
+                um trecho de código/proposta para a IA (inclusive <strong>Ollama qwen2.5-coder:14b</strong> local) emitir notas, riscos e recomendações.
+              </p>
+            </div>
+
+            {/* Seletor de Tipo de Alvo */}
+            <div className="flex flex-wrap gap-2">
+              {(
+                [
+                  ['url', 'URL de Site / Loja', Globe],
+                  ['project', 'Projeto do Meu Disco', Layers],
+                  ['code', 'Código / Regra / Contrato', Code2],
+                ] as const
+              ).map(([tKey, tLabel, Icon]) => (
+                <button
+                  key={tKey}
+                  id={`btn-eval-type-${tKey}`}
+                  data-ref={`eval-type-${tKey}`}
+                  type="button"
+                  onClick={() => {
+                    setEvalTargetType(tKey);
+                    if (tKey === 'url') {
+                      setEvalInput('https://iv-relojoalheria.onrender.com');
+                    } else if (tKey === 'project') {
+                      setEvalInput(workspaceProjects[0]?.name || 'Iv-Relojoalheria');
+                    } else {
+                      setEvalInput('');
+                    }
+                  }}
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
+                    evalTargetType === tKey
+                      ? 'border-[#c59b27] bg-[#c59b27]/20 text-[#d4af37]'
+                      : 'border-white/10 bg-[#050608] text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {tLabel}
+                </button>
+              ))}
+            </div>
+
+            {/* Campo do Alvo */}
+            <div className="space-y-2">
+              <label
+                htmlFor="input-eval-target"
+                className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400"
+              >
+                {evalTargetType === 'url'
+                  ? 'URL do Negócio, Loja ou Sistema para Auditar'
+                  : evalTargetType === 'project'
+                    ? 'Selecione o Projeto em Desktop\\Projetos'
+                    : 'Cole o Código TypeScript, Firestore Rules, HTML ou Texto para Avaliação'}
+              </label>
+
+              {evalTargetType === 'url' && (
+                <div className="space-y-2">
+                  <input
+                    id="input-eval-target"
+                    data-ref="eval-url-input"
+                    type="text"
+                    value={evalInput}
+                    onChange={(e) => setEvalInput(e.target.value)}
+                    placeholder="https://exemplo.com.br"
+                    className="w-full bg-[#050608] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  />
+                  {serverState.targets.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {serverState.targets.slice(0, 6).map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setEvalInput(t.url)}
+                          className="text-[10px] font-mono px-2 py-0.5 bg-[#050608] border border-white/10 text-zinc-400 hover:border-[#c59b27] hover:text-white cursor-pointer"
+                        >
+                          {t.name}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {evalTargetType === 'project' && (
+                <select
+                  id="input-eval-target"
+                  data-ref="eval-project-select"
+                  value={evalInput}
+                  onChange={(e) => setEvalInput(e.target.value)}
+                  className="w-full bg-[#050608] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                >
+                  {(workspaceProjects.length > 0
+                    ? workspaceProjects.map((p) => p.name)
+                    : ['Iv-Relojoalheria', 'Royaltattoosuply', 'gorunn_gestao', 'MinhaIA']
+                  ).map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              )}
+
+              {evalTargetType === 'code' && (
+                <textarea
+                  id="input-eval-target"
+                  data-ref="eval-code-textarea"
+                  rows={6}
+                  value={evalInput}
+                  onChange={(e) => setEvalInput(e.target.value)}
+                  placeholder="Cole aqui o componente React, service, regra firestore.rules ou texto comercial..."
+                  className="w-full bg-[#050608] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                />
+              )}
+            </div>
+
+            {/* Foco, Provedor e Botão Executar */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+              <div className="md:col-span-5">
+                <label
+                  htmlFor="select-eval-focus"
+                  className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-1"
+                >
+                  Foco da Auditoria &amp; Avaliação
+                </label>
+                <select
+                  id="select-eval-focus"
+                  data-ref="eval-focus-select"
+                  value={evalFocus}
+                  onChange={(e) => setEvalFocus(e.target.value)}
+                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                >
+                  <option value="Auditoria Completa (4 Lentes Datechnologia)">
+                    Auditoria Completa (4 Lentes Datechnologia)
+                  </option>
+                  <option value="Segurança, Vulnerabilidades, LGPD & Decreto 7.962">
+                    Segurança, Vulnerabilidades, LGPD &amp; Decreto 7.962
+                  </option>
+                  <option value="Performance, Clean Code & Princípios SOLID">
+                    Performance, Clean Code &amp; Princípios SOLID
+                  </option>
+                  <option value="UI/UX Dark Luxury & Zero Vícios de IA">
+                    UI/UX Dark Luxury &amp; Zero Vícios de IA
+                  </option>
+                  <option value="Viabilidade Comercial, PIX & Proposta ao Cliente">
+                    Viabilidade Comercial, PIX &amp; Proposta ao Cliente
+                  </option>
+                </select>
+              </div>
+
+              <div className="md:col-span-2">
+                <label
+                  htmlFor="select-eval-provider"
+                  className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-1"
+                >
+                  IA Auditora
+                </label>
+                <select
+                  id="select-eval-provider"
+                  data-ref="eval-provider-select"
+                  value={evalProviderId}
+                  onChange={(e) => setEvalProviderId(e.target.value)}
+                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+                >
+                  {editableProviders.map((prov) => (
+                    <option key={prov.id} value={prov.id} className="bg-[#08090c] text-white">
+                      {prov.id.toUpperCase()}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="md:col-span-2">
+                <label
+                  htmlFor="select-eval-model"
+                  className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-1"
+                >
+                  Modelo (Ollama)
+                </label>
+                <select
+                  id="select-eval-model"
+                  data-ref="eval-model-select"
+                  disabled={evalProviderId !== 'ollama'}
+                  value={evalModel}
+                  onChange={(e) => setEvalModel(e.target.value)}
+                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none disabled:opacity-40"
+                >
+                  {(ollamaRuntime?.models?.length
+                    ? ollamaRuntime.models
+                    : ['qwen2.5-coder:14b', 'qwen2.5-coder:7b']
+                  ).map((m) => (
+                    <option key={m} value={m} className="bg-[#08090c] text-white">
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="md:col-span-3">
+                <button
+                  id="btn-run-ai-evaluation"
+                  data-ref="run-ai-evaluation"
+                  type="submit"
+                  disabled={isEvaluating}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+                >
+                  <ClipboardCheck className={`w-4 h-4 ${isEvaluating ? 'animate-spin' : ''}`} />
+                  {isEvaluating ? 'Auditando com IA...' : 'Auditar & Avaliar'}
+                </button>
+              </div>
+            </div>
+          </form>
+
+          {/* Lista de Avaliações Realizadas */}
+          <div className="space-y-6">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <h3 className="text-sm font-display uppercase tracking-wider text-white">
+                Pareceres &amp; Auditorias Emitidas pela IA
+              </h3>
+              <span className="text-xs font-mono text-zinc-500">
+                {serverState.evaluations?.length ?? 0} avaliações registradas
+              </span>
+            </div>
+
+            {(!serverState.evaluations || serverState.evaluations.length === 0) && (
+              <div className="bg-[#0e1017] border border-white/10 p-10 text-center space-y-2">
+                <ClipboardCheck className="w-7 h-7 text-[#c59b27] mx-auto opacity-75" />
+                <p className="text-sm text-white font-display uppercase tracking-wider">
+                  Nenhuma Auditoria Solicitada Ainda
+                </p>
+                <p className="text-xs text-zinc-400">
+                  Escolha acima uma URL, um projeto do disco ou cole um código para receber uma avaliação completa da IA.
+                </p>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-6">
+              {(serverState.evaluations || []).map((ev) => (
+                <article
+                  key={ev.id}
+                  id={`ai-evaluation-${ev.id}`}
+                  data-ref="ai-evaluation-card"
+                  className="bg-[#0e1017] border border-white/10 p-6 space-y-5"
+                >
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 border border-[#c59b27]/40 bg-[#c59b27]/15 text-[#d4af37]">
+                          {ev.targetType.toUpperCase()}
+                        </span>
+                        <span className="text-[11px] font-mono text-zinc-400">
+                          {ev.providerName} {ev.usedAi ? '· LLM Real' : '· Heurística'}
+                        </span>
+                        <span className="text-[11px] font-mono text-zinc-500">
+                          {new Date(ev.createdAt).toLocaleString('pt-BR')}
+                        </span>
+                      </div>
+                      <h4 className="text-base font-display uppercase tracking-wider text-white truncate">
+                        {ev.targetLabel}
+                      </h4>
+                      <p className="text-xs font-mono text-[#c59b27]">Foco: {ev.focus}</p>
+                    </div>
+
+                    <div className="flex items-center gap-4 shrink-0">
+                      <div className="text-right">
+                        <span className="text-[10px] font-mono uppercase text-zinc-500 block">
+                          Nota Geral
+                        </span>
+                        <span className="text-3xl font-mono font-bold text-white">
+                          {ev.overallScore}
+                          <span className="text-sm text-zinc-500">/100</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Notas por Pilar */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {(
+                      [
+                        ['Engenharia', ev.scores.engineering],
+                        ['Segurança & LGPD', ev.scores.security],
+                        ['Comercial & PIX', ev.scores.commercial],
+                        ['Dark UX & UI', ev.scores.uxDark],
+                      ] as const
+                    ).map(([label, val]) => (
+                      <div key={label} className="bg-[#050608] border border-white/10 p-3 space-y-1.5">
+                        <div className="flex justify-between text-[11px] font-mono">
+                          <span className="text-zinc-400">{label}</span>
+                          <span className="text-white font-semibold">{val}/100</span>
+                        </div>
+                        <div className="h-1 bg-white/10 overflow-hidden">
+                          <div
+                            className="h-full bg-[#c59b27]"
+                            style={{ width: `${val}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Parecer Executivo */}
+                  <div className="bg-[#050608] border border-white/10 p-4 space-y-1">
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#c59b27]">
+                      Parecer Executivo da Auditoria
+                    </p>
+                    <p className="text-xs text-zinc-200 leading-relaxed">{ev.verdict}</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div className="bg-[#050608] border border-emerald-500/20 p-4 space-y-2">
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
+                        Pontos Fortes
+                      </p>
+                      {ev.strengths.map((s, idx) => (
+                        <p key={idx} className="text-zinc-300 flex items-start gap-1.5">
+                          <span className="text-emerald-400 font-mono">+</span>
+                          <span>{s}</span>
+                        </p>
+                      ))}
+                    </div>
+
+                    <div className="bg-[#050608] border border-amber-500/20 p-4 space-y-2">
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-amber-400">
+                        Riscos &amp; Gargalos
+                      </p>
+                      {ev.risks.map((r, idx) => (
+                        <p key={idx} className="text-zinc-300 flex items-start gap-1.5">
+                          <span className="text-amber-400 font-mono">!</span>
+                          <span>{r}</span>
+                        </p>
+                      ))}
+                    </div>
+
+                    <div className="bg-[#050608] border border-[#c59b27]/25 p-4 space-y-2">
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-[#c59b27]">
+                        Recomendações Práticas
+                      </p>
+                      {ev.recommendations.map((rec, idx) => (
+                        <p key={idx} className="text-zinc-300 flex items-start gap-1.5">
+                          <span className="text-[#c59b27] font-mono">›</span>
+                          <span>{rec}</span>
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs">
+                    <p className="text-zinc-400">
+                      <strong className="text-zinc-200 font-mono uppercase text-[10px]">
+                        Oportunidade Datechnologia:{' '}
+                      </strong>
+                      {ev.commercialOpportunity}
+                    </p>
+                    <button
+                      id={`btn-eval-to-cortex-${ev.id}`}
+                      data-ref="save-evaluation-to-cortex"
+                      type="button"
+                      onClick={() => {
+                        neuralGraphService.addCustomNode({
+                          label: `Audit: ${ev.targetLabel}`,
+                          category: 'governance',
+                          subtitle: `Nota ${ev.overallScore}/100 · ${ev.providerName}`,
+                          description: `${ev.verdict} | Recomendações: ${ev.recommendations.join(' ; ')}`,
+                          tags: ['Auditoria IA', ev.targetType, `Nota ${ev.overallScore}`],
+                          connectToNodeIds: ['gov-auditoria-lgpd', 'arch-observable-services'],
+                          codeSnippet: ev.recommendations.join('\n'),
+                        });
+                        toast.success(`Auditoria de "${ev.targetLabel}" salva como neurônio no Córtex!`);
+                      }}
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#c59b27]/45 bg-[#c59b27]/15 text-[11px] font-mono text-[#d4af37] hover:bg-[#c59b27]/25 cursor-pointer"
+                    >
+                      <Network className="w-3.5 h-3.5" />
+                      Salvar no Córtex
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SUB-ABA 4: HUB MULTI-IA & CONTA GOOGLE GEMINI */}
       {subView === 'ai-hub' && (
         <div className="space-y-6">
           {/* Card da Conta Google Vinculada */}

@@ -1,3 +1,4 @@
+import { execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -5,8 +6,125 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
+const PROJECTS_ROOT = path.resolve(ROOT_DIR, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'scout-state.json');
+const OLLAMA_DEFAULT_BASE = 'http://127.0.0.1:11434';
+
+function resolveOllamaExecutable() {
+  const candidates = [
+    path.join(os.homedir(), 'AppData', 'Local', 'Programs', 'Ollama', 'ollama.exe'),
+    'C:\\Program Files\\Ollama\\ollama.exe',
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  try {
+    const found = execSync(process.platform === 'win32' ? 'where ollama' : 'which ollama', {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+      .split(/\r?\n/)[0]
+      .trim();
+    if (found && fs.existsSync(found)) return found;
+  } catch {
+    // ollama não encontrado no PATH
+  }
+  return '';
+}
+
+function listLocalOllamaManifestModels() {
+  const manifestsDir = path.join(os.homedir(), '.ollama', 'models', 'manifests', 'registry.ollama.ai', 'library');
+  const models = [];
+  if (!fs.existsSync(manifestsDir)) return models;
+  try {
+    const families = fs.readdirSync(manifestsDir, { withFileTypes: true });
+    for (const fam of families) {
+      if (!fam.isDirectory()) continue;
+      const tagsDir = path.join(manifestsDir, fam.name);
+      const tags = fs.readdirSync(tagsDir, { withFileTypes: true });
+      for (const t of tags) {
+        if (t.isFile()) {
+          models.push(`${fam.name}:${t.name}`);
+        }
+      }
+    }
+  } catch {
+    // ignore read error
+  }
+  return models;
+}
+
+export async function inspectOllamaRuntime(baseUrl = OLLAMA_DEFAULT_BASE) {
+  const cleanBase = baseUrl.replace(/\/v1\/?$/, '').replace(/\/$/, '');
+  const executablePath = resolveOllamaExecutable();
+  const manifestModels = listLocalOllamaManifestModels();
+
+  try {
+    const res = await fetch(`${cleanBase}/api/tags`, {
+      signal: AbortSignal.timeout(1800),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const apiModels = Array.isArray(data.models) ? data.models.map((m) => m.name) : [];
+      const models = Array.from(new Set([...apiModels, ...manifestModels]));
+      const recommendedModel =
+        models.find((m) => m.includes('qwen2.5-coder:7b')) ||
+        models[0] ||
+        'qwen2.5-coder:7b';
+      return {
+        installed: Boolean(executablePath) || apiModels.length > 0,
+        running: true,
+        executablePath,
+        baseUrl: cleanBase,
+        models,
+        recommendedModel,
+      };
+    }
+  } catch {
+    // Ollama offline no momento
+  }
+
+  const recommendedModel =
+    manifestModels.find((m) => m.includes('qwen2.5-coder:7b')) ||
+    manifestModels[0] ||
+    'qwen2.5-coder:7b';
+
+  return {
+    installed: Boolean(executablePath) || manifestModels.length > 0,
+    running: false,
+    executablePath,
+    baseUrl: cleanBase,
+    models: manifestModels,
+    recommendedModel,
+  };
+}
+
+export async function ensureOllamaRunning(baseUrl = OLLAMA_DEFAULT_BASE) {
+  const initial = await inspectOllamaRuntime(baseUrl);
+  if (initial.running || !initial.executablePath) {
+    return initial;
+  }
+
+  try {
+    const child = spawn(initial.executablePath, ['serve'], {
+      detached: true,
+      windowsHide: true,
+      stdio: 'ignore',
+    });
+    child.unref();
+  } catch {
+    return initial;
+  }
+
+  // Aguarda até 5 segundos pelo boot do servidor Ollama local
+  for (let i = 0; i < 10; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    const check = await inspectOllamaRuntime(baseUrl);
+    if (check.running) return check;
+  }
+  return inspectOllamaRuntime(baseUrl);
+}
 
 function detectLocalGoogleAccount() {
   const home = os.homedir();
@@ -182,8 +300,33 @@ const INITIAL_TARGETS = [
   },
 ];
 
+let bootNormalized = false;
+
+function defaultMiningState(recommendedModel) {
+  return {
+    enabled: false,
+    isMiningNow: false,
+    providerId: 'ollama',
+    model: recommendedModel || 'qwen2.5-coder:7b',
+    intervalSeconds: 180,
+    cyclesCompleted: 0,
+    totalMinedItems: 0,
+    currentTopicIndex: 0,
+    currentTaskLabel: 'Aguardando ativação da mineração contínua local',
+    lastCycleAt: null,
+    nextCycleAt: null,
+    autoStartOllama: true,
+  };
+}
+
 function createDefaultState() {
   const googleAccount = detectLocalGoogleAccount();
+  const localModels = listLocalOllamaManifestModels();
+  const preferredOllamaModel =
+    localModels.find((m) => m.includes('qwen2.5-coder:7b')) ||
+    localModels[0] ||
+    'qwen2.5-coder:7b';
+
   return {
     scheduler: {
       enabled: true,
@@ -247,10 +390,10 @@ function createDefaultState() {
         {
           id: 'ollama',
           name: 'Ollama Local (Servidor na Sua Máquina)',
-          model: 'llama3.2',
+          model: preferredOllamaModel,
           baseUrl: 'http://127.0.0.1:11434/v1',
           apiKey: 'ollama-local',
-          enabled: false,
+          enabled: localModels.length > 0,
           status: 'local_ready',
         },
       ],
@@ -265,6 +408,8 @@ function createDefaultState() {
       activeTopic: 'Padrões de Engenharia Web, IA & E-commerce 2026',
       learnedSolutions: [],
     },
+    mining: defaultMiningState(preferredOllamaModel),
+    evaluations: [],
     agentLogs: [
       {
         id: `log-init-${Date.now()}`,
@@ -281,12 +426,26 @@ export function loadScoutState() {
   if (!fs.existsSync(STATE_FILE)) {
     const initial = createDefaultState();
     fs.writeFileSync(STATE_FILE, JSON.stringify(initial, null, 2), 'utf8');
+    bootNormalized = true;
     return initial;
   }
   try {
     const raw = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
     raw.aiConfig = raw.aiConfig || createDefaultState().aiConfig;
     raw.aiConfig.googleAccount = detectLocalGoogleAccount();
+
+    const localModels = listLocalOllamaManifestModels();
+    const preferredOllamaModel =
+      localModels.find((m) => m.includes('qwen2.5-coder:7b')) ||
+      localModels[0] ||
+      'qwen2.5-coder:7b';
+
+    const ollamaProv = (raw.aiConfig.providers || []).find((p) => p.id === 'ollama');
+    if (ollamaProv && (ollamaProv.model === 'llama3.2' || !ollamaProv.model)) {
+      ollamaProv.model = preferredOllamaModel;
+      ollamaProv.enabled = true;
+    }
+
     raw.selfEvolution = raw.selfEvolution || {
       autoResearchEnabled: true,
       lastResearchAt: null,
@@ -295,6 +454,20 @@ export function loadScoutState() {
       learnedSolutions: [],
     };
     raw.selfEvolution.learnedSolutions = raw.selfEvolution.learnedSolutions || [];
+
+    raw.mining = {
+      ...defaultMiningState(preferredOllamaModel),
+      ...(raw.mining || {}),
+    };
+    raw.evaluations = Array.isArray(raw.evaluations) ? raw.evaluations : [];
+
+    // Limpa flags travadas apenas uma única vez no boot do processo Node
+    if (!bootNormalized) {
+      raw.scheduler.isRunning = false;
+      raw.mining.isMiningNow = false;
+      bootNormalized = true;
+    }
+
     // Mesclar novos alvos de mercado padrão se ainda não constarem
     raw.targets = raw.targets || [];
     const existingIds = new Set(raw.targets.map((t) => t.id));
@@ -307,6 +480,7 @@ export function loadScoutState() {
   } catch {
     const fallback = createDefaultState();
     fs.writeFileSync(STATE_FILE, JSON.stringify(fallback, null, 2), 'utf8');
+    bootNormalized = true;
     return fallback;
   }
 }
@@ -583,12 +757,19 @@ function buildMultiperspectiveViews(target, audit, aiText, providerName) {
   return { engineering, commercial, compliance, uxBranding };
 }
 
-export async function callAiProvider(aiConfig, promptText, overrideProviderId = null) {
+export async function callAiProvider(
+  aiConfig,
+  promptText,
+  overrideProviderId = null,
+  overrideModel = null
+) {
   const activeId = overrideProviderId || aiConfig.activeProviderId || 'gemini';
   const provider = (aiConfig.providers || []).find((p) => p.id === activeId);
   if (!provider) {
     return { usedAi: false, providerName: 'Motor Heurístico Datechnologia', text: null };
   }
+
+  const chosenModel = overrideModel || provider.model;
 
   try {
     // 1. Google Gemini API
@@ -601,20 +782,20 @@ export async function callAiProvider(aiConfig, promptText, overrideProviderId = 
           text: null,
         };
       }
-      const url = `${provider.baseUrl.replace(/\/$/, '')}/models/${provider.model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = `${provider.baseUrl.replace(/\/$/, '')}/models/${chosenModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: promptText }] }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 600 },
+          generationConfig: { temperature: 0.3, maxOutputTokens: 900 },
         }),
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(18000),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
-      return { usedAi: Boolean(text), providerName: `Google Gemini (${provider.model})`, text };
+      return { usedAi: Boolean(text), providerName: `Google Gemini (${chosenModel})`, text };
     }
 
     // 2. Anthropic Claude API
@@ -629,31 +810,75 @@ export async function callAiProvider(aiConfig, promptText, overrideProviderId = 
           'anthropic-version': '2023-06-01',
         },
         body: JSON.stringify({
-          model: provider.model,
-          max_tokens: 600,
+          model: chosenModel,
+          max_tokens: 900,
           messages: [{ role: 'user', content: promptText }],
         }),
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(18000),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const text = data?.content?.[0]?.text || null;
-      return { usedAi: Boolean(text), providerName: provider.name, text };
+      return { usedAi: Boolean(text), providerName: `${provider.name} (${chosenModel})`, text };
     }
 
-    // 3. OpenAI / Groq / OpenRouter / Ollama (OpenAI-compatible Chat Completions)
+    // 3. Ollama Local (API nativa /api/chat com controle de contexto e keep_alive)
+    if (provider.id === 'ollama') {
+      const runtime = await inspectOllamaRuntime(provider.baseUrl);
+      if (!runtime.running) {
+        throw new Error('Ollama daemon offline na porta 11434');
+      }
+      const modelToRun =
+        runtime.models.includes(chosenModel) ? chosenModel : runtime.recommendedModel;
+
+      const res = await fetch(`${runtime.baseUrl}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: modelToRun,
+          stream: false,
+          keep_alive: '10m',
+          options: {
+            temperature: 0.25,
+            num_ctx: 4096,
+            num_predict: 900,
+          },
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é o Agente Engenheiro e Estrategista Sênior da Datechnologia. Seja técnico, preciso e conciso em português do Brasil.',
+            },
+            { role: 'user', content: promptText },
+          ],
+        }),
+        signal: AbortSignal.timeout(90000),
+      });
+      if (!res.ok) throw new Error(`Ollama HTTP ${res.status}`);
+      const data = await res.json();
+      const text = data?.message?.content || null;
+      return {
+        usedAi: Boolean(text),
+        providerName: `Ollama Local (${modelToRun})`,
+        text,
+      };
+    }
+
+    // 4. OpenAI / Groq / OpenRouter (OpenAI-compatible Chat Completions)
     const apiKey = (provider.apiKey || '').trim();
-    if (!apiKey && provider.id !== 'ollama') {
+    if (!apiKey) {
       return { usedAi: false, providerName: provider.name, text: null };
     }
-    const headers = { 'Content-Type': 'application/json' };
-    if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
+    const headers = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    };
 
     const res = await fetch(`${provider.baseUrl.replace(/\/$/, '')}/chat/completions`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        model: provider.model,
+        model: chosenModel,
         messages: [
           {
             role: 'system',
@@ -663,14 +888,14 @@ export async function callAiProvider(aiConfig, promptText, overrideProviderId = 
           { role: 'user', content: promptText },
         ],
         temperature: 0.3,
-        max_tokens: 600,
+        max_tokens: 900,
       }),
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const text = data?.choices?.[0]?.message?.content || null;
-    return { usedAi: Boolean(text), providerName: `${provider.name} (${provider.model})`, text };
+    return { usedAi: Boolean(text), providerName: `${provider.name} (${chosenModel})`, text };
   } catch (err) {
     return {
       usedAi: false,
@@ -920,15 +1145,24 @@ export function startBackgroundScoutScheduler() {
   backgroundTimer = setInterval(async () => {
     try {
       const state = loadScoutState();
-      if (!state.scheduler.enabled || state.scheduler.isRunning) return;
-      const nextMs = state.scheduler.nextRunAt ? new Date(state.scheduler.nextRunAt).getTime() : 0;
-      if (Date.now() >= nextMs) {
-        await runFullScoutCycle('agendador-automatico');
+      if (state.scheduler.enabled && !state.scheduler.isRunning) {
+        const nextMs = state.scheduler.nextRunAt ? new Date(state.scheduler.nextRunAt).getTime() : 0;
+        if (Date.now() >= nextMs) {
+          await runFullScoutCycle('agendador-automatico');
+        }
+      }
+
+      const fresh = loadScoutState();
+      if (fresh.mining?.enabled && !fresh.mining.isMiningNow) {
+        const nextMineMs = fresh.mining.nextCycleAt ? new Date(fresh.mining.nextCycleAt).getTime() : 0;
+        if (Date.now() >= nextMineMs) {
+          await runSingleMiningStep('mineracao-continua-background');
+        }
       }
     } catch (err) {
       console.error('[Scout Scheduler Erro]:', err);
     }
-  }, 30 * 1000);
+  }, 15 * 1000);
 }
 
 // === MOTOR DE AUTO-EVOLUÇÃO & PESQUISA ATIVA NA INTERNET ===
@@ -1055,7 +1289,8 @@ export async function synthesizeSolutionsFromWeb(
   webItems,
   aiConfig,
   specificProviderId = null,
-  preferredKind = null
+  preferredKind = null,
+  overrideModel = null
 ) {
   const contextSummary = webItems
     .slice(0, 6)
@@ -1086,7 +1321,7 @@ Responda EXCLUSIVAMENTE em formato JSON (um array de objetos válido), sem bloco
   }
 ]`;
 
-  const aiResult = await callAiProvider(aiConfig, prompt, specificProviderId);
+  const aiResult = await callAiProvider(aiConfig, prompt, specificProviderId, overrideModel);
   let parsed = null;
 
   if (aiResult.text) {
@@ -1360,4 +1595,344 @@ export async function incorporateSolutionIntoCortex(solutionId) {
   saveScoutState(state);
 
   return { sol, state };
+}
+
+// === MINERAÇÃO CONTÍNUA POR TEMPO INDETERMINADO (OLLAMA / LOCAL OU MULTI-LLM) ===
+
+const MINING_QUEUE = [
+  { topic: 'typescript react custom hooks utility library', kind: 'utility' },
+  { topic: 'ecommerce json-ld schema.org checkout pix webhook', kind: 'schema' },
+  { topic: 'clean architecture solid design patterns typescript', kind: 'principle' },
+  { topic: 'web performance core web vitals prefetch preload', kind: 'store_pattern' },
+  { topic: 'llm context engineering cursor rules agents.md', kind: 'ai_rule' },
+  { topic: 'nodejs cache rate limiter idempotency validation', kind: 'utility' },
+  { topic: 'tailwind css dark design system accessibility', kind: 'store_pattern' },
+  { topic: 'lgpd security headers owasp api protection', kind: 'principle' },
+];
+
+export async function updateMiningConfig(patch) {
+  const state = loadScoutState();
+  const prev = state.mining || defaultMiningState('qwen2.5-coder:7b');
+  const nextInterval = Math.max(45, Math.min(3600, Number(patch.intervalSeconds ?? prev.intervalSeconds) || 180));
+  const nextEnabled = typeof patch.enabled === 'boolean' ? patch.enabled : prev.enabled;
+  const nextProviderId =
+    typeof patch.providerId === 'string' && patch.providerId.trim()
+      ? patch.providerId.trim()
+      : prev.providerId;
+  const nextModel =
+    typeof patch.model === 'string' && patch.model.trim() ? patch.model.trim() : prev.model;
+  const autoStartOllama =
+    typeof patch.autoStartOllama === 'boolean' ? patch.autoStartOllama : prev.autoStartOllama;
+
+  state.mining = {
+    ...prev,
+    enabled: nextEnabled,
+    providerId: nextProviderId,
+    model: nextModel,
+    intervalSeconds: nextInterval,
+    autoStartOllama,
+    nextCycleAt: nextEnabled
+      ? new Date(Date.now() + (patch.runSoon ? 2000 : nextInterval * 1000)).toISOString()
+      : null,
+    currentTaskLabel: nextEnabled
+      ? `Ativo via ${nextProviderId.toUpperCase()} (${nextModel}) · a cada ${nextInterval}s`
+      : 'Mineração contínua pausada',
+  };
+
+  if (nextEnabled && nextProviderId === 'ollama' && autoStartOllama) {
+    await ensureOllamaRunning();
+  }
+
+  appendLog(
+    state,
+    'info',
+    nextEnabled
+      ? `Mineração Contínua ATIVADA por tempo indeterminado via ${nextProviderId.toUpperCase()} (${nextModel}, a cada ${nextInterval}s).`
+      : 'Mineração Contínua pausada pelo usuário.'
+  );
+  saveScoutState(state);
+  return state;
+}
+
+export async function runSingleMiningStep(reason = 'manual') {
+  const initialState = loadScoutState();
+  if (initialState.mining?.isMiningNow) {
+    return { skipped: true, state: initialState, minedItems: [] };
+  }
+
+  const miningCfg = initialState.mining || defaultMiningState('qwen2.5-coder:7b');
+  const trackIdx = (miningCfg.currentTopicIndex || 0) % MINING_QUEUE.length;
+  const track = MINING_QUEUE[trackIdx];
+
+  initialState.mining = {
+    ...miningCfg,
+    isMiningNow: true,
+    currentTaskLabel: `Minerando [${track.kind.toUpperCase()}]: ${track.topic}`,
+  };
+  saveScoutState(initialState);
+
+  try {
+    if (miningCfg.providerId === 'ollama' && miningCfg.autoStartOllama) {
+      await ensureOllamaRunning();
+    }
+
+    const webItems = await fetchWebKnowledge(track.topic);
+    const minedSolutions = await synthesizeSolutionsFromWeb(
+      track.topic,
+      webItems,
+      initialState.aiConfig,
+      miningCfg.providerId,
+      track.kind,
+      miningCfg.model
+    );
+
+    const freshState = loadScoutState();
+    const added = mergeSolutionsIntoState(freshState, minedSolutions);
+
+    // Rotaciona também 1 loja/sistema alvo por ciclo para manter métricas sempre vivas sem pesar CPU
+    if (Array.isArray(freshState.targets) && freshState.targets.length > 0) {
+      const targetIdx = (miningCfg.cyclesCompleted || 0) % freshState.targets.length;
+      const targetToRefresh = freshState.targets[targetIdx];
+      try {
+        const rep = await inspectSingleTarget(targetToRefresh, freshState.aiConfig, miningCfg.providerId);
+        const repIdx = (freshState.reports || []).findIndex((r) => r.targetId === targetToRefresh.id);
+        if (repIdx >= 0) freshState.reports[repIdx] = rep;
+        else freshState.reports.unshift(rep);
+        syncDiscoveredNeuronsFromReports(freshState);
+      } catch {
+        // segue normalmente se um alvo externo falhar
+      }
+    }
+
+    const nextIdx = (trackIdx + 1) % MINING_QUEUE.length;
+    const intervalMs = Math.max(45, miningCfg.intervalSeconds || 180) * 1000;
+
+    freshState.mining = {
+      ...miningCfg,
+      isMiningNow: false,
+      cyclesCompleted: (miningCfg.cyclesCompleted || 0) + 1,
+      totalMinedItems: (miningCfg.totalMinedItems || 0) + added.length,
+      currentTopicIndex: nextIdx,
+      lastCycleAt: new Date().toISOString(),
+      nextCycleAt: miningCfg.enabled ? new Date(Date.now() + intervalMs).toISOString() : null,
+      currentTaskLabel: miningCfg.enabled
+        ? `Último: ${track.topic} · Próximo: ${MINING_QUEUE[nextIdx].topic}`
+        : `Ciclo concluído (${track.topic})`,
+    };
+
+    appendLog(
+      freshState,
+      'success',
+      `[Mineração #${freshState.mining.cyclesCompleted} · ${reason}] ${added.length} itens extraídos de "${track.topic}" via ${miningCfg.providerId.toUpperCase()} (${miningCfg.model}).`
+    );
+    saveScoutState(freshState);
+    return { skipped: false, state: freshState, minedItems: added };
+  } catch (err) {
+    const errState = loadScoutState();
+    errState.mining = {
+      ...(errState.mining || miningCfg),
+      isMiningNow: false,
+      currentTaskLabel: 'Erro recuperado no último ciclo; aguardando próximo',
+    };
+    appendLog(
+      errState,
+      'warning',
+      `Ciclo de mineração encerrado com aviso: ${err instanceof Error ? err.message : 'erro desconhecido'}`
+    );
+    saveScoutState(errState);
+    return { skipped: false, state: errState, minedItems: [] };
+  }
+}
+
+// === AUDITORIA & AVALIAÇÃO SOB DEMANDA POR IA ===
+
+function collectLocalProjectSummary(projectSlug) {
+  const safeName = path.basename(String(projectSlug || '').trim());
+  const projectDir = path.resolve(PROJECTS_ROOT, safeName);
+  if (!safeName || !projectDir.startsWith(PROJECTS_ROOT + path.sep) || !fs.existsSync(projectDir)) {
+    throw new Error(`Projeto "${safeName}" não localizado em ${PROJECTS_ROOT}.`);
+  }
+
+  const parts = [`Projeto local: ${safeName} (${projectDir})`];
+  const filesToInspect = ['package.json', 'AGENTS.md', 'ARQUITETURA.md', 'GUIA_ESTILO_LUXO.md', 'PENDENCIAS.md'];
+  for (const fname of filesToInspect) {
+    const fpath = path.join(projectDir, fname);
+    if (fs.existsSync(fpath)) {
+      const content = fs.readFileSync(fpath, 'utf8').slice(0, 1400);
+      parts.push(`--- ${fname} ---\n${content}`);
+    }
+  }
+
+  const srcDir = path.join(projectDir, 'src');
+  if (fs.existsSync(srcDir)) {
+    try {
+      const srcFiles = fs.readdirSync(srcDir, { recursive: true }).slice(0, 45);
+      parts.push(`--- Estrutura src/ (${srcFiles.length} arquivos) ---\n${srcFiles.join(', ')}`);
+    } catch {
+      // ignore
+    }
+  }
+  return { label: `Projeto: ${safeName}`, rawContext: parts.join('\n\n').slice(0, 6500) };
+}
+
+export async function runAiEvaluation({
+  targetType = 'url',
+  input = '',
+  focus = 'Auditoria Completa (4 Lentes Datechnologia)',
+  providerId = null,
+  model = null,
+}) {
+  const trimmedInput = String(input || '').trim();
+  if (!trimmedInput) {
+    throw new Error('Informe uma URL, projeto local ou trecho de código para auditar.');
+  }
+
+  const state = loadScoutState();
+  const chosenProviderId = providerId || state.aiConfig?.activeProviderId || 'ollama';
+
+  if (chosenProviderId === 'ollama') {
+    await ensureOllamaRunning();
+  }
+
+  let targetLabel = trimmedInput.slice(0, 80);
+  let gatheredContext = '';
+  let baselineScores = { engineering: 78, security: 75, commercial: 74, uxDark: 76 };
+  const autoStrengths = [];
+  const autoRisks = [];
+
+  if (targetType === 'url') {
+    const normalizedUrl = /^https?:\/\//i.test(trimmedInput) ? trimmedInput : `https://${trimmedInput}`;
+    const rep = await inspectSingleTarget(
+      {
+        id: `eval-url-${Date.now()}`,
+        name: normalizedUrl.replace(/^https?:\/\//, '').split('/')[0],
+        url: normalizedUrl,
+        segment: 'Auditoria Sob Demanda',
+        role: 'benchmark',
+        notes: focus,
+      },
+      state.aiConfig,
+      null // coleta HTTP pura primeiro antes do prompt de avaliação detalhada
+    );
+    targetLabel = normalizedUrl;
+    baselineScores = {
+      engineering: rep.audit.responseTimeMs < 900 ? 88 : rep.audit.responseTimeMs > 2200 ? 60 : 76,
+      security: rep.audit.isHttps && (rep.audit.securityHeadersPresent?.length || 0) >= 2 ? 86 : 64,
+      commercial: rep.audit.hasWhatsAppLink || rep.audit.hasPixMention ? 84 : 62,
+      uxDark: 75,
+    };
+    autoStrengths.push(...rep.insights.strengths);
+    autoRisks.push(...rep.insights.gaps);
+    gatheredContext = `URL Auditada: ${normalizedUrl}
+Status HTTP: ${rep.audit.httpStatus} | Latência: ${rep.audit.responseTimeMs}ms
+Stack Detectada: ${rep.audit.techStack.join(', ')}
+Schemas JSON-LD: ${(rep.audit.schemaTypes || []).join(', ') || 'Nenhum'}
+Security Headers: ${(rep.audit.securityHeadersPresent || []).join(', ') || 'Nenhum'}
+Utilidades Extraídas: ${(rep.audit.extractedUtilities || []).join(', ') || 'Nenhuma'}
+WhatsApp: ${rep.audit.hasWhatsAppLink} | PIX: ${rep.audit.hasPixMention} | LGPD: ${rep.audit.hasLgpdBanner} | CNPJ: ${rep.audit.hasCnpjInFooter}
+Título: ${rep.audit.pageTitle}
+Descrição: ${rep.audit.metaDescription}`;
+  } else if (targetType === 'project') {
+    const proj = collectLocalProjectSummary(trimmedInput);
+    targetLabel = proj.label;
+    gatheredContext = proj.rawContext;
+    autoStrengths.push('Arquitetura local mapeada diretamente do diretório do projeto.');
+  } else {
+    targetLabel = `Código/Texto (${trimmedInput.split('\n')[0].slice(0, 42)}...)`;
+    gatheredContext = trimmedInput.slice(0, 6500);
+  }
+
+  const evalPrompt = `Realize uma auditoria técnica e estratégica rigorosa sobre o alvo abaixo.
+Tipo de alvo: ${targetType}
+Foco solicitado pelo usuário: "${focus}"
+
+Dados coletados para auditoria:
+${gatheredContext}
+
+Responda EXCLUSIVAMENTE em JSON válido com esta estrutura exata (sem markdown extra se possível):
+{
+  "overallScore": 85,
+  "scores": { "engineering": 86, "security": 82, "commercial": 84, "uxDark": 88 },
+  "verdict": "Resumo executivo claro da avaliação em 2 a 3 frases.",
+  "strengths": ["Ponto forte 1", "Ponto forte 2"],
+  "risks": ["Risco ou gargalo crítico 1", "Risco ou gargalo crítico 2"],
+  "recommendations": ["Ação prática 1 para corrigir/melhorar", "Ação prática 2"],
+  "commercialOpportunity": "Como a Datechnologia pode monetizar, evoluir ou aplicar padrões aqui."
+}`;
+
+  const aiResult = await callAiProvider(state.aiConfig, evalPrompt, chosenProviderId, model);
+
+  let parsed = null;
+  if (aiResult.text) {
+    try {
+      const jsonMatch = aiResult.text.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        parsed = JSON.parse(jsonMatch[0]);
+      }
+    } catch {
+      // usa texto bruto + fallback estruturado se JSON parcial
+    }
+  }
+
+  const clamp = (v, fb) =>
+    typeof v === 'number' && !Number.isNaN(v) ? Math.max(10, Math.min(99, Math.round(v))) : fb;
+
+  const scores = {
+    engineering: clamp(parsed?.scores?.engineering, baselineScores.engineering),
+    security: clamp(parsed?.scores?.security, baselineScores.security),
+    commercial: clamp(parsed?.scores?.commercial, baselineScores.commercial),
+    uxDark: clamp(parsed?.scores?.uxDark, baselineScores.uxDark),
+  };
+
+  const avgScore = Math.round((scores.engineering + scores.security + scores.commercial + scores.uxDark) / 4);
+
+  const evaluationRecord = {
+    id: `eval-${Date.now()}`,
+    targetType,
+    targetLabel,
+    focus,
+    providerId: chosenProviderId,
+    providerName: aiResult.providerName,
+    usedAi: aiResult.usedAi,
+    overallScore: clamp(parsed?.overallScore, avgScore),
+    scores,
+    verdict:
+      parsed?.verdict ||
+      (aiResult.text ? aiResult.text.slice(0, 420) : null) ||
+      `Auditoria concluída sobre "${targetLabel}" sob foco "${focus}". Nota média calculada: ${avgScore}/100.`,
+    strengths:
+      Array.isArray(parsed?.strengths) && parsed.strengths.length > 0
+        ? parsed.strengths.slice(0, 5)
+        : autoStrengths.length > 0
+          ? autoStrengths
+          : ['Estrutura básica identificada e pronta para evolução no padrão Datechnologia.'],
+    risks:
+      Array.isArray(parsed?.risks) && parsed.risks.length > 0
+        ? parsed.risks.slice(0, 5)
+        : autoRisks.length > 0
+          ? autoRisks
+          : ['Verificar cobertura de ErrorBoundary, Toast imperativo e validações estritas.'],
+    recommendations:
+      Array.isArray(parsed?.recommendations) && parsed.recommendations.length > 0
+        ? parsed.recommendations.slice(0, 5)
+        : [
+            'Aplicar arquitetura desacoplada (Observable Services) e tipagem TypeScript estrita (tsc --noEmit).',
+            'Garantir LGPD, headers HTTP de segurança e identificação clara no rodapé.',
+          ],
+    commercialOpportunity:
+      parsed?.commercialOpportunity ||
+      'Propor modernização editorial Dark Luxury + Checkout PIX Asaas + Termo de Resguardo (entrega 7-10 dias úteis).',
+    rawSummary: aiResult.text || '',
+    createdAt: new Date().toISOString(),
+  };
+
+  state.evaluations = [evaluationRecord, ...(state.evaluations || [])].slice(0, 40);
+  appendLog(
+    state,
+    'success',
+    `Auditoria IA concluída (${targetLabel}) via ${aiResult.providerName} · Nota: ${evaluationRecord.overallScore}/100.`
+  );
+  saveScoutState(state);
+
+  return { evaluation: evaluationRecord, state };
 }

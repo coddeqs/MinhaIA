@@ -260,9 +260,61 @@ export interface SelfEvolutionConfig {
   learnedSolutions: LearnedSolution[];
 }
 
+export interface OllamaRuntimeStatus {
+  installed: boolean;
+  running: boolean;
+  executablePath: string;
+  baseUrl: string;
+  models: string[];
+  recommendedModel: string;
+}
+
+export interface ContinuousMiningConfig {
+  enabled: boolean;
+  isMiningNow: boolean;
+  providerId: string;
+  model: string;
+  intervalSeconds: number;
+  cyclesCompleted: number;
+  totalMinedItems: number;
+  currentTopicIndex: number;
+  currentTaskLabel: string;
+  lastCycleAt: string | null;
+  nextCycleAt: string | null;
+  autoStartOllama: boolean;
+}
+
+export interface AiEvaluationScores {
+  engineering: number;
+  security: number;
+  commercial: number;
+  uxDark: number;
+}
+
+export interface AiEvaluationRecord {
+  id: string;
+  targetType: 'url' | 'project' | 'code';
+  targetLabel: string;
+  focus: string;
+  providerId: string;
+  providerName: string;
+  usedAi: boolean;
+  overallScore: number;
+  scores: AiEvaluationScores;
+  verdict: string;
+  strengths: string[];
+  risks: string[];
+  recommendations: string[];
+  commercialOpportunity: string;
+  rawSummary: string;
+  createdAt: string;
+}
+
 export interface ScoutServerState {
   scheduler: ScoutSchedulerConfig;
   selfEvolution?: SelfEvolutionConfig;
+  mining?: ContinuousMiningConfig;
+  evaluations?: AiEvaluationRecord[];
   aiConfig: {
     activeProviderId: string;
     googleAccount: GoogleAccountLink;

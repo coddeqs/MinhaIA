@@ -3,14 +3,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   callAiProvider,
+  ensureOllamaRunning,
   incorporateSolutionIntoCortex,
   inspectAndSaveSingleTarget,
+  inspectOllamaRuntime,
   loadScoutState,
+  runAiEvaluation,
   runAutoResearchCycle,
   runFullScoutCycle,
   runInternetWideDiscovery,
+  runSingleMiningStep,
   saveScoutState,
   startBackgroundScoutScheduler,
+  updateMiningConfig,
 } from './scoutEngine.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -442,6 +447,59 @@ export async function handleApiRequest(req, res) {
       sendJson(res, 500, {
         ok: false,
         error: err instanceof Error ? err.message : 'Erro ao testar provedor de IA.',
+      });
+    }
+    return true;
+  }
+
+  if (urlPath === '/api/ollama/status' && req.method === 'GET') {
+    const runtime = await inspectOllamaRuntime();
+    sendJson(res, 200, { ok: true, runtime });
+    return true;
+  }
+
+  if (urlPath === '/api/ollama/start' && req.method === 'POST') {
+    const runtime = await ensureOllamaRunning();
+    sendJson(res, 200, { ok: true, runtime });
+    return true;
+  }
+
+  if (urlPath === '/api/mining/config' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const state = await updateMiningConfig(body || {});
+      sendJson(res, 200, { ok: true, state });
+    } catch (err) {
+      sendJson(res, 500, {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Erro ao atualizar mineração contínua.',
+      });
+    }
+    return true;
+  }
+
+  if (urlPath === '/api/mining/step' && req.method === 'POST') {
+    try {
+      const result = await runSingleMiningStep('execucao-manual');
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, 500, {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Erro ao executar ciclo de mineração.',
+      });
+    }
+    return true;
+  }
+
+  if (urlPath === '/api/ai/evaluate' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const result = await runAiEvaluation(body || {});
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, 500, {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Erro ao executar auditoria/avaliação IA.',
       });
     }
     return true;
