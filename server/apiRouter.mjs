@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  architectProjectBlueprint,
   callAiProvider,
   ensureOllamaRunning,
   incorporateSolutionIntoCortex,
@@ -504,6 +505,20 @@ export async function handleApiRequest(req, res) {
       sendJson(res, 500, {
         ok: false,
         error: err instanceof Error ? err.message : 'Erro ao executar auditoria/avaliação IA.',
+      });
+    }
+    return true;
+  }
+
+  if (urlPath === '/api/factory/architect' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const result = await architectProjectBlueprint(body || {});
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, 500, {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Erro ao arquitetar esqueleto do projeto.',
       });
     }
     return true;

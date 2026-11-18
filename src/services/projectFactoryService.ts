@@ -1,8 +1,142 @@
 import {
+  DesignDirection,
   GeneratedFile,
   ProjectArchetype,
   ProjectBlueprintConfig,
 } from '../types';
+
+export interface DesignDirectionMeta {
+  id: DesignDirection;
+  label: string;
+  subtitle: string;
+  isDark: boolean;
+  bg: string;
+  surface: string;
+  footerBg: string;
+  textPrimary: string;
+  textMuted: string;
+  borderColor: string;
+  cardShadow: string;
+  radiusClass: string;
+  buttonTextHex: string;
+  defaultAccent: string;
+  defaultAccentName: string;
+  fontDisplay: string;
+  fontSans: string;
+  googleFontsUrl: string;
+}
+
+export const DESIGN_DIRECTIONS_META: Record<DesignDirection, DesignDirectionMeta> = {
+  'minimal-light': {
+    id: 'minimal-light',
+    label: 'Editorial Clean Light',
+    subtitle: 'Alabaster claro, tipografia serifada refinada e respiro amplo',
+    isDark: false,
+    bg: '#FAFAF9',
+    surface: '#FFFFFF',
+    footerBg: '#F5F5F4',
+    textPrimary: '#1C1917',
+    textMuted: '#57534E',
+    borderColor: '#E7E5E4',
+    cardShadow: 'shadow-sm',
+    radiusClass: 'rounded-sm',
+    buttonTextHex: '#FFFFFF',
+    defaultAccent: '#0F766E',
+    defaultAccentName: 'Emerald Teal',
+    fontDisplay: '"Instrument Serif", Georgia, serif',
+    fontSans: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+    googleFontsUrl:
+      'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+  },
+  'bento-saas': {
+    id: 'bento-saas',
+    label: 'SaaS Moderno & Bento Grid',
+    subtitle: 'Slate limpo, cards modulares de alta legibilidade e foco em produto',
+    isDark: false,
+    bg: '#F8FAFC',
+    surface: '#FFFFFF',
+    footerBg: '#F1F5F9',
+    textPrimary: '#0F172A',
+    textMuted: '#475569',
+    borderColor: '#E2E8F0',
+    cardShadow: 'shadow-sm',
+    radiusClass: 'rounded-2xl',
+    buttonTextHex: '#FFFFFF',
+    defaultAccent: '#2563EB',
+    defaultAccentName: 'Cobalt Tech',
+    fontDisplay: '"Space Grotesk", -apple-system, sans-serif',
+    fontSans: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+    googleFontsUrl:
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap',
+  },
+  'neo-brutalist': {
+    id: 'neo-brutalist',
+    label: 'Neo-Brutalismo Expressivo',
+    subtitle: 'Alto contraste, bordas sólidas marcadas, sombras duras e energia jovem',
+    isDark: false,
+    bg: '#F4F4F0',
+    surface: '#FFFFFF',
+    footerBg: '#EAEAE4',
+    textPrimary: '#111111',
+    textMuted: '#3F3F46',
+    borderColor: '#111111',
+    cardShadow: 'shadow-[4px_4px_0px_#111111]',
+    radiusClass: 'rounded-none',
+    buttonTextHex: '#111111',
+    defaultAccent: '#FF5C00',
+    defaultAccentName: 'Signal Orange',
+    fontDisplay: '"Syne", sans-serif',
+    fontSans: '"DM Sans", -apple-system, sans-serif',
+    googleFontsUrl:
+      'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Syne:wght@600;700;800&display=swap',
+  },
+  'organic-natural': {
+    id: 'organic-natural',
+    label: 'Orgânico & Bem-Estar',
+    subtitle: 'Tons terrosos suaves, areia quente e estética acolhedora',
+    isDark: false,
+    bg: '#F5F2EB',
+    surface: '#FFFDF9',
+    footerBg: '#ECE7DC',
+    textPrimary: '#292524',
+    textMuted: '#57534E',
+    borderColor: '#D6D3CD',
+    cardShadow: 'shadow-sm',
+    radiusClass: 'rounded-xl',
+    buttonTextHex: '#FFFFFF',
+    defaultAccent: '#3F6212',
+    defaultAccentName: 'Olive Moss',
+    fontDisplay: '"Cormorant Garamond", Georgia, serif',
+    fontSans: '"DM Sans", -apple-system, sans-serif',
+    googleFontsUrl:
+      'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap',
+  },
+  'dark-luxury': {
+    id: 'dark-luxury',
+    label: 'Dark Luxury Editorial',
+    subtitle: 'Obsidian profundo (#08090c), divisórias hairline 1px e acento metálico',
+    isDark: true,
+    bg: '#08090c',
+    surface: '#0e1017',
+    footerBg: '#050608',
+    textPrimary: '#F5F5F5',
+    textMuted: '#A1A1AA',
+    borderColor: 'rgba(255, 255, 255, 0.12)',
+    cardShadow: 'shadow-none',
+    radiusClass: 'rounded-none',
+    buttonTextHex: '#08090c',
+    defaultAccent: '#c59b27',
+    defaultAccentName: 'Royal Gold',
+    fontDisplay: '"Cinzel", Georgia, serif',
+    fontSans: '"Plus Jakarta Sans", -apple-system, sans-serif',
+    googleFontsUrl:
+      'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
+  },
+};
+
+export function resolveDesignTheme(cfg: ProjectBlueprintConfig): DesignDirectionMeta {
+  return DESIGN_DIRECTIONS_META[cfg.designDirection ?? 'minimal-light'] || DESIGN_DIRECTIONS_META['minimal-light'];
+}
 
 export function slugifyProjectName(raw: string): string {
   return raw
@@ -26,25 +160,38 @@ export function createDefaultBlueprint(
 ): ProjectBlueprintConfig {
   const isCockpit = archetype === 'saas-cockpit';
   const isInstitutional = archetype === 'institutional-editorial';
+  const defaultDirection: DesignDirection = isCockpit
+    ? 'bento-saas'
+    : isInstitutional
+      ? 'minimal-light'
+      : 'organic-natural';
+  const theme = DESIGN_DIRECTIONS_META[defaultDirection];
 
   return {
     projectName: isCockpit
       ? 'Painel Operacional Cliente'
       : isInstitutional
-        ? 'Portal Editorial Premium'
+        ? 'Portal Editorial Moderno'
         : 'Loja & Studio Exclusive',
     projectSlug: isCockpit
       ? 'painel-operacional-cliente'
       : isInstitutional
-        ? 'portal-editorial-premium'
+        ? 'portal-editorial-moderno'
         : 'loja-studio-exclusive',
     clientName: 'Cliente Exemplo LTDA',
     cityState: 'Brasília - DF',
     contractorName: 'Datechnologia',
     whatsappNumber: '5561999999999',
     archetype,
-    accentColorHex: isCockpit ? '#00E676' : '#c59b27',
-    accentName: isCockpit ? 'Signal Emerald' : 'Royal Gold',
+    designDirection: defaultDirection,
+    beautification: {
+      impeccableDesignMd: true,
+      motionAnimations: true,
+      shadcnUtils: true,
+      bentoAndPatterns: true,
+    },
+    accentColorHex: theme.defaultAccent,
+    accentName: theme.defaultAccentName,
     deliveryDaysMin: 7,
     deliveryDaysMax: 10,
     totalValueBRL: isCockpit ? 4800 : isInstitutional ? 2400 : 3800,
@@ -74,6 +221,28 @@ export function createDefaultBlueprint(
 }
 
 function buildConfigFiles(cfg: ProjectBlueprintConfig): GeneratedFile[] {
+  const theme = resolveDesignTheme(cfg);
+  const beautify = cfg.beautification ?? {
+    impeccableDesignMd: true,
+    motionAnimations: true,
+    shadcnUtils: true,
+    bentoAndPatterns: true,
+  };
+
+  const dependencies: Record<string, string> = {
+    'lucide-react': '^0.546.0',
+    react: '^19.0.1',
+    'react-dom': '^19.0.1',
+  };
+
+  if (beautify.shadcnUtils) {
+    dependencies.clsx = '^2.1.1';
+    dependencies['tailwind-merge'] = '^3.0.2';
+  }
+  if (beautify.motionAnimations) {
+    dependencies.motion = '^12.0.0';
+  }
+
   const pkgJson = {
     name: cfg.projectSlug,
     private: true,
@@ -85,11 +254,7 @@ function buildConfigFiles(cfg: ProjectBlueprintConfig): GeneratedFile[] {
       preview: 'vite preview',
       lint: 'tsc --noEmit',
     },
-    dependencies: {
-      'lucide-react': '^0.546.0',
-      react: '^19.0.1',
-      'react-dom': '^19.0.1',
-    },
+    dependencies,
     devDependencies: {
       '@tailwindcss/vite': '^4.1.14',
       '@types/node': '^22.14.0',
@@ -150,7 +315,7 @@ export default defineConfig({
     : '';
 
   const indexHtml = `<!doctype html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR" class="${theme.isDark ? 'dark' : 'light'}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />${robotsMeta}
@@ -158,11 +323,11 @@ export default defineConfig({
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      href="${theme.googleFontsUrl}"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#08090c] text-[#F5F5F5] antialiased">
+  <body class="antialiased" style="background-color: ${theme.bg}; color: ${theme.textPrimary}">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
@@ -227,27 +392,36 @@ VITE_API_BASE_URL="http://localhost:3001"
 
 function buildCoreSourceFiles(cfg: ProjectBlueprintConfig): GeneratedFile[] {
   const storagePrefix = cfg.projectSlug.replace(/-/g, '_');
+  const theme = resolveDesignTheme(cfg);
+  const beautify = cfg.beautification ?? {
+    impeccableDesignMd: true,
+    motionAnimations: true,
+    shadcnUtils: true,
+    bentoAndPatterns: true,
+  };
 
   const indexCss = `@import "tailwindcss";
 
 @theme {
-  --font-display: "Cinzel", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: ${theme.fontDisplay};
+  --font-sans: ${theme.fontSans};
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  color-scheme: dark;
-  --bg-obsidian: #08090c;
-  --bg-studio-dark: #050608;
-  --bg-surface: #0e1017;
+  color-scheme: ${theme.isDark ? 'dark' : 'light'};
+  --bg-app: ${theme.bg};
+  --bg-surface: ${theme.surface};
+  --bg-footer: ${theme.footerBg};
+  --text-primary: ${theme.textPrimary};
+  --text-muted: ${theme.textMuted};
   --accent-primary: ${cfg.accentColorHex};
-  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-subtle: ${theme.borderColor};
 }
 
 body {
-  background-color: var(--bg-obsidian);
-  color: #f5f5f5;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
   font-family: var(--font-sans);
 }
 `;
@@ -849,7 +1023,7 @@ export function Header({
         id="header-brand-link"
         data-ref="header-brand"
         href="#top"
-        className="font-display text-sm sm:text-base uppercase tracking-[0.2em] text-white"
+        className="font-display text-sm sm:text-base uppercase tracking-[0.16em] text-[var(--text-primary)]"
       >
         {projectName}
       </a>
@@ -861,7 +1035,8 @@ export function Header({
               data-ref="toggle-admin-cockpit"
               type="button"
               onClick={onToggleAdminView}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#c59b27]/40 text-[#c59b27] text-xs uppercase tracking-wider hover:bg-[#c59b27]/10 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 ${theme.radiusClass} border text-xs uppercase tracking-wider transition cursor-pointer"
+              style={{ borderColor: 'var(--accent-primary)', color: 'var(--accent-primary)' }}
             >
               <Shield className="w-3.5 h-3.5" />
               {isAdminOpen ? 'Ver Vitrine' : 'Admin Cockpit'}
@@ -871,7 +1046,7 @@ export function Header({
               data-ref="logout-user"
               type="button"
               onClick={onLogout}
-              className="p-2 text-zinc-400 hover:text-white transition cursor-pointer"
+              className="p-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition cursor-pointer"
               aria-label="Sair"
             >
               <LogOut className="w-4 h-4" />
@@ -883,7 +1058,8 @@ export function Header({
             data-ref="demo-admin-login"
             type="button"
             onClick={onLoginAdmin}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/15 text-zinc-300 text-xs uppercase tracking-wider hover:border-[#c59b27] hover:text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 ${theme.radiusClass} border text-[var(--text-primary)] text-xs uppercase tracking-wider transition cursor-pointer"
+            style={{ borderColor: 'var(--border-subtle)' }}
           >
             <UserIcon className="w-3.5 h-3.5" />
             Acesso Admin
@@ -892,9 +1068,10 @@ export function Header({
         <div
           id="header-cart-badge"
           data-ref="cart-badge"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/10 text-xs font-mono text-zinc-300"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 ${theme.radiusClass} border text-xs font-mono text-[var(--text-primary)]"
+          style={{ borderColor: 'var(--border-subtle)' }}
         >
-          <ShoppingBag className="w-3.5 h-3.5 text-[#c59b27]" />
+          <ShoppingBag className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
           <span>{cartCount}</span>
         </div>
       </div>
@@ -903,14 +1080,19 @@ export function Header({
 
   return (
     <>
-      <header id="header-static" className="border-b border-white/10 bg-[#08090c]">
+      <header
+        id="header-static"
+        className="border-b"
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+      >
         {navContent}
       </header>
       <header
         id="header-smart-floating"
-        className={\`fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#08090c]/95 backdrop-blur transition-transform duration-300 \${
+        className={\`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur transition-transform duration-300 \${
           showFloating ? 'translate-y-0' : '-translate-y-full'
         }\`}
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
       >
         {navContent}
       </header>
@@ -1069,7 +1251,8 @@ export function WhatsAppFloat() {
       href="https://wa.me/${cfg.whatsappNumber}"
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 bg-[#0e1017] border border-emerald-500/40 text-emerald-400 text-xs font-medium uppercase tracking-wider hover:bg-emerald-500/10 transition"
+      className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 ${theme.radiusClass} ${theme.cardShadow} border border-emerald-600/40 text-emerald-600 text-xs font-medium uppercase tracking-wider hover:opacity-90 transition"
+      style={{ backgroundColor: 'var(--bg-surface)' }}
     >
       <MessageCircle className="w-4 h-4" />
       Atendimento
@@ -1097,9 +1280,10 @@ export function CookieBanner() {
     <div
       id="lgpd-cookie-banner"
       data-ref="lgpd-cookie-banner"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-2xl w-[92%] bg-[#0e1017] border border-white/15 p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xl"
+      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-2xl w-[92%] ${theme.radiusClass} border p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl"
+      style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
     >
-      <p className="text-xs text-zinc-300 leading-relaxed">
+      <p className="text-xs text-[var(--text-muted)] leading-relaxed">
         Este site utiliza armazenamento local essencial para preservar seu carrinho e sessão, em
         conformidade com a LGPD (Lei nº 13.709/2018).
       </p>
@@ -1111,7 +1295,8 @@ export function CookieBanner() {
           localStorage.setItem(CONSENT_KEY, 'accepted');
           setAccepted(true);
         }}
-        className="shrink-0 px-4 py-2 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition cursor-pointer"
+        className="shrink-0 px-4 py-2 ${theme.radiusClass} text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition cursor-pointer"
+        style={{ backgroundColor: 'var(--accent-primary)', color: '${theme.buttonTextHex}' }}
       >
         Concordar
       </button>
@@ -1120,8 +1305,21 @@ export function CookieBanner() {
 }
 `;
 
+  const heroTitleText = cfg.heroHeadline?.trim() || cfg.projectName;
+  const heroSubText =
+    cfg.heroSubtitle?.trim() ||
+    `Arquitetura ${theme.label} gerada com Serviços Observáveis, ${
+      beautify.impeccableDesignMd ? 'padrão Impeccable DESIGN.md,' : ''
+    } e governança ${cfg.contractorName}.`;
+
+  const motionImport = beautify.motionAnimations ? "import { motion } from 'motion/react';\n" : '';
+  const heroWrapOpen = beautify.motionAnimations
+    ? '<motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="border-b pb-10 space-y-4" style={{ borderColor: \'var(--border-subtle)\' }}>'
+    : '<div className="border-b pb-10 space-y-4" style={{ borderColor: \'var(--border-subtle)\' }}>';
+  const heroWrapClose = beautify.motionAnimations ? '</motion.div>' : '</div>';
+
   const appTsx = `import { useEffect, useState } from 'react';
-import { AdminPanel } from './components/AdminPanel';
+${motionImport}import { AdminPanel } from './components/AdminPanel';
 import { CookieBanner } from './components/CookieBanner';
 import { Header } from './components/Header';
 import { ToastHost, toast } from './components/Toast';
@@ -1162,7 +1360,11 @@ export function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#08090c] text-[#F5F5F5] flex flex-col">
+    <div
+      id="top"
+      className="min-h-screen flex flex-col"
+      style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}
+    >
       <Header
         projectName="${cfg.projectName}"
         cartCount={cartCount}
@@ -1186,18 +1388,20 @@ export function App() {
           <AdminPanel products={products} orders={orders} />
         ) : (
           <section id="hero-vitrine" className="max-w-7xl mx-auto px-6 py-16 space-y-12">
-            <div className="border-b border-white/10 pb-10 space-y-4">
-              <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#c59b27]">
+            ${heroWrapOpen}
+              <p
+                className="text-xs font-mono uppercase tracking-[0.22em]"
+                style={{ color: 'var(--accent-primary)' }}
+              >
                 ${cfg.clientName} · ${cfg.cityState}
               </p>
-              <h1 className="text-3xl sm:text-5xl font-display uppercase tracking-[0.14em] text-white">
-                ${cfg.projectName}
+              <h1 className="text-3xl sm:text-5xl font-display tracking-tight text-[var(--text-primary)]">
+                ${heroTitleText}
               </h1>
-              <p className="max-w-2xl text-sm text-zinc-400 leading-relaxed">
-                Arquitetura gerada pelo padrão ${cfg.contractorName} com Serviços Observáveis,
-                Design System Dark Editorial e governança comercial completa.
+              <p className="max-w-2xl text-sm text-[var(--text-muted)] leading-relaxed">
+                ${heroSubText}
               </p>
-            </div>
+            ${heroWrapClose}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {products
@@ -1207,19 +1411,29 @@ export function App() {
                     key={product.id}
                     id={\`product-card-\${product.id}\`}
                     data-ref="product-card"
-                    className="bg-[#0e1017] border border-white/10 p-6 flex flex-col justify-between gap-4"
+                    className="${theme.radiusClass} ${theme.cardShadow} border p-6 flex flex-col justify-between gap-4"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: 'var(--border-subtle)',
+                    }}
                   >
                     <div className="space-y-2">
-                      <span className="text-[11px] font-mono uppercase tracking-widest text-[#c59b27]">
+                      <span
+                        className="text-[11px] font-mono uppercase tracking-widest"
+                        style={{ color: 'var(--accent-primary)' }}
+                      >
                         {product.sku} · {product.category}
                       </span>
-                      <h2 className="text-lg font-display uppercase tracking-wider text-white">
+                      <h2 className="text-lg font-display text-[var(--text-primary)]">
                         {product.name}
                       </h2>
-                      <p className="text-sm text-zinc-400">{product.description}</p>
+                      <p className="text-sm text-[var(--text-muted)]">{product.description}</p>
                     </div>
-                    <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                      <span className="font-mono text-lg text-white">
+                    <div
+                      className="flex items-center justify-between pt-4 border-t"
+                      style={{ borderColor: 'var(--border-subtle)' }}
+                    >
+                      <span className="font-mono text-lg text-[var(--text-primary)]">
                         R$ {product.price.toFixed(2)}
                       </span>
                       <button
@@ -1227,7 +1441,11 @@ export function App() {
                         data-ref="buy-product"
                         type="button"
                         onClick={() => handleQuickOrder(product)}
-                        className="px-4 py-2 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:opacity-90 transition cursor-pointer"
+                        className="px-4 py-2 ${theme.radiusClass} text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition cursor-pointer"
+                        style={{
+                          backgroundColor: 'var(--accent-primary)',
+                          color: '${theme.buttonTextHex}',
+                        }}
                       >
                         Simular Pedido PIX
                       </button>
@@ -1239,8 +1457,11 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-white/10 bg-[#050608] py-8 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-4 text-xs text-zinc-500">
+      <footer
+        className="border-t py-8 px-6"
+        style={{ backgroundColor: 'var(--bg-footer)', borderColor: 'var(--border-subtle)' }}
+      >
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-4 text-xs text-[var(--text-muted)]">
           <span>${cfg.clientName} — ${cfg.cityState}</span>
           <span>Engenharia &amp; Arquitetura: ${cfg.contractorName}</span>
         </div>
@@ -1290,11 +1511,26 @@ service cloud.firestore {
 `;
 
   const files: GeneratedFile[] = [
-    { path: 'src/index.css', category: 'code', description: 'Tema Dark Editorial Tailwind v4', content: indexCss },
+    { path: 'src/index.css', category: 'code', description: `Tema ${theme.label} Tailwind v4`, content: indexCss },
     { path: 'src/types.ts', category: 'code', description: 'Contratos TypeScript de domínio', content: typesTs },
     { path: 'src/main.tsx', category: 'code', description: 'Bootstrap React 19 com ErrorBoundary', content: mainTsx },
     { path: 'src/App.tsx', category: 'code', description: 'Aplicação principal conectada aos Observable Services', content: appTsx },
   ];
+
+  if (beautify.shadcnUtils) {
+    files.push({
+      path: 'src/lib/cn.ts',
+      category: 'code',
+      description: 'Utilitário cn() (clsx + tailwind-merge) padrão shadcn/ui',
+      content: `import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+`,
+    });
+  }
 
   if (cfg.modules.errorBoundaryAndToast) {
     files.push(
@@ -1386,7 +1622,51 @@ service cloud.firestore {
 function buildDocumentationFiles(cfg: ProjectBlueprintConfig): GeneratedFile[] {
   const today = new Date().toLocaleDateString('pt-BR');
   const pixPrice = cfg.totalValueBRL * (1 - cfg.pixDiscountPercent / 100);
+  const theme = resolveDesignTheme(cfg);
+  const beautify = cfg.beautification ?? {
+    impeccableDesignMd: true,
+    motionAnimations: true,
+    shadcnUtils: true,
+    bentoAndPatterns: true,
+  };
   const docs: GeneratedFile[] = [];
+
+  if (beautify.impeccableDesignMd) {
+    docs.push({
+      path: 'DESIGN.md',
+      category: 'doc',
+      description: 'Especificação determinística padrão Impeccable (tokens, tipografia e anti-padrões)',
+      content: `# DESIGN.md — ${cfg.projectName} (Padrão Impeccable)
+
+> Direção Visual Selecionada: **${theme.label}** — ${theme.subtitle}
+
+## 1. Tokens Cromáticos (\`src/index.css\`)
+| Token | Valor | Uso |
+| :--- | :--- | :--- |
+| \`--bg-app\` | \`${theme.bg}\` | Fundo principal |
+| \`--bg-surface\` | \`${theme.surface}\` | Cards, painéis e modais |
+| \`--bg-footer\` | \`${theme.footerBg}\` | Rodapé e barras secundárias |
+| \`--text-primary\` | \`${theme.textPrimary}\` | Títulos e leitura principal |
+| \`--text-muted\` | \`${theme.textMuted}\` | Descrições e metadados |
+| \`--accent-primary\` | \`${cfg.accentColorHex}\` | Ações principais (${cfg.accentName}) |
+| \`--border-subtle\` | \`${theme.borderColor}\` | Bordas estruturais |
+
+## 2. Tipografia & Ritmo
+- **Display / Títulos**: ${theme.fontDisplay}
+- **Corpo / Interface**: ${theme.fontSans}
+- **Dados Numéricos & Códigos**: \`JetBrains Mono\` (\`font-mono\`)
+- **Bordas & Raio**: \`${theme.radiusClass}\` (${theme.cardShadow})
+
+## 3. Regras Anti-AI-Slop (Impeccable Rails)
+- Proibido usar gradientes roxo/azul genéricos ou glassmorphism sem propósito funcional.
+- Proibido aninhar cards dentro de cards sem hierarquia clara.
+- Proibido usar \`Sparkles\` (estrelinhas) ou badges neon flutuantes.
+- Sempre respeitar contraste mínimo WCAG AA entre \`--text-primary\` e \`--bg-surface\`.
+- ${beautify.shadcnUtils ? 'Use `cn()` de `src/lib/cn.ts` para compor variantes de classe sem conflitos.' : 'Mantenha classes utilitárias Tailwind v4 limpas e diretas.'}
+- ${beautify.motionAnimations ? 'Use `motion/react` com transições sutis (<= 450ms) para entradas e micro-interações.' : 'Prefira transições CSS objetivas.'}
+`,
+    });
+  }
 
   if (cfg.docs.agentsMd) {
     docs.push({
@@ -1395,18 +1675,18 @@ function buildDocumentationFiles(cfg: ProjectBlueprintConfig): GeneratedFile[] {
       description: 'Diretrizes obrigatórias para IAs e engenheiros neste repositório',
       content: `# Diretrizes para Agentes de IA & Engenharia — ${cfg.projectName}
 
-> **LEITURA MANDATÓRIA:** Leia este arquivo antes de sugerir, planejar ou gerar código neste repositório.
+> **LEITURA MANDATÓRIA:** Leia este arquivo${beautify.impeccableDesignMd ? ' e `DESIGN.md`' : ''} antes de sugerir, planejar ou gerar código neste repositório.
 
-Este projeto (**${cfg.clientName}** — ${cfg.cityState}) foi estruturado sobre o padrão **${cfg.contractorName}**: **React 19 + Vite + TypeScript + Tailwind CSS v4**.
+Este projeto (**${cfg.clientName}** — ${cfg.cityState}) foi estruturado sobre o padrão **${cfg.contractorName}**: **React 19 + Vite + TypeScript + Tailwind CSS v4** com direção visual **${theme.label}**.
 
 ## 1. Arquitetura em Camadas
 - **UI (\`src/components/\`)**: Componentes desacoplados usando exclusivamente ícones \`lucide-react\`.
 - **Serviços Observáveis (\`src/services/\`)**: Padrão Publisher-Subscriber (\`subscribe()\`) com persistência em \`localStorage\`.
 - **Contratos (\`src/types.ts\`)**: Tipagem estrita.
 
-## 2. Regras Inegociáveis de UI
-1. **Zero Bootstrap / Zero jQuery**: Utilize apenas Tailwind CSS v4.
-2. **Zero Vícios Visuais de IA**: Proibido usar ícones de estrelinhas (\`Sparkles\`) ou badges neon genéricos.
+## 2. Regras Inegociáveis de UI (${theme.label})
+1. **Zero Bootstrap / Zero jQuery**: Utilize apenas Tailwind CSS v4 e as variáveis de \`src/index.css\`.
+2. **Identidade Própria (Anti-AI-Slop)**: Respeite \`DESIGN.md\` e a paleta **${theme.label}** (\`${theme.bg}\` / \`${cfg.accentColorHex}\`). Proibido usar \`Sparkles\` ou badges neon genéricos.
 3. **Notificações**: Nunca use \`alert()\` ou \`confirm()\`. Importe \`toast\` de \`@/components/Toast\`.
 4. **Identificadores**: Todo botão, input e card relevante deve possuir \`id\` único ou \`data-ref\`.
 5. **Tabelas**: Máximo de 2 ações rápidas visíveis por linha; ações secundárias vão no menu \`MoreHorizontal\` (\`···\`).

@@ -1,22 +1,28 @@
 import { useMemo, useState } from 'react';
 import {
+  Bot,
   Check,
   Code2,
   Copy,
   FileText,
   FolderPlus,
   Layers,
+  Palette,
   Rocket,
   Settings,
   Terminal,
+  Wand2,
 } from 'lucide-react';
 import { neuralGraphService } from '../services/neuralGraphService';
 import {
   createDefaultBlueprint,
+  DESIGN_DIRECTIONS_META,
   generateProjectPackage,
   slugifyProjectName,
 } from '../services/projectFactoryService';
 import {
+  BeautificationKit,
+  DesignDirection,
   GeneratedFile,
   GeneratedFileCategory,
   ProjectArchetype,
@@ -27,10 +33,12 @@ import { toast } from './Toast';
 type FileTabFilter = 'all' | 'code' | 'doc';
 
 const ACCENT_OPTIONS = [
-  { hex: '#c59b27', name: 'Royal Gold' },
-  { hex: '#00E676', name: 'Signal Emerald' },
-  { hex: '#3B82F6', name: 'Cobalt Precision' },
+  { hex: '#0F766E', name: 'Emerald Teal' },
+  { hex: '#2563EB', name: 'Cobalt Tech' },
+  { hex: '#FF5C00', name: 'Signal Orange' },
+  { hex: '#3F6212', name: 'Olive Moss' },
   { hex: '#E11D48', name: 'Crimson Studio' },
+  { hex: '#c59b27', name: 'Royal Gold' },
 ];
 
 export function ProjectFactoryView() {
@@ -38,11 +46,95 @@ export function ProjectFactoryView() {
     createDefaultBlueprint('ecommerce-luxury')
   );
   const [fileFilter, setFileFilter] = useState<FileTabFilter>('all');
-  const [selectedFilePath, setSelectedFilePath] = useState<string>('ORCAMENTO_COMERCIAL.md');
+  const [selectedFilePath, setSelectedFilePath] = useState<string>('DESIGN.md');
   const [overwriteExisting, setOverwriteExisting] = useState(false);
   const [isWriting, setIsWriting] = useState(false);
   const [copiedPath, setCopiedPath] = useState<string | null>(null);
   const [lastCreatedDir, setLastCreatedDir] = useState<string | null>(null);
+
+  // Intermediação Inteligente por IA
+  const [ideaPrompt, setIdeaPrompt] = useState('');
+  const [architectProvider, setArchitectProvider] = useState('ollama');
+  const [isArchitecting, setIsArchitecting] = useState(false);
+  const [architectRationale, setArchitectRationale] = useState<string | null>(null);
+
+  const handleArchitectWithAi = async (customIdea?: string) => {
+    const ideaToUse = (customIdea ?? ideaPrompt).trim();
+    if (!ideaToUse) {
+      toast.warning('Descreva rapidamente o projeto ou cliente para a MinhaIA intermediar o esqueleto.');
+      return;
+    }
+    setIsArchitecting(true);
+    try {
+      const res = await fetch('/api/factory/architect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          idea: ideaToUse,
+          providerId: architectProvider,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok: boolean;
+        proposal?: {
+          projectName: string;
+          clientName: string;
+          cityState: string;
+          archetype: ProjectArchetype;
+          designDirection: DesignDirection;
+          accentColorHex: string;
+          accentName: string;
+          heroHeadline: string;
+          heroSubtitle: string;
+          rationale: string;
+          providerName: string;
+          modules: {
+            catalogAndStock: boolean;
+            cartAndCheckoutPix: boolean;
+            whatsappIntegration: boolean;
+            adminCockpit: boolean;
+            asaasPolling: boolean;
+          };
+        };
+        error?: string;
+      };
+      if (!res.ok || !data.ok || !data.proposal) {
+        toast.error(data.error ?? 'Falha ao intermediar esqueleto com IA.');
+        return;
+      }
+
+      const prop = data.proposal;
+      setConfig((prev) => ({
+        ...prev,
+        projectName: prop.projectName,
+        projectSlug: slugifyProjectName(prop.projectName),
+        clientName: prop.clientName,
+        cityState: prop.cityState,
+        archetype: prop.archetype,
+        designDirection: prop.designDirection,
+        accentColorHex: prop.accentColorHex,
+        accentName: prop.accentName,
+        heroHeadline: prop.heroHeadline,
+        heroSubtitle: prop.heroSubtitle,
+        modules: {
+          ...prev.modules,
+          ...prop.modules,
+        },
+        beautification: {
+          impeccableDesignMd: true,
+          motionAnimations: true,
+          shadcnUtils: true,
+          bentoAndPatterns: true,
+        },
+      }));
+      setArchitectRationale(`${prop.providerName}: ${prop.rationale}`);
+      toast.success(`Esqueleto "${prop.projectName}" montado com direção "${prop.designDirection}"!`);
+    } catch {
+      toast.error('Servidor local indisponível para intermediação IA.');
+    } finally {
+      setIsArchitecting(false);
+    }
+  };
 
   const generatedFiles = useMemo(() => generateProjectPackage(config), [config]);
 
@@ -216,6 +308,98 @@ export function ProjectFactoryView() {
             Preset Institucional
           </button>
         </div>
+      </div>
+
+      {/* Intermediação Inteligente por IA (Arquiteto de Esqueleto) */}
+      <div
+        id="factory-ai-architect-panel"
+        data-ref="factory-ai-architect"
+        className="bg-[#0e1017] border border-[#c59b27]/35 p-5 space-y-4"
+      >
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+          <div>
+            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#c59b27] flex items-center gap-1.5">
+              <Bot className="w-3.5 h-3.5" />
+              Intermediação Inteligente de Esqueleto (Sem Cara Única)
+            </p>
+            <h3 className="text-sm font-display uppercase tracking-wider text-white mt-0.5">
+              Descreva o que deseja criar e a MinhaIA monta o esqueleto + direção visual ideal
+            </h3>
+          </div>
+          <div className="flex items-center gap-2">
+            <label htmlFor="select-architect-provider" className="text-[10px] font-mono uppercase text-zinc-400">
+              IA:
+            </label>
+            <select
+              id="select-architect-provider"
+              data-ref="architect-provider-select"
+              value={architectProvider}
+              onChange={(e) => setArchitectProvider(e.target.value)}
+              className="bg-[#050608] border border-white/15 px-2.5 py-1.5 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+            >
+              <option value="ollama">Ollama Local</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Claude</option>
+              <option value="groq">Groq</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div className="md:col-span-9">
+            <input
+              id="input-factory-idea"
+              data-ref="factory-idea-input"
+              type="text"
+              value={ideaPrompt}
+              onChange={(e) => setIdeaPrompt(e.target.value)}
+              placeholder="Ex: Clínica odontológica moderna e clara em BH com agendamento no WhatsApp, ou SaaS B2B de logística..."
+              className="w-full bg-[#050608] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+            />
+          </div>
+          <div className="md:col-span-3">
+            <button
+              id="btn-architect-with-ai"
+              data-ref="architect-with-ai"
+              type="button"
+              disabled={isArchitecting}
+              onClick={() => void handleArchitectWithAi()}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+            >
+              <Wand2 className={`w-3.5 h-3.5 ${isArchitecting ? 'animate-spin' : ''}`} />
+              {isArchitecting ? 'Arquitetando...' : 'Intermediar Esqueleto'}
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[10px] font-mono uppercase text-zinc-500">Exemplos rápidos:</span>
+          {[
+            'Clínica Odontológica Premium Clean em BH',
+            'SaaS B2B de Gestão de Frotas e Logística',
+            'Loja Streetwear Ousada com Checkout PIX',
+            'Studio de Estética & Bem-Estar Orgânico',
+          ].map((ex) => (
+            <button
+              key={ex}
+              type="button"
+              onClick={() => {
+                setIdeaPrompt(ex);
+                void handleArchitectWithAi(ex);
+              }}
+              className="text-[10px] font-mono px-2.5 py-1 bg-[#050608] border border-white/10 text-zinc-400 hover:border-[#c59b27] hover:text-[#d4af37] cursor-pointer"
+            >
+              + {ex}
+            </button>
+          ))}
+        </div>
+
+        {architectRationale && (
+          <div className="bg-[#050608] border border-emerald-500/30 px-3.5 py-2.5 text-xs text-emerald-300 font-mono">
+            {architectRationale}
+          </div>
+        )}
       </div>
 
       {/* Grid Principal: Configuração (Esquerda) + Preview & Materialização (Direita) */}
@@ -398,6 +582,115 @@ export function ProjectFactoryView() {
                     />
                   ))}
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Direção Visual & Kit de Embelezamento */}
+          <div className="space-y-3 border-t border-white/10 pt-4">
+            <p className="text-[11px] font-mono uppercase tracking-wider text-[#c59b27] flex items-center gap-1.5">
+              <Palette className="w-3.5 h-3.5" />
+              Direção Visual (Sem Cara Única)
+            </p>
+            <div className="grid grid-cols-1 gap-2">
+              {(Object.keys(DESIGN_DIRECTIONS_META) as DesignDirection[]).map((dirKey) => {
+                const meta = DESIGN_DIRECTIONS_META[dirKey];
+                const isSelected = (config.designDirection ?? 'minimal-light') === dirKey;
+                return (
+                  <button
+                    key={dirKey}
+                    id={`btn-design-dir-${dirKey}`}
+                    data-ref={`design-direction-${dirKey}`}
+                    type="button"
+                    onClick={() =>
+                      setConfig((p) => ({
+                        ...p,
+                        designDirection: dirKey,
+                        accentColorHex: meta.defaultAccent,
+                        accentName: meta.defaultAccentName,
+                      }))
+                    }
+                    className={`flex items-center justify-between gap-3 px-3 py-2.5 border text-left transition cursor-pointer ${
+                      isSelected
+                        ? 'border-[#c59b27] bg-[#c59b27]/10'
+                        : 'border-white/10 bg-[#050608] hover:border-white/25'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-white truncate">{meta.label}</p>
+                      <p className="text-[10px] text-zinc-400 truncate">{meta.subtitle}</p>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <span
+                        className="w-4 h-4 border border-white/20"
+                        style={{ backgroundColor: meta.bg }}
+                        title="Fundo"
+                      />
+                      <span
+                        className="w-4 h-4 border border-white/20"
+                        style={{ backgroundColor: meta.surface }}
+                        title="Card"
+                      />
+                      <span
+                        className="w-4 h-4 border border-white/20"
+                        style={{ backgroundColor: meta.defaultAccent }}
+                        title="Acento"
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 space-y-2">
+              <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                Kit de Embelezamento &amp; Design System
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+                {(
+                  [
+                    ['impeccableDesignMd', 'Impeccable (DESIGN.md)'],
+                    ['motionAnimations', 'Motion (Animações)'],
+                    ['shadcnUtils', 'shadcn/ui (cn + clsx)'],
+                    ['bentoAndPatterns', 'Bento Grid Moderno'],
+                  ] as ReadonlyArray<readonly [keyof BeautificationKit, string]>
+                ).map(([bKey, bLabel]) => {
+                  const currentKit = config.beautification ?? {
+                    impeccableDesignMd: true,
+                    motionAnimations: true,
+                    shadcnUtils: true,
+                    bentoAndPatterns: true,
+                  };
+                  return (
+                    <label
+                      key={bKey}
+                      className="flex items-center gap-2 bg-[#050608] border border-white/10 px-3 py-2 cursor-pointer hover:border-white/25"
+                    >
+                      <input
+                        id={`chk-beautify-${bKey}`}
+                        data-ref={`beautify-${bKey}`}
+                        type="checkbox"
+                        checked={currentKit[bKey]}
+                        onChange={(e) =>
+                          setConfig((p) => ({
+                            ...p,
+                            beautification: {
+                              ...(p.beautification ?? {
+                                impeccableDesignMd: true,
+                                motionAnimations: true,
+                                shadcnUtils: true,
+                                bentoAndPatterns: true,
+                              }),
+                              [bKey]: e.target.checked,
+                            },
+                          }))
+                        }
+                        className="accent-[#c59b27]"
+                      />
+                      <span className="truncate">{bLabel}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
           </div>

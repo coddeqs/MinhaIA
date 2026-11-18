@@ -4,7 +4,7 @@
     "intervalMinutes": 60,
     "lastRunAt": "2026-11-18T01:32:41.922Z",
     "nextRunAt": "2026-11-18T02:32:41.922Z",
-    "isRunning": false,
+    "isRunning": true,
     "totalScansCompleted": 4,
     "lastProviderUsed": "gemini"
   },
@@ -2645,6 +2645,18 @@
     "globalScanCursor": 4
   },
   "agentLogs": [
+    {
+      "id": "log-1795003080696-857",
+      "timestamp": "2026-11-18T11:58:00.696Z",
+      "level": "info",
+      "message": "Iniciando ciclo de averiguação (agendador-automatico) em 17 alvos..."
+    },
+    {
+      "id": "log-1795003072783-811",
+      "timestamp": "2026-11-18T11:57:52.783Z",
+      "level": "success",
+      "message": "Intermediação de Esqueleto concluída (\"Clínica Odontológica Moderna em BH\") · Direção: minimal-light via Gemini (davimarcal200@gmail.com · Motor Heurístico Local)."
+    },
     {
       "id": "log-1794965563055-777",
       "timestamp": "2026-11-18T01:32:43.055Z",

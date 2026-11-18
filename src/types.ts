@@ -44,6 +44,20 @@ export type ProjectArchetype =
   | 'institutional-editorial'
   | 'automation-custom';
 
+export type DesignDirection =
+  | 'minimal-light'
+  | 'bento-saas'
+  | 'neo-brutalist'
+  | 'organic-natural'
+  | 'dark-luxury';
+
+export interface BeautificationKit {
+  impeccableDesignMd: boolean;
+  motionAnimations: boolean;
+  shadcnUtils: boolean;
+  bentoAndPatterns: boolean;
+}
+
 export interface ProjectModulesConfig {
   authObservable: boolean;
   catalogAndStock: boolean;
@@ -74,6 +88,10 @@ export interface ProjectBlueprintConfig {
   contractorName: string;
   whatsappNumber: string;
   archetype: ProjectArchetype;
+  designDirection?: DesignDirection;
+  beautification?: BeautificationKit;
+  heroHeadline?: string;
+  heroSubtitle?: string;
   accentColorHex: string;
   accentName: string;
   deliveryDaysMin: number;

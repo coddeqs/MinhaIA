@@ -2062,3 +2062,145 @@ Responda EXCLUSIVAMENTE em JSON válido com esta estrutura exata (sem markdown e
 
   return { evaluation: evaluationRecord, state };
 }
+
+// === INTERMEDIAÇÃO INTELIGENTE DE ESQUELETOS DE PROJETOS ===
+
+export async function architectProjectBlueprint({
+  idea = '',
+  providerId = null,
+  model = null,
+}) {
+  const cleanIdea = String(idea || '').trim();
+  if (!cleanIdea) {
+    throw new Error('Descreva a ideia ou tipo de projeto que você deseja iniciar.');
+  }
+
+  const state = loadScoutState();
+  const chosenProviderId = providerId || state.aiConfig?.activeProviderId || 'ollama';
+
+  if (chosenProviderId === 'ollama') {
+    await ensureOllamaRunning();
+  }
+
+  const prompt = `Você é o Arquiteto Intermediador da MinhaIA (Datechnologia).
+O usuário quer iniciar um novo projeto e descreveu a ideia:
+"${cleanIdea}"
+
+Regras IMPORTANTES:
+- NÃO escolha "dark-luxury" por padrão! Escolha a direção visual que REALMENTE combina com o negócio do usuário entre:
+  - "minimal-light" (clínicas, escritórios, consultorias, arquitetura, educação, portais claros)
+  - "bento-saas" (painéis, SaaS B2B, logística, ERPs, fintechs, plataformas de gestão)
+  - "neo-brutalist" (streetwear, eventos, agências criativas, música, marcas jovens ousadas)
+  - "organic-natural" (estética, bem-estar, gastronomia, cafés, cosméticos, saúde natural)
+  - "dark-luxury" (apenas para alta relojoaria, joalheria, tattoo luxury ou nichos noturnos exclusivos)
+
+Responda EXCLUSIVAMENTE em JSON válido:
+{
+  "projectName": "Nome curto e marcante do projeto",
+  "clientName": "Nome sugerido da empresa/cliente",
+  "cityState": "Cidade - UF (ou Brasil)",
+  "archetype": "ecommerce-luxury" | "saas-cockpit" | "institutional-editorial" | "automation-custom",
+  "designDirection": "minimal-light" | "bento-saas" | "neo-brutalist" | "organic-natural" | "dark-luxury",
+  "accentColorHex": "#hex-harmonico-com-a-direcao",
+  "accentName": "Nome da cor de acento",
+  "heroHeadline": "Headline forte para a primeira dobra do site/sistema",
+  "heroSubtitle": "Subtítulo objetivo explicando a proposta de valor",
+  "rationale": "Explicação curta de por que essa direção visual e módulos foram escolhidos.",
+  "modules": {
+    "catalogAndStock": true,
+    "cartAndCheckoutPix": false,
+    "whatsappIntegration": true,
+    "adminCockpit": true,
+    "asaasPolling": false
+  }
+}`;
+
+  const aiResult = await callAiProvider(state.aiConfig, prompt, chosenProviderId, model);
+
+  let parsed = null;
+  if (aiResult.text) {
+    try {
+      const jsonMatch = aiResult.text.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        parsed = JSON.parse(jsonMatch[0]);
+      }
+    } catch {
+      // usa classificador semântico local abaixo
+    }
+  }
+
+  const lower = cleanIdea.toLowerCase();
+  const isEcommerce = /loja|e-commerce|ecommerce|venda|comprar|cat[aá]logo|produto|checkout|pix|streetwear|roupa|joia|rel[oó]gio/i.test(lower);
+  const isSaas = /saas|painel|gest[aã]o|erp|sistema|dashboard|frota|log[ií]stica|crm|b2b|plataforma|controle/i.test(lower);
+  const isBrutalist = /streetwear|skate|m[uú]sica|festival|evento|ag[eê]ncia|ousad|brutal|criativ/i.test(lower);
+  const isOrganic = /est[eé]tica|spa|caf[eé]|gastronomia|org[aâ]nico|cosm[eé]tico|bem-estar|pilates|yoga|natural/i.test(lower);
+  const isLuxury = /luxo|relojoaria|joalheria|ouro|exclusive|high-end|tattoo/i.test(lower);
+
+  const fallbackDirection = isLuxury
+    ? 'dark-luxury'
+    : isBrutalist
+      ? 'neo-brutalist'
+      : isOrganic
+        ? 'organic-natural'
+        : isSaas
+          ? 'bento-saas'
+          : 'minimal-light';
+
+  const directionPalette = {
+    'minimal-light': { hex: '#0F766E', name: 'Emerald Teal' },
+    'bento-saas': { hex: '#2563EB', name: 'Cobalt Tech' },
+    'neo-brutalist': { hex: '#FF5C00', name: 'Signal Orange' },
+    'organic-natural': { hex: '#3F6212', name: 'Olive Moss' },
+    'dark-luxury': { hex: '#c59b27', name: 'Royal Gold' },
+  };
+
+  const validDirs = ['minimal-light', 'bento-saas', 'neo-brutalist', 'organic-natural', 'dark-luxury'];
+  const validArchs = ['ecommerce-luxury', 'saas-cockpit', 'institutional-editorial', 'automation-custom'];
+
+  const chosenDir = validDirs.includes(parsed?.designDirection) ? parsed.designDirection : fallbackDirection;
+  const chosenArch = validArchs.includes(parsed?.archetype)
+    ? parsed.archetype
+    : isEcommerce
+      ? 'ecommerce-luxury'
+      : isSaas
+        ? 'saas-cockpit'
+        : 'institutional-editorial';
+
+  const proposal = {
+    projectName: parsed?.projectName || cleanIdea.slice(0, 38),
+    clientName: parsed?.clientName || 'Cliente Novo LTDA',
+    cityState: parsed?.cityState || 'Brasil',
+    archetype: chosenArch,
+    designDirection: chosenDir,
+    accentColorHex:
+      typeof parsed?.accentColorHex === 'string' && /^#[0-9a-fA-F]{6}$/.test(parsed.accentColorHex)
+        ? parsed.accentColorHex
+        : directionPalette[chosenDir].hex,
+    accentName: parsed?.accentName || directionPalette[chosenDir].name,
+    heroHeadline: parsed?.heroHeadline || cleanIdea.slice(0, 64),
+    heroSubtitle:
+      parsed?.heroSubtitle ||
+      `Solução projetada com direção visual ${chosenDir} e padrão Impeccable DESIGN.md.`,
+    rationale:
+      parsed?.rationale ||
+      `Direção "${chosenDir}" selecionada para alinhar identidade visual ao nicho descrito, fugindo do padrão único Dark Luxury.`,
+    providerName: aiResult.providerName,
+    usedAi: aiResult.usedAi,
+    modules: {
+      catalogAndStock: typeof parsed?.modules?.catalogAndStock === 'boolean' ? parsed.modules.catalogAndStock : isEcommerce || isSaas,
+      cartAndCheckoutPix: typeof parsed?.modules?.cartAndCheckoutPix === 'boolean' ? parsed.modules.cartAndCheckoutPix : isEcommerce,
+      whatsappIntegration: typeof parsed?.modules?.whatsappIntegration === 'boolean' ? parsed.modules.whatsappIntegration : true,
+      adminCockpit: typeof parsed?.modules?.adminCockpit === 'boolean' ? parsed.modules.adminCockpit : isEcommerce || isSaas,
+      asaasPolling: typeof parsed?.modules?.asaasPolling === 'boolean' ? parsed.modules.asaasPolling : isEcommerce,
+    },
+  };
+
+  appendLog(
+    state,
+    'success',
+    `Intermediação de Esqueleto concluída ("${proposal.projectName}") · Direção: ${proposal.designDirection} via ${aiResult.providerName}.`
+  );
+  saveScoutState(state);
+
+  return { proposal, state };
+}
