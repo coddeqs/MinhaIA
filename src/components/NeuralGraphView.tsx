@@ -36,33 +36,33 @@ const CATEGORY_META: Record<
 > = {
   project: {
     label: 'Projetos Reais',
-    color: '#c59b27',
-    stroke: '#d4af37',
-    bgBadge: 'border-[#c59b27]/40 text-[#d4af37] bg-[#c59b27]/10',
+    color: '#6366f1',
+    stroke: '#818cf8',
+    bgBadge: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/10',
   },
   architecture: {
     label: 'Arquitetura',
-    color: '#00E676',
-    stroke: '#00E676',
-    bgBadge: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
+    color: '#10b981',
+    stroke: '#34d399',
+    bgBadge: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
   },
   component: {
     label: 'Componentes UI',
-    color: '#3B82F6',
-    stroke: '#60A5FA',
-    bgBadge: 'border-blue-500/40 text-blue-400 bg-blue-500/10',
+    color: '#06b6d4',
+    stroke: '#38bdf8',
+    bgBadge: 'border-cyan-500/30 text-cyan-400 bg-cyan-500/10',
   },
   integration: {
     label: 'Integrações',
-    color: '#F59E0B',
-    stroke: '#FBBF24',
-    bgBadge: 'border-amber-500/40 text-amber-400 bg-amber-500/10',
+    color: '#f59e0b',
+    stroke: '#fbbf24',
+    bgBadge: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
   },
   governance: {
     label: 'Governança & Contratos',
-    color: '#E4E4E7',
-    stroke: '#FFFFFF',
-    bgBadge: 'border-white/30 text-zinc-200 bg-white/5',
+    color: '#a855f7',
+    stroke: '#c084fc',
+    bgBadge: 'border-purple-500/30 text-purple-400 bg-purple-500/10',
   },
 };
 
@@ -250,19 +250,19 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
       className="max-w-7xl mx-auto px-6 py-8 space-y-8"
     >
       {/* Toolbar Superior */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-6">
         <div className="space-y-1">
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#c59b27]">
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--accent-primary)] font-semibold">
             Mapeamento Sináptico em Tempo Real
           </p>
-          <h2 className="text-2xl font-display uppercase tracking-[0.12em] text-white">
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Córtex Neural dos Seus Projetos
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               id="input-neural-search"
               data-ref="neural-search"
@@ -270,7 +270,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar projeto ou padrão..."
-              className="bg-[#0e1017] border border-white/15 pl-9 pr-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#c59b27] w-56"
+              className="bg-[var(--bg-input)] border border-[var(--border-hairline)] pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] rounded-lg w-56"
             />
           </div>
 
@@ -280,7 +280,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
             type="button"
             disabled={isGlobalScanning}
             onClick={() => void handleQuickInternetScan()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#c59b27]/50 bg-[#c59b27]/10 text-[#d4af37] text-xs font-mono uppercase tracking-wider hover:bg-[#c59b27]/20 transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-mono uppercase tracking-wider hover:bg-cyan-500/20 rounded-lg transition cursor-pointer disabled:opacity-50"
           >
             <Globe className={`w-3.5 h-3.5 ${isGlobalScanning ? 'animate-spin' : ''}`} />
             {isGlobalScanning ? 'Varrendo Internet...' : 'Puxar da Internet'}
@@ -291,7 +291,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
             data-ref="open-train-modal"
             type="button"
             onClick={() => setIsTrainModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#d4af37] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider hover:bg-[var(--accent-primary-hover)] rounded-lg transition cursor-pointer shadow-sm"
           >
             <Plus className="w-3.5 h-3.5" />
             Treinar Padrão
@@ -305,7 +305,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
               neuralGraphService.resetCortex();
               toast.info('Córtex restaurado para os padrões mapeados originalmente.');
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 border border-white/15 text-xs font-mono text-zinc-300 hover:border-white/35 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 border border-[var(--border-hairline)] bg-[var(--bg-card)] text-xs font-mono text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] rounded-lg transition cursor-pointer"
             title="Restaurar nós iniciais"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -321,10 +321,10 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
             data-ref="neural-filter-all"
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
+            className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-lg border transition cursor-pointer ${
               selectedCategory === 'all'
-                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             Todos ({nodes.length})
@@ -340,10 +340,10 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                 data-ref={`neural-filter-${cat}`}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-lg border transition cursor-pointer ${
                   active
-                    ? 'border-[#c59b27] bg-[#c59b27]/15 text-white'
-                    : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                    ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span
@@ -357,7 +357,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
         </div>
 
         {/* Filtro por Origem: Projetos Próprios vs Puxado da Internet */}
-        <div className="flex items-center gap-1.5 bg-[#050608] border border-white/10 p-1">
+        <div className="flex items-center gap-1.5 bg-[var(--bg-card)] border border-[var(--border-hairline)] p-1 rounded-lg">
           {(
             [
               ['all', `Tudo (${nodes.length})`],
@@ -373,10 +373,10 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                 data-ref={`neural-origin-${origKey}`}
                 type="button"
                 onClick={() => setSelectedOrigin(origKey)}
-                className={`px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider transition cursor-pointer ${
+                className={`px-3 py-1 text-[11px] font-mono uppercase tracking-wider rounded transition cursor-pointer ${
                   active
-                    ? 'bg-[#c59b27] text-black font-semibold'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-[var(--accent-primary)] text-white font-semibold shadow-sm'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {origLabel}
@@ -388,20 +388,20 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
 
       {/* Área Principal: Grafo SVG + Inspetor */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <div className="xl:col-span-8 bg-[#050608] border border-white/10 relative overflow-hidden">
+        <div className="xl:col-span-8 bento-card relative overflow-hidden">
           {/* Controles de Zoom */}
-          <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-[#0e1017]/90 border border-white/15 p-1">
+          <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-[var(--bg-surface)]/90 backdrop-blur border border-[var(--border-hairline)] p-1 rounded-lg shadow-sm">
             <button
               id="btn-zoom-out"
               data-ref="graph-zoom-out"
               type="button"
               onClick={() => setZoom((z) => Math.max(0.75, Number((z - 0.1).toFixed(2))))}
-              className="p-1.5 text-zinc-300 hover:text-white cursor-pointer"
+              className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               aria-label="Reduzir zoom"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="px-2 text-[11px] font-mono text-zinc-400">
+            <span className="px-2 text-[11px] font-mono text-[var(--text-muted)]">
               {Math.round(zoom * 100)}%
             </span>
             <button
@@ -409,7 +409,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
               data-ref="graph-zoom-in"
               type="button"
               onClick={() => setZoom((z) => Math.min(1.45, Number((z + 0.1).toFixed(2))))}
-              className="p-1.5 text-zinc-300 hover:text-white cursor-pointer"
+              className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               aria-label="Aumentar zoom"
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -464,8 +464,8 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                       y1={src.y}
                       x2={tgt.x}
                       y2={tgt.y}
-                      stroke={isHighlighted ? '#c59b27' : '#ffffff'}
-                      strokeWidth={isHighlighted ? 2.2 : 1}
+                      stroke={isHighlighted ? '#6366f1' : 'rgba(148, 163, 184, 0.25)'}
+                      strokeWidth={isHighlighted ? 2.5 : 1}
                       className={isHighlighted ? 'synapse-pulse' : undefined}
                     />
                   </g>
@@ -494,22 +494,22 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                       <circle
                         r={radius + 9}
                         fill="none"
-                        stroke="#c59b27"
-                        strokeWidth="1.5"
-                        strokeDasharray="3 3"
+                        stroke="#6366f1"
+                        strokeWidth="2"
+                        strokeDasharray="4 4"
                       />
                     )}
                     <circle
                       r={radius}
-                      fill="#0e1017"
-                      stroke={isSelected ? '#ffffff' : meta.stroke}
+                      fill="var(--bg-surface)"
+                      stroke={isSelected ? '#6366f1' : meta.stroke}
                       strokeWidth={isSelected ? 2.5 : 1.75}
                     />
                     <circle r={4} fill={meta.color} />
                     <text
                       y={radius + 14}
                       textAnchor="middle"
-                      fill={isSelected ? '#ffffff' : '#d4d4d8'}
+                      fill={isSelected ? 'var(--text-primary)' : 'var(--text-secondary)'}
                       fontSize="10.5"
                       fontFamily="JetBrains Mono, monospace"
                       fontWeight={isSelected ? '600' : '400'}
@@ -522,7 +522,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
             </svg>
           </div>
 
-          <div className="px-4 py-2.5 border-t border-white/10 bg-[#08090c] flex items-center justify-between text-[11px] font-mono text-zinc-500">
+          <div className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-card)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
             <span>Clique em qualquer nó para inspecionar conexões sinápticas</span>
             <span>{synapses.length} sinapses ativas</span>
           </div>
@@ -532,35 +532,35 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
         <aside
           id="neural-inspector-panel"
           data-ref="neural-inspector"
-          className="xl:col-span-4 bg-[#0e1017] border border-white/10 p-6 flex flex-col justify-between gap-5"
+          className="xl:col-span-4 bento-card p-6 flex flex-col justify-between gap-5"
         >
           {selectedNode ? (
             <div className="space-y-5">
-              <div className="space-y-2 border-b border-white/10 pb-4">
+              <div className="space-y-2 border-b border-[var(--border-hairline)] pb-4">
                 <span
-                  className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border ${
+                  className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${
                     CATEGORY_META[selectedNode.category].bgBadge
                   }`}
                 >
                   {CATEGORY_META[selectedNode.category].label}
                 </span>
-                <h3 className="text-xl font-display uppercase tracking-wider text-white">
+                <h3 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
                   {selectedNode.label}
                 </h3>
-                <p className="text-xs font-mono text-[#c59b27]">{selectedNode.subtitle}</p>
+                <p className="text-xs font-mono text-[var(--accent-primary)] font-medium">{selectedNode.subtitle}</p>
               </div>
 
-              <p className="text-sm text-zinc-300 leading-relaxed">{selectedNode.description}</p>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{selectedNode.description}</p>
 
               {/* Peso Sináptico */}
               <div className="space-y-1.5">
-                <div className="flex justify-between text-[11px] font-mono text-zinc-400">
+                <div className="flex justify-between text-[11px] font-mono text-[var(--text-muted)]">
                   <span>Peso no Seu DNA</span>
-                  <span className="text-white">{selectedNode.weight}/10</span>
+                  <span className="text-[var(--text-primary)] font-medium">{selectedNode.weight}/10</span>
                 </div>
-                <div className="h-1.5 bg-[#050608] border border-white/10 overflow-hidden">
+                <div className="h-1.5 bg-[var(--bg-card)] rounded-full border border-[var(--border-hairline)] overflow-hidden">
                   <div
-                    className="h-full bg-[#c59b27]"
+                    className="h-full bg-[var(--accent-primary)] rounded-full transition-all"
                     style={{ width: `${selectedNode.weight * 10}%` }}
                   />
                 </div>
@@ -571,7 +571,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                 {selectedNode.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[11px] font-mono text-zinc-300 border border-white/10 bg-[#050608] px-2 py-0.5"
+                    className="text-[11px] font-mono text-[var(--text-secondary)] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-0.5 rounded-md"
                   >
                     {tag}
                   </span>
@@ -580,9 +580,9 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
 
               {/* Snippet (se houver) */}
               {selectedNode.codeSnippet && (
-                <div className="bg-[#050608] border border-white/10">
-                  <div className="flex items-center justify-between px-3 py-2 border-b border-white/10">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                <div className="bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-xl overflow-hidden">
+                  <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--border-hairline)]">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
                       Padrão Extraído
                     </span>
                     <button
@@ -590,22 +590,22 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                       data-ref="copy-node-snippet"
                       type="button"
                       onClick={() => handleCopySnippet(selectedNode.codeSnippet ?? '')}
-                      className="inline-flex items-center gap-1 text-[11px] font-mono text-[#c59b27] hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--accent-primary)] hover:underline cursor-pointer"
                     >
                       {copiedSnippet ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                       {copiedSnippet ? 'Copiado' : 'Copiar'}
                     </button>
                   </div>
-                  <pre className="p-3 text-[11px] font-mono text-zinc-300 max-h-44 overflow-auto">
+                  <pre className="p-3 text-[11px] font-mono text-[var(--text-primary)] max-h-44 overflow-auto">
                     <code>{selectedNode.codeSnippet}</code>
                   </pre>
                 </div>
               )}
 
               {/* Conexões Sinápticas */}
-              <div className="space-y-2 border-t border-white/10 pt-4">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                  <GitBranch className="w-3.5 h-3.5 text-[#c59b27]" />
+              <div className="space-y-2 border-t border-[var(--border-hairline)] pt-4">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
+                  <GitBranch className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                   Conexões Diretas ({connectedSynapses.length})
                 </p>
                 <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
@@ -621,10 +621,10 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                         data-ref="jump-connected-node"
                         type="button"
                         onClick={() => setSelectedNodeId(other.id)}
-                        className="text-left text-[11px] font-mono border border-white/10 bg-[#050608] px-2.5 py-1 text-zinc-300 hover:border-[#c59b27] hover:text-white transition cursor-pointer"
+                        className="text-left text-[11px] font-mono border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1 rounded-md text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] transition cursor-pointer"
                       >
                         {other.label}{' '}
-                        <span className="text-zinc-500">({syn.label})</span>
+                        <span className="text-[var(--text-muted)]">({syn.label})</span>
                       </button>
                     );
                   })}
@@ -642,15 +642,15 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
       </div>
 
       {/* Scanner ao Vivo do Disco */}
-      <div className="bg-[#0e1017] border border-white/10">
-        <div className="px-6 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bento-card overflow-hidden">
+        <div className="px-6 py-4 border-b border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--bg-card)]">
           <div className="flex items-center gap-2.5">
-            <FolderSearch className="w-4 h-4 text-[#c59b27]" />
+            <FolderSearch className="w-4 h-4 text-[var(--accent-primary)]" />
             <div>
-              <h3 className="text-sm font-display uppercase tracking-[0.12em] text-white">
+              <h3 className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
                 Radar de Repositórios em Tempo Real
               </h3>
-              <p className="text-[11px] font-mono text-zinc-500">{projectsRootPath}</p>
+              <p className="text-[11px] font-mono text-[var(--text-muted)]">{projectsRootPath}</p>
             </div>
           </div>
           <button
@@ -659,7 +659,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
             type="button"
             onClick={() => void runWorkspaceScan()}
             disabled={scanLoading}
-            className="inline-flex items-center gap-2 px-3 py-1.5 border border-white/15 text-xs font-mono text-zinc-300 hover:border-[#c59b27] hover:text-white transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] transition cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${scanLoading ? 'animate-spin' : ''}`} />
             Reescanear Pasta
@@ -667,18 +667,18 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
         </div>
 
         {scannedProjects.length === 0 ? (
-          <div className="p-6 text-xs text-zinc-400 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#c59b27]" />
+          <div className="p-6 text-xs text-[var(--text-secondary)] flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[var(--accent-primary)]" />
             <span>
-              Inicie via <code className="font-mono text-zinc-200">npm run dev</code> para ler em
-              tempo real os diretórios de <code className="font-mono text-zinc-200">Desktop/Projetos</code>.
+              Inicie via <code className="font-mono text-[var(--text-primary)] font-semibold">npm run dev</code> para ler em
+              tempo real os diretórios de <code className="font-mono text-[var(--text-primary)] font-semibold">Desktop/Projetos</code>.
             </span>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table id="workspace-scan-table" className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/10 text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                <tr className="border-b border-[var(--border-hairline)] text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] bg-[var(--bg-card)]">
                   <th className="py-3 px-4">Projeto no Disco</th>
                   <th className="py-3 px-4">Stack Detectada</th>
                   <th className="py-3 px-4">AGENTS.md</th>
@@ -687,40 +687,40 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                   <th className="py-3 px-4">RESGUARDO</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-xs">
+              <tbody className="divide-y divide-[var(--border-hairline)] text-xs">
                 {scannedProjects.map((proj) => (
-                  <tr key={proj.name} className="hover:bg-white/[0.02]">
-                    <td className="py-3 px-4 font-mono text-white flex items-center gap-2">
-                      <Database className="w-3.5 h-3.5 text-[#c59b27]" />
+                  <tr key={proj.name} className="hover:bg-[var(--accent-soft)] transition-colors">
+                    <td className="py-3 px-4 font-mono text-[var(--text-primary)] font-medium flex items-center gap-2">
+                      <Database className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                       {proj.name}
                     </td>
-                    <td className="py-3 px-4 text-zinc-300">{proj.stackHint}</td>
+                    <td className="py-3 px-4 text-[var(--text-secondary)]">{proj.stackHint}</td>
                     <td className="py-3 px-4 font-mono">
                       {proj.hasAgentsMd ? (
-                        <span className="text-emerald-400">Sim</span>
+                        <span className="text-emerald-500 font-semibold">Sim</span>
                       ) : (
-                        <span className="text-zinc-600">—</span>
+                        <span className="text-[var(--text-muted)]">—</span>
                       )}
                     </td>
                     <td className="py-3 px-4 font-mono">
                       {proj.hasArquiteturaMd ? (
-                        <span className="text-emerald-400">Sim</span>
+                        <span className="text-emerald-500 font-semibold">Sim</span>
                       ) : (
-                        <span className="text-zinc-600">—</span>
+                        <span className="text-[var(--text-muted)]">—</span>
                       )}
                     </td>
                     <td className="py-3 px-4 font-mono">
                       {proj.hasOrcamentoMd ? (
-                        <span className="text-emerald-400">Sim</span>
+                        <span className="text-emerald-500 font-semibold">Sim</span>
                       ) : (
-                        <span className="text-zinc-600">—</span>
+                        <span className="text-[var(--text-muted)]">—</span>
                       )}
                     </td>
                     <td className="py-3 px-4 font-mono">
                       {proj.hasTermoResguardoMd ? (
-                        <span className="text-emerald-400">Sim</span>
+                        <span className="text-emerald-500 font-semibold">Sim</span>
                       ) : (
-                        <span className="text-zinc-600">—</span>
+                        <span className="text-[var(--text-muted)]">—</span>
                       )}
                     </td>
                   </tr>
@@ -736,11 +736,11 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
         <div
           id="train-neuron-modal"
           data-ref="train-neuron-modal"
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
         >
-          <div className="max-w-lg w-full bg-[#0e1017] border border-white/15 p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="font-display text-base uppercase tracking-widest text-white">
+          <div className="max-w-lg w-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
+              <h3 className="font-semibold text-base tracking-tight text-[var(--text-primary)]">
                 Treinar Novo Padrão no Córtex
               </h3>
               <button
@@ -748,7 +748,7 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                 data-ref="close-train-modal"
                 type="button"
                 onClick={() => setIsTrainModalOpen(false)}
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -757,126 +757,109 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
             <form onSubmit={handleTrainSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                  <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                     Nome do Padrão
                   </label>
                   <input
                     id="input-train-label"
                     data-ref="train-label"
                     type="text"
+                    required
                     value={newLabel}
                     onChange={(e) => setNewLabel(e.target.value)}
-                    placeholder="Ex: Webhook Stripe / NFe"
-                    className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                    placeholder="ex: Webhook Stripe V3"
+                    className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
-                    Categoria Neural
+                  <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
+                    Categoria
                   </label>
                   <select
                     id="select-train-category"
                     data-ref="train-category"
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as NeuralCategory)}
-                    className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                    className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                   >
-                    <option value="architecture">Arquitetura</option>
-                    <option value="component">Componente UI</option>
-                    <option value="integration">Integração</option>
-                    <option value="governance">Governança</option>
-                    <option value="project">Projeto</option>
+                    {(Object.keys(CATEGORY_META) as NeuralCategory[]).map((cat) => (
+                      <option key={cat} value={cat}>
+                        {CATEGORY_META[cat].label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
-                  Subtítulo Técnico
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
+                  Subtítulo / Resumo Rápido
                 </label>
                 <input
                   id="input-train-subtitle"
                   data-ref="train-subtitle"
                   type="text"
+                  required
                   value={newSubtitle}
                   onChange={(e) => setNewSubtitle(e.target.value)}
-                  placeholder="Resumo em uma linha"
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  placeholder="ex: Assinatura idempotente com fallback"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
-                  Descrição do Modo de Fazer
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
+                  Descrição Completa &amp; Regra
                 </label>
                 <textarea
-                  id="textarea-train-desc"
+                  id="textarea-train-description"
                   data-ref="train-description"
+                  required
                   rows={3}
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  placeholder="Explique como esse padrão deve ser aplicado nos próximos projetos..."
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  placeholder="Explique detalhadamente como este padrão opera..."
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
-                    Conectar Sinapse A
-                  </label>
-                  <select
-                    id="select-train-connect"
-                    data-ref="train-connect"
-                    value={newConnectId}
-                    onChange={(e) => setNewConnectId(e.target.value)}
-                    className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
-                  >
-                    {nodes.map((n) => (
-                      <option key={n.id} value={n.id}>
-                        {n.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
-                    Tags (separadas por vírgula)
-                  </label>
-                  <input
-                    id="input-train-tags"
-                    data-ref="train-tags"
-                    type="text"
-                    value={newTags}
-                    onChange={(e) => setNewTags(e.target.value)}
-                    placeholder="API, Auth, Webhook"
-                    className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
+                  Tags (separadas por vírgula)
+                </label>
+                <input
+                  id="input-train-tags"
+                  data-ref="train-tags"
+                  type="text"
+                  value={newTags}
+                  onChange={(e) => setNewTags(e.target.value)}
+                  placeholder="stripe, webhooks, idempotência, segurança"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
-                  Snippet de Código (Opcional)
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
+                  Código de Exemplo / Snippet (Opcional)
                 </label>
                 <textarea
                   id="textarea-train-snippet"
                   data-ref="train-snippet"
-                  rows={3}
+                  rows={4}
                   value={newSnippet}
                   onChange={(e) => setNewSnippet(e.target.value)}
-                  placeholder="Cole aqui o código-base reutilizável..."
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-zinc-200 focus:border-[#c59b27] focus:outline-none"
+                  placeholder="export function handleWebhook() { ... }"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[var(--border-hairline)]">
                 <button
                   id="btn-cancel-train"
                   data-ref="cancel-train"
                   type="button"
                   onClick={() => setIsTrainModalOpen(false)}
-                  className="px-4 py-2 border border-white/15 text-xs text-zinc-300 hover:text-white cursor-pointer"
+                  className="px-4 py-2 border border-[var(--border-hairline)] rounded-lg text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -884,9 +867,9 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
                   id="btn-submit-train"
                   data-ref="submit-train"
                   type="submit"
-                  className="px-5 py-2 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#d4af37] cursor-pointer"
+                  className="px-5 py-2 bg-[var(--accent-primary)] text-white text-xs font-medium rounded-lg hover:bg-[var(--accent-primary-hover)] transition cursor-pointer shadow-sm"
                 >
-                  Salvar no Córtex
+                  Salvar Neurônio
                 </button>
               </div>
             </form>

@@ -5,59 +5,74 @@
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Tokens Base Datechnologia (TOKENS_TAILWIND_V4) */
-  --color-bg-cockpit: #0b0d12;
-  --color-surface-elevated: #12151e;
-  --color-surface-card: #181c28;
-  --color-border-hairline: rgba(255, 255, 255, 0.09);
-  --color-status-success: #00e676;
-  --color-status-info: #3b82f6;
-  --color-status-warning: #f59e0b;
+  /* Modern Palette Tokens */
+  --color-slate-950: #080c14;
+  --color-slate-900: #0f172a;
+  --color-slate-850: #131d35;
+  --color-slate-800: #1e293b;
+  --color-brand-indigo: #6366f1;
+  --color-brand-indigo-hover: #4f46e5;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-emerald: #10b981;
 }
 
 :root,
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+.dark {
   color-scheme: dark;
-  --bg-app: #0b0d12;
-  --bg-sidebar: #0e1118;
-  --bg-surface: #12151e;
-  --bg-card: #181c28;
-  --bg-input: #0d1017;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --border-hairline: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --accent-primary: #3b82f6;
-  --accent-primary-hover: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.14);
+  --bg-app: #080c14;            /* Modern midnight slate */
+  --bg-sidebar: #0b111e;        /* Subtle elevation for sidebar */
+  --bg-surface: #0f172a;        /* Surface cards (slate-900) */
+  --bg-card: #131d35;           /* Elevated bento cards */
+  --bg-card-hover: #172442;
+  --bg-input: #0a0f1d;          /* Crisp input fields */
+  --text-primary: #f8fafc;      /* High contrast primary text */
+  --text-secondary: #94a3b8;    /* Clean secondary text (slate-400) */
+  --text-muted: #64748b;        /* Muted details (slate-500) */
+  --border-hairline: rgba(148, 163, 184, 0.12);
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --border-strong: rgba(148, 163, 184, 0.35);
+  --accent-primary: #6366f1;    /* Electric Indigo */
+  --accent-primary-hover: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-soft-border: rgba(99, 102, 241, 0.35);
   --accent-contrast: #ffffff;
-  --status-success: #00e676;
-  --status-warning: #f59e0b;
-  --status-danger: #ef4444;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  --accent-cyan: #06b6d4;       /* Neon Cyan */
+  --accent-cyan-soft: rgba(6, 182, 212, 0.12);
+  --status-success: #10b981;    /* Emerald */
+  --status-warning: #f59e0b;    /* Amber */
+  --status-danger: #f43f5e;     /* Rose */
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+  --glow-accent: 0 0 24px -4px rgba(99, 102, 241, 0.25);
 }
 
-:root[data-theme="light"] {
+:root[data-theme="light"],
+.light {
   color-scheme: light;
-  --bg-app: #f8fafc;
-  --bg-sidebar: #ffffff;
-  --bg-surface: #ffffff;
-  --bg-card: #f1f5f9;
+  --bg-app: #f8fafc;            /* Crisp clean slate-50 */
+  --bg-sidebar: #ffffff;        /* Pure white sidebar */
+  --bg-surface: #ffffff;        /* Surface cards */
+  --bg-card: #f1f5f9;           /* Bento cards */
+  --bg-card-hover: #e2e8f0;
   --bg-input: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-hairline: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.22);
-  --accent-primary: #2563eb;
-  --accent-primary-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.1);
+  --text-primary: #0f172a;      /* High contrast slate-900 */
+  --text-secondary: #334155;    /* Slate-700 */
+  --text-muted: #64748b;        /* Slate-500 */
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-subtle: rgba(15, 23, 42, 0.16);
+  --border-strong: rgba(15, 23, 42, 0.28);
+  --accent-primary: #4f46e5;    /* Indigo-600 */
+  --accent-primary-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.08);
+  --accent-soft-border: rgba(79, 70, 229, 0.28);
   --accent-contrast: #ffffff;
+  --accent-cyan: #0891b2;
+  --accent-cyan-soft: rgba(8, 145, 178, 0.08);
   --status-success: #059669;
   --status-warning: #d97706;
-  --status-danger: #dc2626;
-  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 20px -10px rgba(15, 23, 42, 0.08);
+  --status-danger: #e11d48;
+  --card-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.08);
+  --glow-accent: 0 0 20px -4px rgba(79, 70, 229, 0.15);
 }
 
 @layer base {
@@ -71,7 +86,7 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--accent-primary) 28%, transparent);
+    background-color: color-mix(in oklab, var(--accent-primary) 30%, transparent);
     color: var(--text-primary);
   }
 
@@ -91,7 +106,7 @@
   }
 }
 
-/* Scrollbar Moderna Adaptativa */
+/* Scrollbar Moderna */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -110,62 +125,82 @@
   background: var(--accent-primary);
 }
 
-/* Suavização Bento & Ponte de Tema para componentes internos */
+/* Bento Card Moderno */
 .bento-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   box-shadow: var(--card-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
-/* Adaptação limpa para views internas ao alternar entre Dark Cockpit e Light Studio */
-[data-theme="light"] main .bg-\[\#0e1017\],
-[data-theme="light"] main .bg-\[\#08090c\],
-[data-theme="light"] main .bg-\[\#141416\] {
+.bento-card:hover {
+  border-color: var(--border-subtle);
+}
+
+/* ========================================================
+   REDIRECIONAMENTO DETERMINÍSTICO DE CLASSES LEGADAS
+   (Garante que qualquer vestígio de Dark Luxury seja renderizado
+    no novo estilo Modern Slate & Indigo em ambos os temas)
+   ======================================================== */
+
+.bg-\[\#08090c\],
+.bg-\[\#050608\] {
+  background-color: var(--bg-app) !important;
+}
+
+.bg-\[\#0e1017\],
+.bg-\[\#141416\] {
   background-color: var(--bg-surface) !important;
   color: var(--text-primary) !important;
 }
 
-[data-theme="light"] main .bg-\[\#050608\],
-[data-theme="light"] main .bg-\[\#08090c\]\/70,
-[data-theme="light"] main .bg-\[\#08090c\]\/80 {
-  background-color: var(--bg-card) !important;
-}
-
-[data-theme="light"] main .border-white\/10,
-[data-theme="light"] main .border-white\/15,
-[data-theme="light"] main .border-white\/20,
-[data-theme="light"] main .border-white\/5 {
+.border-white\/10,
+.border-white\/15,
+.border-white\/20,
+.border-white\/5 {
   border-color: var(--border-hairline) !important;
 }
 
-[data-theme="light"] main .text-white {
-  color: var(--text-primary) !important;
+/* Transmutação do Ouro Legado para o Novo Indigo/Cyan Moderno */
+.text-\[\#c59b27\],
+.text-\[\#d4af37\] {
+  color: var(--accent-primary) !important;
 }
 
-[data-theme="light"] main .text-zinc-300,
-[data-theme="light"] main .text-zinc-400 {
-  color: var(--text-secondary) !important;
+.border-\[\#c59b27\],
+.border-\[\#c59b27\]\/30,
+.border-\[\#c59b27\]\/40,
+.border-\[\#c59b27\]\/50 {
+  border-color: var(--accent-primary) !important;
 }
 
-[data-theme="light"] main .text-zinc-500 {
-  color: var(--text-muted) !important;
+.bg-\[\#c59b27\] {
+  background-color: var(--accent-primary) !important;
+  color: var(--accent-contrast) !important;
 }
 
-/* Modernização de geometria: cantos suaves nos cards e botões internos */
-main section > div.grid > div,
-main section > div.grid > article,
-main section > form {
-  border-radius: 0.75rem;
+.bg-\[\#c59b27\]\/10,
+.bg-\[\#c59b27\]\/15,
+.bg-\[\#c59b27\]\/20 {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent-primary) !important;
 }
 
-main input,
-main select,
-main textarea {
+.hover\:bg-\[\#d4af37\]:hover,
+.hover\:bg-\[\#c59b27\]:hover {
+  background-color: var(--accent-primary-hover) !important;
+}
+
+/* Form inputs modernos */
+input, select, textarea {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border-color: var(--border-hairline);
   border-radius: 0.5rem;
 }
 
-/* Suporte a Forced Colors (Windows Alto Contraste) */
+/* Suporte Forced Colors (Acessibilidade) */
 @media (forced-colors: active) {
   .bento-card,
   [aria-current="page"] {
@@ -175,13 +210,13 @@ main textarea {
 
 @keyframes pulseSynapse {
   0%, 100% {
-    opacity: 0.35;
+    opacity: 0.4;
   }
   50% {
-    opacity: 0.9;
+    opacity: 1;
   }
 }
 
 .synapse-pulse {
-  animation: pulseSynapse 3.4s ease-in-out infinite;
+  animation: pulseSynapse 2.8s ease-in-out infinite;
 }

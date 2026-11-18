@@ -99,27 +99,27 @@ export function DnaCatalogView() {
                       {card.title}
                     </h3>
                   </div>
-                  <ShieldCheck className="w-5 h-5 text-[#c59b27] shrink-0" />
+                  <ShieldCheck className="w-5 h-5 text-[var(--accent-primary)] shrink-0" />
                 </div>
 
-                <p className="text-sm text-zinc-300 leading-relaxed">{card.summary}</p>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{card.summary}</p>
 
-                <ul className="space-y-2 border-t border-white/10 pt-4">
+                <ul className="space-y-2 border-t border-[var(--border-hairline)] pt-4">
                   {card.rules.map((rule, index) => (
                     <li
                       key={index}
-                      className="text-xs text-zinc-400 flex items-start gap-2.5 leading-relaxed"
+                      className="text-xs text-[var(--text-secondary)] flex items-start gap-2.5 leading-relaxed"
                     >
-                      <span className="font-mono text-[#c59b27] mt-0.5">0{index + 1}.</span>
+                      <span className="font-mono text-[var(--accent-primary)] font-semibold mt-0.5">0{index + 1}.</span>
                       <span>{rule}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="bg-[#050608] border border-white/10">
-                  <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10">
-                    <span className="text-[11px] font-mono text-zinc-300 flex items-center gap-2">
-                      <FileCode2 className="w-3.5 h-3.5 text-[#c59b27]" />
+                <div className="bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-xl overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                    <span className="text-[11px] font-mono text-[var(--text-primary)] font-medium flex items-center gap-2">
+                      <FileCode2 className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                       {card.snippetTitle}
                     </span>
                     <button
@@ -127,11 +127,11 @@ export function DnaCatalogView() {
                       data-ref="copy-dna-snippet"
                       type="button"
                       onClick={() => handleCopySnippet(card)}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/10 text-[11px] font-mono text-zinc-300 hover:border-[#c59b27] hover:text-white transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded border border-[var(--border-hairline)] text-[11px] font-mono text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] transition cursor-pointer"
                     >
                       {isCopied ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-500" />
                           Copiado
                         </>
                       ) : (
@@ -142,19 +142,19 @@ export function DnaCatalogView() {
                       )}
                     </button>
                   </div>
-                  <pre className="p-4 text-[11px] font-mono text-zinc-300 overflow-x-auto leading-relaxed">
+                  <pre className="p-4 text-[11px] font-mono text-[var(--text-primary)] overflow-x-auto leading-relaxed">
                     <code>{card.snippetCode}</code>
                   </pre>
                 </div>
               </div>
 
-              <div className="px-6 py-3.5 bg-[#050608] border-t border-white/10 flex items-center gap-2 flex-wrap">
-                <FolderGit2 className="w-3.5 h-3.5 text-zinc-500" />
-                <span className="text-[11px] font-mono text-zinc-500">Consolidado em:</span>
+              <div className="px-6 py-3.5 bg-[var(--bg-card)] border-t border-[var(--border-hairline)] flex items-center gap-2 flex-wrap">
+                <FolderGit2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">Consolidado em:</span>
                 {card.originProjects.map((proj) => (
                   <span
                     key={proj}
-                    className="text-[11px] font-mono text-zinc-300 border border-white/10 px-2 py-0.5"
+                    className="text-[11px] font-mono text-[var(--text-secondary)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 rounded"
                   >
                     {proj}
                   </span>

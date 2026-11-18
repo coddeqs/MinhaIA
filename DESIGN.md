@@ -1,38 +1,31 @@
-# DESIGN.md — MinhaIA (Padrão Impeccable + Facilitadores Datechnologia)
+# DESIGN.md — MinhaIA (Padrão Impeccable: Nova Tech)
 
-Este documento define os trilhos determinísticos de interface da própria aplicação **MinhaIA**, aplicando o padrão **Impeccable** em conjunto com os facilitadores em `facilitators/`:
-- `facilitators/DESIGN_AUDIT.md`
-- `facilitators/COCKPIT_SYSTEMS.md`
-- `facilitators/TOKENS_TAILWIND_V4.md`
+Este documento define a nova identidade visual determinística da aplicação **MinhaIA**, abandonando integralmente a estética legada *Dark Luxury* em favor do sistema **Nova Tech (Modern Slate & Electric Indigo)** com modo duplo nativo (**Midnight Slate** e **Studio Light**).
 
 ---
 
-## 1. Direção Visual: Modern Bento Cockpit (Dual-Theme)
+## 1. Filosofia de Design & Visualização
 
-A **MinhaIA** é uma central de engenharia, mineração neural e fábrica de projetos. Diferente de vitrines comerciais (*Dark Luxury* com `Cinzel` e ouro `#c59b27`), a interface do cockpit prioriza **legibilidade prolongada, densidade organizada e hierarquia funcional**:
+A **MinhaIA** é uma central neural de engenharia, mineração e fábrica de novos projetos. A interface foi desenhada para oferecer **máxima clareza cognitiva, excelente legibilidade e densidade moderna**:
 
-- **Modo Escuro (Obsidian Cockpit)**: Fundo `#0B0D12`, superfícies `#12151E`, cards elevados `#181C28`, bordas `rgba(255, 255, 255, 0.09)`, texto primário `#F8FAFC`, texto secundário `#94A3B8`.
-- **Modo Claro (Studio Light)**: Fundo `#F8FAFC`, superfícies `#FFFFFF`, cards elevados `#F1F5F9`, bordas `rgba(15, 23, 42, 0.10)`, texto primário `#0F172A`, texto secundário `#475569`.
-- **Acentos Funcionais (`COCKPIT_SYSTEMS.md`)**:
-  - Primário / Ação: `#3B82F6` (Dark) / `#2563EB` (Light)
-  - Sucesso / Ativo: `#00E676` (Dark) / `#059669` (Light)
-  - Alerta / Atenção: `#F59E0B` (Dark) / `#D97706` (Light)
-  - Erro / Crítico: `#EF4444` (Dark) / `#DC2626` (Light)
-
----
-
-## 2. Tipografia & Geometria
-
-- **Interface & Títulos**: `Plus Jakarta Sans` / `Inter` (sem serifas ornamentais no cockpit).
-- **Dados, Métricas, IDs, SKUs e Logs**: `JetBrains Mono` (`font-mono`).
-- **Raio de Borda & Elevação**: Cards Bento em `12px` (`rounded-xl`), botões e inputs em `8px` (`rounded-lg`), divisórias hairline `1px`.
+- **Tipografia**: `Plus Jakarta Sans` e `Inter` para toda a interface e títulos (zero serifas ornamentais). Para código, métricas, telemetria e logs: `JetBrains Mono`.
+- **Geometria Bento**: Cards amplos com cantos suaves de `16px` (`rounded-2xl` / `rounded-xl`), divisórias finas de 1px com transparência calibrada, e micro-interações sem ruído visual.
+- **Hierarquia de Cores**:
+  - **Fundo Escuro (Midnight Slate)**: `#080C14` — profundo, limpo, sem tons amarelados ou opacos.
+  - **Superfície Escura (Slate 900)**: `#0F172A` / `#131D35` — camadas elevadas que destacam o conteúdo.
+  - **Fundo Claro (Studio Light)**: `#F8FAFC` — limpo, elegante e de altíssimo contraste para ambientes diurnos.
+  - **Superfície Clara**: `#FFFFFF` / `#F1F5F9`.
+  - **Acento Primário**: `#6366F1` (Electric Indigo) — moderno, enérgico e com contraste AA/AAA.
+  - **Acento Secundário**: `#06B6D4` (Neon Cyan) — para inteligência de rede, internet e mineração.
+  - **Indicadores de Status**: `#10B981` (Emerald / Ativo), `#F59E0B` (Amber / Atenção), `#F43F5E` (Rose / Erro).
 
 ---
 
-## 3. Regras Inegociáveis (`DESIGN_AUDIT.md`)
+## 2. Regras Determinísticas de Interface (`DESIGN_AUDIT.md`)
 
-1. **Zero AI Slop**: Proibido `Sparkles` (`✨`), badges em pílula com gradiente roxo/neon e blocos soltos sem grid.
-2. **Sem Cor Isolada**: Todo estado ativo ou status usa **ícone + texto ou indicador geométrico** (`border-l-2` / `border-b-2`), nunca apenas mudança de cor (WCAG 1.4.1).
-3. **Sem Diálogos Nativos**: Nunca usar `alert()`, `confirm()` ou `prompt()`; utilizar `<ToastHost />`.
-4. **Identificadores Obrigatórios**: Todo botão, input e card clicável relevante possui `id` único e `data-ref` semântico.
-5. **Verificação Obrigatória**: `npx tsc --noEmit` com 0 erros e `npm run build` sem falhas.
+1. **Zero Dark Luxury Clichés**: Sem `Cinzel`, sem ouro `#c59b27`, sem gradientes dourados ou pretos opacos.
+2. **Zero AI Slop**: Sem ícones de estrelinhas brilhantes (`Sparkles` / `✨`), sem badges em pílula fluorescentes neon sem grid.
+3. **Sem Cor Isolada (WCAG 1.4.1)**: Indicadores de estado sempre combinam **ícone + texto + indicador de borda**, nunca apenas cor.
+4. **Sem Diálogos Nativos**: Uso exclusivo do sistema imperativo `<ToastHost />` (`toast.success`, `toast.error`, `toast.warning`).
+5. **Identificadores Semânticos**: Atributos `id` únicos e `data-ref` em todos os elementos interativos.
+6. **Integridade de Build**: 0 erros em `npx tsc --noEmit` e `npm run build`.

@@ -33,12 +33,12 @@ import { toast } from './Toast';
 type FileTabFilter = 'all' | 'code' | 'doc';
 
 const ACCENT_OPTIONS = [
+  { hex: '#6366F1', name: 'Electric Indigo' },
+  { hex: '#06B6D4', name: 'Neon Cyan' },
   { hex: '#0F766E', name: 'Emerald Teal' },
   { hex: '#2563EB', name: 'Cobalt Tech' },
   { hex: '#FF5C00', name: 'Signal Orange' },
-  { hex: '#3F6212', name: 'Olive Moss' },
   { hex: '#E11D48', name: 'Crimson Studio' },
-  { hex: '#c59b27', name: 'Royal Gold' },
 ];
 
 export function ProjectFactoryView() {
@@ -240,9 +240,9 @@ export function ProjectFactoryView() {
   };
 
   const getCategoryIcon = (cat: GeneratedFileCategory) => {
-    if (cat === 'doc') return <FileText className="w-3.5 h-3.5 text-[#c59b27] shrink-0" />;
-    if (cat === 'config') return <Settings className="w-3.5 h-3.5 text-zinc-400 shrink-0" />;
-    return <Code2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />;
+    if (cat === 'doc') return <FileText className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />;
+    if (cat === 'config') return <Settings className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />;
+    return <Code2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />;
   };
 
   return (
@@ -252,15 +252,15 @@ export function ProjectFactoryView() {
       className="max-w-7xl mx-auto px-6 py-8 space-y-8"
     >
       {/* Header da Fábrica */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-6">
         <div className="space-y-1.5">
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#c59b27]">
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--accent-primary)] font-semibold">
             Gerador de Código Base + Pacote Documental &amp; Comercial
           </p>
-          <h2 className="text-2xl font-display uppercase tracking-[0.12em] text-white">
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Fábrica Unificada de Projetos Datechnologia
           </h2>
-          <p className="text-sm text-zinc-400 max-w-3xl">
+          <p className="text-sm text-[var(--text-secondary)] max-w-3xl">
             Configure uma única vez os dados do cliente e gere simultaneamente a base React 19 +
             Observable Services + Admin Cockpit e todos os documentos comerciais, técnicos e de
             resguardo de prazo prontos na pasta do novo projeto.
@@ -273,23 +273,23 @@ export function ProjectFactoryView() {
             data-ref="preset-ecommerce"
             type="button"
             onClick={() => applyPreset('ecommerce-luxury')}
-            className={`px-3 py-2 text-xs font-mono border transition cursor-pointer ${
+            className={`px-3 py-2 text-xs font-mono rounded-lg border transition cursor-pointer ${
               config.archetype === 'ecommerce-luxury'
-                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
-            Preset E-commerce Luxury
+            Preset E-commerce
           </button>
           <button
             id="btn-preset-cockpit"
             data-ref="preset-cockpit"
             type="button"
             onClick={() => applyPreset('saas-cockpit')}
-            className={`px-3 py-2 text-xs font-mono border transition cursor-pointer ${
+            className={`px-3 py-2 text-xs font-mono rounded-lg border transition cursor-pointer ${
               config.archetype === 'saas-cockpit'
-                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             Preset Cockpit SaaS
@@ -299,10 +299,10 @@ export function ProjectFactoryView() {
             data-ref="preset-institutional"
             type="button"
             onClick={() => applyPreset('institutional-editorial')}
-            className={`px-3 py-2 text-xs font-mono border transition cursor-pointer ${
+            className={`px-3 py-2 text-xs font-mono rounded-lg border transition cursor-pointer ${
               config.archetype === 'institutional-editorial'
-                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             Preset Institucional
@@ -314,20 +314,20 @@ export function ProjectFactoryView() {
       <div
         id="factory-ai-architect-panel"
         data-ref="factory-ai-architect"
-        className="bg-[#0e1017] border border-[#c59b27]/35 p-5 space-y-4"
+        className="bento-card p-5 space-y-4 border-l-4 border-l-[var(--accent-primary)]"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#c59b27] flex items-center gap-1.5">
+            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--accent-primary)] font-semibold flex items-center gap-1.5">
               <Bot className="w-3.5 h-3.5" />
               Intermediação Inteligente de Esqueleto (Sem Cara Única)
             </p>
-            <h3 className="text-sm font-display uppercase tracking-wider text-white mt-0.5">
+            <h3 className="text-sm font-semibold tracking-tight text-[var(--text-primary)] mt-0.5">
               Descreva o que deseja criar e a MinhaIA monta o esqueleto + direção visual ideal
             </h3>
           </div>
           <div className="flex items-center gap-2">
-            <label htmlFor="select-architect-provider" className="text-[10px] font-mono uppercase text-zinc-400">
+            <label htmlFor="select-architect-provider" className="text-[10px] font-mono uppercase text-[var(--text-muted)]">
               IA:
             </label>
             <select
@@ -335,7 +335,7 @@ export function ProjectFactoryView() {
               data-ref="architect-provider-select"
               value={architectProvider}
               onChange={(e) => setArchitectProvider(e.target.value)}
-              className="bg-[#050608] border border-white/15 px-2.5 py-1.5 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+              className="bg-[var(--bg-input)] border border-[var(--border-hairline)] px-2.5 py-1.5 text-xs font-mono text-[var(--accent-primary)] rounded-lg focus:outline-none"
             >
               <option value="ollama">Ollama Local</option>
               <option value="gemini">Google Gemini</option>
@@ -355,7 +355,7 @@ export function ProjectFactoryView() {
               value={ideaPrompt}
               onChange={(e) => setIdeaPrompt(e.target.value)}
               placeholder="Ex: Clínica odontológica moderna e clara em BH com agendamento no WhatsApp, ou SaaS B2B de logística..."
-              className="w-full bg-[#050608] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+              className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] rounded-lg focus:outline-none focus:border-[var(--accent-primary)]"
             />
           </div>
           <div className="md:col-span-3">
@@ -365,7 +365,7 @@ export function ProjectFactoryView() {
               type="button"
               disabled={isArchitecting}
               onClick={() => void handleArchitectWithAi()}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider hover:bg-[var(--accent-primary-hover)] rounded-lg transition cursor-pointer shadow-sm disabled:opacity-50"
             >
               <Wand2 className={`w-3.5 h-3.5 ${isArchitecting ? 'animate-spin' : ''}`} />
               {isArchitecting ? 'Arquitetando...' : 'Intermediar Esqueleto'}
@@ -374,7 +374,7 @@ export function ProjectFactoryView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-mono uppercase text-zinc-500">Exemplos rápidos:</span>
+          <span className="text-[10px] font-mono uppercase text-[var(--text-muted)]">Exemplos rápidos:</span>
           {[
             'Clínica Odontológica Premium Clean em BH',
             'SaaS B2B de Gestão de Frotas e Logística',
@@ -388,7 +388,7 @@ export function ProjectFactoryView() {
                 setIdeaPrompt(ex);
                 void handleArchitectWithAi(ex);
               }}
-              className="text-[10px] font-mono px-2.5 py-1 bg-[#050608] border border-white/10 text-zinc-400 hover:border-[#c59b27] hover:text-[#d4af37] cursor-pointer"
+              className="text-[10px] font-mono px-2.5 py-1 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-md text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] cursor-pointer"
             >
               + {ex}
             </button>
@@ -396,7 +396,7 @@ export function ProjectFactoryView() {
         </div>
 
         {architectRationale && (
-          <div className="bg-[#050608] border border-emerald-500/30 px-3.5 py-2.5 text-xs text-emerald-300 font-mono">
+          <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3.5 py-2.5 text-xs text-emerald-400 font-mono">
             {architectRationale}
           </div>
         )}
@@ -405,10 +405,10 @@ export function ProjectFactoryView() {
       {/* Grid Principal: Configuração (Esquerda) + Preview & Materialização (Direita) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Coluna Esquerda: Blueprint */}
-        <div className="xl:col-span-5 bg-[#0e1017] border border-white/10 p-6 space-y-6">
-          <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-            <Layers className="w-4 h-4 text-[#c59b27]" />
-            <h3 className="text-sm font-display uppercase tracking-[0.14em] text-white">
+        <div className="xl:col-span-5 bento-card p-6 space-y-6">
+          <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] pb-3">
+            <Layers className="w-4 h-4 text-[var(--accent-primary)]" />
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               1. Parâmetros do Novo Projeto
             </h3>
           </div>
@@ -425,11 +425,11 @@ export function ProjectFactoryView() {
                   type="text"
                   value={config.projectName}
                   onChange={(e) => handleNameChange(e.target.value)}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                   Pasta (Slug)
                 </label>
                 <input
@@ -440,14 +440,14 @@ export function ProjectFactoryView() {
                   onChange={(e) =>
                     setConfig((p) => ({ ...p, projectSlug: slugifyProjectName(e.target.value) }))
                   }
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs font-mono text-[var(--accent-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                   Nome do Cliente
                 </label>
                 <input
@@ -456,11 +456,11 @@ export function ProjectFactoryView() {
                   type="text"
                   value={config.clientName}
                   onChange={(e) => setConfig((p) => ({ ...p, clientName: e.target.value }))}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                   Cidade / UF
                 </label>
                 <input
@@ -469,14 +469,14 @@ export function ProjectFactoryView() {
                   type="text"
                   value={config.cityState}
                   onChange={(e) => setConfig((p) => ({ ...p, cityState: e.target.value }))}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                   Orçamento (R$)
                 </label>
                 <input
@@ -488,11 +488,11 @@ export function ProjectFactoryView() {
                   onChange={(e) =>
                     setConfig((p) => ({ ...p, totalValueBRL: Number(e.target.value) || 0 }))
                   }
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs font-mono text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                   Desc. PIX (%)
                 </label>
                 <input
@@ -505,11 +505,11 @@ export function ProjectFactoryView() {
                   onChange={(e) =>
                     setConfig((p) => ({ ...p, pixDiscountPercent: Number(e.target.value) || 0 }))
                   }
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs font-mono text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                   Prazo (Dias Úteis)
                 </label>
                 <div className="flex items-center gap-1">
@@ -522,9 +522,9 @@ export function ProjectFactoryView() {
                     onChange={(e) =>
                       setConfig((p) => ({ ...p, deliveryDaysMin: Number(e.target.value) || 1 }))
                     }
-                    className="w-full bg-[#050608] border border-white/15 px-2 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                    className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-2 py-2 text-xs font-mono text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                   />
-                  <span className="text-zinc-500 text-xs">-</span>
+                  <span className="text-[var(--text-muted)] text-xs">-</span>
                   <input
                     id="input-factory-days-max"
                     data-ref="factory-days-max"
@@ -534,7 +534,7 @@ export function ProjectFactoryView() {
                     onChange={(e) =>
                       setConfig((p) => ({ ...p, deliveryDaysMax: Number(e.target.value) || 1 }))
                     }
-                    className="w-full bg-[#050608] border border-white/15 px-2 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                    className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-2 py-2 text-xs font-mono text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -542,7 +542,7 @@ export function ProjectFactoryView() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                   WhatsApp (somente dígitos)
                 </label>
                 <input
@@ -551,11 +551,11 @@ export function ProjectFactoryView() {
                   type="text"
                   value={config.whatsappNumber}
                   onChange={(e) => setConfig((p) => ({ ...p, whatsappNumber: e.target.value }))}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs font-mono text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono uppercase text-[var(--text-muted)] mb-1">
                   Cor de Acento
                 </label>
                 <div className="flex items-center gap-2 pt-1">
@@ -573,10 +573,10 @@ export function ProjectFactoryView() {
                         }))
                       }
                       title={opt.name}
-                      className={`w-7 h-7 border transition cursor-pointer ${
+                      className={`w-7 h-7 rounded-full border transition cursor-pointer ${
                         config.accentColorHex === opt.hex
-                          ? 'border-white scale-110'
-                          : 'border-white/20 opacity-70 hover:opacity-100'
+                          ? 'border-[var(--text-primary)] ring-2 ring-[var(--accent-primary)] scale-110'
+                          : 'border-transparent opacity-80 hover:opacity-100'
                       }`}
                       style={{ backgroundColor: opt.hex }}
                     />
@@ -587,8 +587,8 @@ export function ProjectFactoryView() {
           </div>
 
           {/* Direção Visual & Kit de Embelezamento */}
-          <div className="space-y-3 border-t border-white/10 pt-4">
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#c59b27] flex items-center gap-1.5">
+          <div className="space-y-3 border-t border-[var(--border-hairline)] pt-4">
+            <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold flex items-center gap-1.5">
               <Palette className="w-3.5 h-3.5" />
               Direção Visual (Sem Cara Única)
             </p>
@@ -610,29 +610,29 @@ export function ProjectFactoryView() {
                         accentName: meta.defaultAccentName,
                       }))
                     }
-                    className={`flex items-center justify-between gap-3 px-3 py-2.5 border text-left transition cursor-pointer ${
+                    className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg border text-left transition cursor-pointer ${
                       isSelected
-                        ? 'border-[#c59b27] bg-[#c59b27]/10'
-                        : 'border-white/10 bg-[#050608] hover:border-white/25'
+                        ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-card)] hover:border-[var(--border-strong)]'
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-white truncate">{meta.label}</p>
-                      <p className="text-[10px] text-zinc-400 truncate">{meta.subtitle}</p>
+                      <p className="text-xs font-semibold text-[var(--text-primary)] truncate">{meta.label}</p>
+                      <p className="text-[10px] text-[var(--text-secondary)] truncate">{meta.subtitle}</p>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       <span
-                        className="w-4 h-4 border border-white/20"
+                        className="w-4 h-4 rounded-full border border-black/20"
                         style={{ backgroundColor: meta.bg }}
                         title="Fundo"
                       />
                       <span
-                        className="w-4 h-4 border border-white/20"
+                        className="w-4 h-4 rounded-full border border-black/20"
                         style={{ backgroundColor: meta.surface }}
                         title="Card"
                       />
                       <span
-                        className="w-4 h-4 border border-white/20"
+                        className="w-4 h-4 rounded-full border border-black/20"
                         style={{ backgroundColor: meta.defaultAccent }}
                         title="Acento"
                       />
@@ -664,7 +664,7 @@ export function ProjectFactoryView() {
                   return (
                     <label
                       key={bKey}
-                      className="flex items-center gap-2 bg-[#050608] border border-white/10 px-3 py-2 cursor-pointer hover:border-white/25"
+                      className="flex items-center gap-2 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 cursor-pointer hover:border-[var(--accent-primary)] transition"
                     >
                       <input
                         id={`chk-beautify-${bKey}`}
@@ -685,7 +685,7 @@ export function ProjectFactoryView() {
                             },
                           }))
                         }
-                        className="accent-[#c59b27]"
+                        className="accent-[var(--accent-primary)]"
                       />
                       <span className="truncate">{bLabel}</span>
                     </label>
@@ -696,11 +696,11 @@ export function ProjectFactoryView() {
           </div>
 
           {/* Módulos de Código */}
-          <div className="space-y-2.5 border-t border-white/10 pt-4">
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#c59b27]">
+          <div className="space-y-2.5 border-t border-[var(--border-hairline)] pt-4">
+            <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold">
               2. Módulos de Código Base
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--text-secondary)]">
               {(
                 [
                   ['authObservable', 'Auth Observable + Anti-Lockout'],
@@ -715,7 +715,7 @@ export function ProjectFactoryView() {
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2 bg-[#050608] border border-white/10 px-3 py-2 cursor-pointer hover:border-white/25"
+                  className="flex items-center gap-2 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 cursor-pointer hover:border-[var(--accent-primary)] transition"
                 >
                   <input
                     id={`chk-mod-${key}`}
@@ -728,7 +728,7 @@ export function ProjectFactoryView() {
                         modules: { ...p.modules, [key]: e.target.checked },
                       }))
                     }
-                    className="accent-[#c59b27]"
+                    className="accent-[var(--accent-primary)]"
                   />
                   <span className="truncate">{label}</span>
                 </label>
@@ -737,11 +737,11 @@ export function ProjectFactoryView() {
           </div>
 
           {/* Documentação Comercial & Técnica */}
-          <div className="space-y-2.5 border-t border-white/10 pt-4">
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#c59b27]">
+          <div className="space-y-2.5 border-t border-[var(--border-hairline)] pt-4">
+            <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold">
               3. Documentação Padrão &amp; Contratos
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--text-secondary)]">
               {(
                 [
                   ['agentsMd', 'AGENTS.md (Regras IA)'],
@@ -756,7 +756,7 @@ export function ProjectFactoryView() {
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2 bg-[#050608] border border-white/10 px-3 py-2 cursor-pointer hover:border-white/25"
+                  className="flex items-center gap-2 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 cursor-pointer hover:border-[var(--accent-primary)] transition"
                 >
                   <input
                     id={`chk-doc-${key}`}
@@ -769,13 +769,13 @@ export function ProjectFactoryView() {
                         docs: { ...p.docs, [key]: e.target.checked },
                       }))
                     }
-                    className="accent-[#c59b27]"
+                    className="accent-[var(--accent-primary)]"
                   />
                   <span className="truncate">{label}</span>
                 </label>
               ))}
             </div>
-            <label className="flex items-center gap-2 pt-2 text-xs text-zinc-400 cursor-pointer">
+            <label className="flex items-center gap-2 pt-2 text-xs text-[var(--text-muted)] cursor-pointer">
               <input
                 id="chk-noindex-b2b"
                 data-ref="toggle-noindex-b2b"
@@ -784,7 +784,7 @@ export function ProjectFactoryView() {
                 onChange={(e) =>
                   setConfig((p) => ({ ...p, includeNoIndexB2B: e.target.checked }))
                 }
-                className="accent-[#c59b27]"
+                className="accent-[var(--accent-primary)]"
               />
               Incluir diretiva anti-indexação B2B (<code className="font-mono">noindex, nofollow</code>)
             </label>
@@ -794,33 +794,33 @@ export function ProjectFactoryView() {
         {/* Coluna Direita: Preview & Materialização */}
         <div className="xl:col-span-7 flex flex-col gap-5">
           {/* Card de Métricas e Ação Principal */}
-          <div className="bg-[#0e1017] border border-white/10 p-6 space-y-5">
-            <div className="grid grid-cols-3 gap-4 border-b border-white/10 pb-5">
+          <div className="bento-card p-6 space-y-5">
+            <div className="grid grid-cols-3 gap-4 border-b border-[var(--border-hairline)] pb-5">
               <div>
-                <p className="text-[11px] font-mono uppercase text-zinc-500">Arquivos Prontos</p>
-                <p className="text-2xl font-mono text-white mt-1">{generatedFiles.length}</p>
+                <p className="text-[11px] font-mono uppercase text-[var(--text-muted)]">Arquivos Prontos</p>
+                <p className="text-2xl font-mono text-[var(--text-primary)] font-semibold mt-1">{generatedFiles.length}</p>
               </div>
               <div>
-                <p className="text-[11px] font-mono uppercase text-zinc-500">Código / Docs</p>
-                <p className="text-2xl font-mono text-[#c59b27] mt-1">
-                  {codeCount} <span className="text-zinc-500 text-sm">/ {docCount}</span>
+                <p className="text-[11px] font-mono uppercase text-[var(--text-muted)]">Código / Docs</p>
+                <p className="text-2xl font-mono text-[var(--accent-primary)] font-semibold mt-1">
+                  {codeCount} <span className="text-[var(--text-muted)] text-sm">/ {docCount}</span>
                 </p>
               </div>
               <div>
-                <p className="text-[11px] font-mono uppercase text-zinc-500">Tempo Poupado</p>
-                <p className="text-2xl font-mono text-emerald-400 mt-1">~18h</p>
+                <p className="text-[11px] font-mono uppercase text-[var(--text-muted)]">Tempo Poupado</p>
+                <p className="text-2xl font-mono text-emerald-500 font-semibold mt-1">~18h</p>
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <label className="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
                 <input
                   id="chk-overwrite-existing"
                   data-ref="toggle-overwrite"
                   type="checkbox"
                   checked={overwriteExisting}
                   onChange={(e) => setOverwriteExisting(e.target.checked)}
-                  className="accent-[#c59b27]"
+                  className="accent-[var(--accent-primary)]"
                 />
                 Permitir sobrescrever se pasta já existir
               </label>
@@ -831,7 +831,7 @@ export function ProjectFactoryView() {
                 type="button"
                 disabled={isWriting}
                 onClick={() => void handleMaterialize()}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-[0.15em] hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider rounded-lg hover:bg-[var(--accent-primary-hover)] transition cursor-pointer shadow-sm disabled:opacity-50"
               >
                 <Rocket className="w-4 h-4" />
                 {isWriting
@@ -844,25 +844,25 @@ export function ProjectFactoryView() {
               <div
                 id="scaffold-success-banner"
                 data-ref="scaffold-success-banner"
-                className="bg-[#0b1611] border border-emerald-500/35 p-3.5 text-xs text-emerald-300 flex items-start gap-2.5"
+                className="bg-emerald-500/10 border border-emerald-500/35 rounded-xl p-3.5 text-xs text-emerald-400 flex items-start gap-2.5"
               >
                 <FolderPlus className="w-4 h-4 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="font-semibold">Projeto criado fisicamente com sucesso!</p>
-                  <p className="font-mono text-[11px] text-emerald-200/80 break-all">
+                  <p className="font-mono text-[11px] text-emerald-300 break-all">
                     {lastCreatedDir}
                   </p>
-                  <p className="text-[11px] text-zinc-300">
-                    Para rodar: <code className="font-mono">cd &quot;{lastCreatedDir}&quot; &amp;&amp; npm install &amp;&amp; npm run dev</code>
+                  <p className="text-[11px] text-[var(--text-secondary)]">
+                    Para rodar: <code className="font-mono text-[var(--text-primary)]">cd &quot;{lastCreatedDir}&quot; &amp;&amp; npm install &amp;&amp; npm run dev</code>
                   </p>
                 </div>
               </div>
             )}
 
-            <div className="bg-[#050608] border border-white/10 p-3 flex items-center justify-between gap-3">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-xl p-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 min-w-0">
-                <Terminal className="w-3.5 h-3.5 text-[#c59b27] shrink-0" />
-                <code className="text-[11px] font-mono text-zinc-400 truncate">{cliCommand}</code>
+                <Terminal className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
+                <code className="text-[11px] font-mono text-[var(--text-secondary)] truncate">{cliCommand}</code>
               </div>
               <button
                 id="btn-copy-cli-cmd"
@@ -872,7 +872,7 @@ export function ProjectFactoryView() {
                   void navigator.clipboard.writeText(cliCommand);
                   toast.info('Comando CLI copiado.');
                 }}
-                className="shrink-0 px-2.5 py-1 border border-white/15 text-[11px] font-mono text-zinc-300 hover:border-[#c59b27] cursor-pointer"
+                className="shrink-0 px-2.5 py-1 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded text-[11px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-primary)] cursor-pointer"
               >
                 Copiar CLI
               </button>
@@ -880,8 +880,8 @@ export function ProjectFactoryView() {
           </div>
 
           {/* Explorador de Arquivos Gerados */}
-          <div className="bg-[#0e1017] border border-white/10 flex-1 flex flex-col min-h-[470px]">
-            <div className="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div className="bento-card flex-1 flex flex-col min-h-[470px] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 {(
                   [
@@ -896,10 +896,10 @@ export function ProjectFactoryView() {
                     data-ref={`file-tab-${tab}`}
                     type="button"
                     onClick={() => setFileFilter(tab)}
-                    className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider border transition cursor-pointer ${
+                    className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider rounded border transition cursor-pointer ${
                       fileFilter === tab
-                        ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                        : 'border-white/10 text-zinc-400 hover:text-white'
+                        ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                        : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {label}
@@ -909,7 +909,7 @@ export function ProjectFactoryView() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 flex-1 min-h-0">
-              <div className="md:col-span-5 border-b md:border-b-0 md:border-r border-white/10 max-h-[430px] overflow-y-auto divide-y divide-white/5">
+              <div className="md:col-span-5 border-b md:border-b-0 md:border-r border-[var(--border-hairline)] max-h-[430px] overflow-y-auto divide-y divide-[var(--border-hairline)]">
                 {visibleFiles.map((file) => {
                   const isActive = activeFile?.path === file.path;
                   return (
@@ -920,24 +920,24 @@ export function ProjectFactoryView() {
                       type="button"
                       onClick={() => setSelectedFilePath(file.path)}
                       className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 transition cursor-pointer ${
-                        isActive ? 'bg-[#c59b27]/12 border-l-2 border-l-[#c59b27]' : 'hover:bg-white/[0.02]'
+                        isActive ? 'bg-[var(--accent-soft)] border-l-2 border-l-[var(--accent-primary)]' : 'hover:bg-[var(--bg-card)]'
                       }`}
                     >
                       <div className="mt-0.5">{getCategoryIcon(file.category)}</div>
                       <div className="min-w-0">
-                        <p className="text-xs font-mono text-white truncate">{file.path}</p>
-                        <p className="text-[11px] text-zinc-500 truncate">{file.description}</p>
+                        <p className="text-xs font-mono text-[var(--text-primary)] font-medium truncate">{file.path}</p>
+                        <p className="text-[11px] text-[var(--text-muted)] truncate">{file.description}</p>
                       </div>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="md:col-span-7 bg-[#050608] flex flex-col max-h-[430px]">
+              <div className="md:col-span-7 bg-[var(--bg-card)] flex flex-col max-h-[430px]">
                 {activeFile && (
                   <>
-                    <div className="px-4 py-2.5 border-b border-white/10 flex items-center justify-between gap-2">
-                      <span className="text-xs font-mono text-[#c59b27] truncate">
+                    <div className="px-4 py-2.5 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-between gap-2">
+                      <span className="text-xs font-mono text-[var(--accent-primary)] font-medium truncate">
                         {activeFile.path}
                       </span>
                       <button
@@ -945,11 +945,11 @@ export function ProjectFactoryView() {
                         data-ref="copy-active-file"
                         type="button"
                         onClick={() => void handleCopyFile(activeFile)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/15 text-[11px] font-mono text-zinc-300 hover:border-[#c59b27] hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded text-[11px] font-mono text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] cursor-pointer"
                       >
                         {copiedPath === activeFile.path ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-400" />
+                            <Check className="w-3 h-3 text-emerald-500" />
                             Copiado
                           </>
                         ) : (
@@ -960,7 +960,7 @@ export function ProjectFactoryView() {
                         )}
                       </button>
                     </div>
-                    <pre className="p-4 text-[11px] font-mono text-zinc-300 overflow-auto flex-1 leading-relaxed">
+                    <pre className="p-4 text-[11px] font-mono text-[var(--text-primary)] overflow-auto flex-1 leading-relaxed">
                       <code>{activeFile.content}</code>
                     </pre>
                   </>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import {
   Activity,
   Bot,
@@ -724,10 +724,10 @@ export function AutonomousAgentView() {
       {/* Cabeçalho & Sub-Navegação */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div className="space-y-1.5">
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#c59b27]">
+          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--accent-primary)]">
             Servidor Local Ativo · Inteligência de Mercado &amp; Multi-LLM
           </p>
-          <h2 className="text-2xl font-display uppercase tracking-[0.12em] text-white">
+          <h2 className="text-2xl font-semibold tracking-tight uppercase tracking-[0.12em] text-white">
             Agente de Averiguação &amp; Hub de APIs de IA
           </h2>
           <p className="text-sm text-zinc-400 max-w-3xl">
@@ -744,8 +744,8 @@ export function AutonomousAgentView() {
             onClick={() => setSubView('scout')}
             className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
               subView === 'scout'
-                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                : 'border-white/10 bg-[var(--bg-surface)] text-zinc-400 hover:text-white'
             }`}
           >
             <Bot className="w-4 h-4" />
@@ -758,11 +758,11 @@ export function AutonomousAgentView() {
             onClick={() => setSubView('auto-research')}
             className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
               subView === 'auto-research'
-                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                : 'border-white/10 bg-[var(--bg-surface)] text-zinc-400 hover:text-white'
             }`}
           >
-            <Compass className="w-4 h-4 text-[#c59b27]" />
+            <Compass className="w-4 h-4 text-[var(--accent-primary)]" />
             Mineração Ollama &amp; Radar ({serverState.selfEvolution?.learnedSolutions?.length ?? 0})
           </button>
           <button
@@ -772,8 +772,8 @@ export function AutonomousAgentView() {
             onClick={() => setSubView('audit')}
             className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
               subView === 'audit'
-                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                : 'border-white/10 bg-[var(--bg-surface)] text-zinc-400 hover:text-white'
             }`}
           >
             <ClipboardCheck className="w-4 h-4 text-emerald-400" />
@@ -786,8 +786,8 @@ export function AutonomousAgentView() {
             onClick={() => setSubView('ai-hub')}
             className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
               subView === 'ai-hub'
-                ? 'border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37]'
-                : 'border-white/10 bg-[#0e1017] text-zinc-400 hover:text-white'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                : 'border-white/10 bg-[var(--bg-surface)] text-zinc-400 hover:text-white'
             }`}
           >
             <Cpu className="w-4 h-4" />
@@ -799,7 +799,7 @@ export function AutonomousAgentView() {
       {subView === 'scout' && (
         <>
           {/* Barra de Controle do Agendador no Servidor & Seletor de IA */}
-          <div className="bg-[#0e1017] border border-white/10 p-6 space-y-4">
+          <div className="bg-[var(--bg-surface)] border border-white/10 p-6 space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-4 space-y-1.5">
                 <div className="flex items-center gap-2.5">
@@ -810,7 +810,7 @@ export function AutonomousAgentView() {
                   />
                   <span className="text-xs font-mono uppercase tracking-wider text-white">
                     Agendador no Servidor:{' '}
-                    <strong className="text-[#c59b27]">
+                    <strong className="text-[var(--accent-primary)]">
                       {serverState.scheduler.enabled ? 'ATIVO' : 'PAUSADO'}
                     </strong>
                   </span>
@@ -830,7 +830,7 @@ export function AutonomousAgentView() {
 
               <div className="lg:col-span-4 flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#c59b27]" />
+                  <Clock className="w-4 h-4 text-[var(--accent-primary)]" />
                   <span className="text-xs font-mono text-zinc-400">Timer:</span>
                 </div>
                 <select
@@ -843,7 +843,7 @@ export function AutonomousAgentView() {
                       Number(e.target.value)
                     )
                   }
-                  className="bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="bg-[var(--bg-card)] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   <option value={15}>15 minutos</option>
                   <option value={30}>30 minutos</option>
@@ -863,7 +863,7 @@ export function AutonomousAgentView() {
                       serverState.scheduler.intervalMinutes
                     )
                   }
-                  className="px-3 py-2 border border-white/15 text-xs font-mono text-zinc-300 hover:border-[#c59b27] hover:text-white cursor-pointer"
+                  className="px-3 py-2 border border-white/15 text-xs font-mono text-zinc-300 hover:border-[var(--accent-primary)] hover:text-white cursor-pointer"
                 >
                   {serverState.scheduler.enabled ? 'Pausar' : 'Ativar'}
                 </button>
@@ -883,10 +883,10 @@ export function AutonomousAgentView() {
                     data-ref="select-run-provider"
                     value={selectedRunProviderId}
                     onChange={(e) => setSelectedRunProviderId(e.target.value)}
-                    className="w-full bg-[#050608] border border-[#c59b27]/40 px-3 py-2 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+                    className="w-full bg-[var(--bg-card)] border border-[var(--accent-primary)]/40 px-3 py-2 text-xs font-mono text-[var(--accent-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                   >
                     {editableProviders.map((prov) => (
-                      <option key={prov.id} value={prov.id} className="bg-[#08090c] text-white">
+                      <option key={prov.id} value={prov.id} className="bg-[var(--bg-app)] text-white">
                         {prov.name}
                       </option>
                     ))}
@@ -900,7 +900,7 @@ export function AutonomousAgentView() {
                     type="button"
                     disabled={isLoading}
                     onClick={() => void handleRunAllNow()}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider hover:bg-[var(--accent-primary-hover)] transition cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
                     {isLoading ? 'Averiguando...' : 'Averiguar Todos'}
@@ -914,11 +914,11 @@ export function AutonomousAgentView() {
           <form
             id="form-add-scout-target"
             onSubmit={(e) => void handleAddTarget(e)}
-            className="bg-[#0e1017] border border-white/10 p-6 space-y-4"
+            className="bg-[var(--bg-surface)] border border-white/10 p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-display uppercase tracking-[0.15em] text-white flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#c59b27]" />
+              <h3 className="text-xs font-semibold tracking-tight uppercase tracking-[0.15em] text-white flex items-center gap-2">
+                <Globe className="w-4 h-4 text-[var(--accent-primary)]" />
                 Adicionar Novo Negócio, Concorrente ou Sistema para Averiguação
               </h3>
             </div>
@@ -932,7 +932,7 @@ export function AutonomousAgentView() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Nome do Negócio / Site"
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
               <div className="md:col-span-4">
@@ -943,7 +943,7 @@ export function AutonomousAgentView() {
                   value={newUrl}
                   onChange={(e) => setNewUrl(e.target.value)}
                   placeholder="https://exemplo.com.br"
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2.5 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
               <div className="md:col-span-3">
@@ -952,7 +952,7 @@ export function AutonomousAgentView() {
                   data-ref="scout-target-segment"
                   value={newSegment}
                   onChange={(e) => setNewSegment(e.target.value)}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   {SEGMENTS.map((seg) => (
                     <option key={seg} value={seg}>
@@ -967,7 +967,7 @@ export function AutonomousAgentView() {
                   data-ref="scout-target-role"
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value as 'benchmark' | 'own_system')}
-                  className="w-24 bg-[#050608] border border-white/15 px-2 py-2.5 text-xs text-zinc-300 focus:border-[#c59b27] focus:outline-none"
+                  className="w-24 bg-[var(--bg-card)] border border-white/15 px-2 py-2.5 text-xs text-zinc-300 focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   <option value="benchmark">Mercado</option>
                   <option value="own_system">Meu Site</option>
@@ -977,7 +977,7 @@ export function AutonomousAgentView() {
                   data-ref="add-scout-target"
                   type="submit"
                   disabled={isLoading}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#d4af37] cursor-pointer disabled:opacity-50"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider hover:bg-[var(--accent-primary-hover)] cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Averiguar
@@ -995,27 +995,27 @@ export function AutonomousAgentView() {
                   key={rep.id}
                   id={`scout-report-${rep.targetId}`}
                   data-ref="scout-report-card"
-                  className="bg-[#0e1017] border border-white/10 flex flex-col justify-between"
+                  className="bg-[var(--bg-surface)] border border-white/10 flex flex-col justify-between"
                 >
                   <div className="p-6 space-y-4">
                     <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-[#c59b27]/40 text-[#d4af37] bg-[#c59b27]/10">
+                          <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-[var(--accent-primary)]/40 text-[var(--accent-primary)] bg-[var(--accent-soft)]">
                             {rep.role === 'own_system' ? 'Sistema Próprio' : 'Benchmark Mercado'}
                           </span>
                           <span className="text-[11px] font-mono text-zinc-400 truncate">
                             {rep.segment}
                           </span>
                         </div>
-                        <h3 className="text-base font-display uppercase tracking-wider text-white truncate">
+                        <h3 className="text-base font-semibold tracking-tight uppercase tracking-wider text-white truncate">
                           {rep.targetName}
                         </h3>
                         <a
                           href={rep.targetUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-mono text-[#c59b27] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-mono text-[var(--accent-primary)] hover:underline"
                         >
                           {rep.targetUrl}
                           <ExternalLink className="w-3 h-3" />
@@ -1038,7 +1038,7 @@ export function AutonomousAgentView() {
                       {rep.audit.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="text-[11px] font-mono px-2 py-0.5 bg-[#050608] border border-white/10 text-zinc-300"
+                          className="text-[11px] font-mono px-2 py-0.5 bg-[var(--bg-card)] border border-white/10 text-zinc-300"
                         >
                           {tech}
                         </span>
@@ -1061,7 +1061,7 @@ export function AutonomousAgentView() {
                           className={`px-2 py-1.5 border text-center text-[10px] font-mono uppercase ${
                             ok
                               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                              : 'border-white/10 bg-[#050608] text-zinc-500'
+                              : 'border-white/10 bg-[var(--bg-card)] text-zinc-500'
                           }`}
                         >
                           <div className="flex items-center justify-center gap-1">
@@ -1079,7 +1079,7 @@ export function AutonomousAgentView() {
                     {/* Esquemas JSON-LD, Segurança & Utilidades Puxadas */}
                     {((rep.audit.extractedUtilities && rep.audit.extractedUtilities.length > 0) ||
                       (rep.audit.schemaTypes && rep.audit.schemaTypes.length > 0)) && (
-                      <div className="bg-[#050608] border border-white/10 p-3 space-y-2">
+                      <div className="bg-[var(--bg-card)] border border-white/10 p-3 space-y-2">
                         <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                           Utilidades, Esquemas &amp; Hardening Extraídos:
                         </p>
@@ -1087,7 +1087,7 @@ export function AutonomousAgentView() {
                           {(rep.audit.extractedUtilities || []).map((util) => (
                             <span
                               key={util}
-                              className="text-[10px] font-mono px-2 py-0.5 border border-[#c59b27]/35 bg-[#c59b27]/10 text-[#d4af37]"
+                              className="text-[10px] font-mono px-2 py-0.5 border border-[var(--accent-primary)]/35 bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                             >
                               {util}
                             </span>
@@ -1105,8 +1105,8 @@ export function AutonomousAgentView() {
                     )}
 
                     {/* Síntese Analítica */}
-                    <div className="bg-[#050608] border border-white/10 p-3.5 space-y-2">
-                      <p className="text-[10px] font-mono uppercase tracking-wider text-[#c59b27]">
+                    <div className="bg-[var(--bg-card)] border border-white/10 p-3.5 space-y-2">
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent-primary)]">
                         Diagnóstico Geral ({rep.providerUsed || rep.aiAnalysis.providerName})
                       </p>
                       <p className="text-xs text-zinc-300 leading-relaxed">
@@ -1116,9 +1116,9 @@ export function AutonomousAgentView() {
 
                     {/* Painel Multi-Perspectiva: 4 Visões Especializadas */}
                     {rep.views && (
-                      <div className="bg-[#050608] border border-white/10 p-3.5 space-y-3">
+                      <div className="bg-[var(--bg-card)] border border-white/10 p-3.5 space-y-3">
                         <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#c59b27] flex items-center gap-1.5">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent-primary)] flex items-center gap-1.5">
                             <Layers className="w-3 h-3" />
                             4 Lentes de Negócio Datechnologia
                           </span>
@@ -1150,8 +1150,8 @@ export function AutonomousAgentView() {
                                 }
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider border transition cursor-pointer ${
                                   active
-                                    ? 'border-[#c59b27] bg-[#c59b27]/20 text-[#d4af37]'
-                                    : 'border-white/10 bg-[#08090c] text-zinc-400 hover:text-white'
+                                    ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                                    : 'border-white/10 bg-[var(--bg-app)] text-zinc-400 hover:text-white'
                                 }`}
                               >
                                 <Icon className="w-3 h-3" />
@@ -1175,7 +1175,7 @@ export function AutonomousAgentView() {
                                     Latência TTFB: <strong className={rep.audit.responseTimeMs < 900 ? 'text-emerald-400' : 'text-amber-400'}>{rep.audit.responseTimeMs}ms</strong>
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-zinc-300 leading-relaxed font-sans bg-[#08090c] border border-white/5 p-2.5">
+                                <p className="text-[11px] text-zinc-300 leading-relaxed font-sans bg-[var(--bg-app)] border border-white/5 p-2.5">
                                   {rep.views.engineering}
                                 </p>
                               </div>
@@ -1192,7 +1192,7 @@ export function AutonomousAgentView() {
                                     WhatsApp wa.me: <strong className={rep.audit.hasWhatsAppLink ? 'text-emerald-400' : 'text-zinc-500'}>{rep.audit.hasWhatsAppLink ? 'Operacional' : 'Não detectado'}</strong>
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-zinc-300 leading-relaxed font-sans bg-[#08090c] border border-white/5 p-2.5">
+                                <p className="text-[11px] text-zinc-300 leading-relaxed font-sans bg-[var(--bg-app)] border border-white/5 p-2.5">
                                   {rep.views.commercial}
                                 </p>
                               </div>
@@ -1209,7 +1209,7 @@ export function AutonomousAgentView() {
                                     Decreto 7.962 (CNPJ): <strong className={rep.audit.hasCnpjInFooter ? 'text-emerald-400' : 'text-amber-400'}>{rep.audit.hasCnpjInFooter ? 'No Rodapé' : 'Ausente'}</strong>
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-zinc-300 leading-relaxed font-sans bg-[#08090c] border border-white/5 p-2.5">
+                                <p className="text-[11px] text-zinc-300 leading-relaxed font-sans bg-[var(--bg-app)] border border-white/5 p-2.5">
                                   {rep.views.compliance}
                                 </p>
                               </div>
@@ -1220,13 +1220,13 @@ export function AutonomousAgentView() {
                             <div className="space-y-2 text-xs text-zinc-300">
                               <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
                                 <span>
-                                  Estética Dark: <strong className="text-[#d4af37]">Obsidian + Hairline</strong>
+                                  Estética Dark: <strong className="text-[var(--accent-primary)]">Obsidian + Hairline</strong>
                                 </span>
                                 <span>
                                   Zero Sparkles: <strong className="text-emerald-400">100% Conforme</strong>
                                 </span>
                               </div>
-                              <p className="text-[11px] text-zinc-300 leading-relaxed font-sans bg-[#08090c] border border-white/5 p-2.5">
+                              <p className="text-[11px] text-zinc-300 leading-relaxed font-sans bg-[var(--bg-app)] border border-white/5 p-2.5">
                                 {rep.views.uxBranding}
                               </p>
                             </div>
@@ -1242,7 +1242,7 @@ export function AutonomousAgentView() {
                       </p>
                       {rep.insights.patternsToAbsorb.map((pat, idx) => (
                         <p key={idx} className="text-zinc-300 flex items-start gap-2">
-                          <span className="text-[#c59b27] font-mono">+</span>
+                          <span className="text-[var(--accent-primary)] font-mono">+</span>
                           <span>{pat}</span>
                         </p>
                       ))}
@@ -1250,7 +1250,7 @@ export function AutonomousAgentView() {
                   </div>
 
                   {/* Ações do Card */}
-                  <div className="px-6 py-3 bg-[#050608] border-t border-white/10 flex items-center justify-between gap-2">
+                  <div className="px-6 py-3 bg-[var(--bg-card)] border-t border-white/10 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-mono text-zinc-500 truncate max-w-[260px]">
                       {new Date(rep.scannedAt).toLocaleTimeString('pt-BR')} · {rep.providerUsed || rep.aiAnalysis.providerName}
                     </span>
@@ -1262,7 +1262,7 @@ export function AutonomousAgentView() {
                         type="button"
                         disabled={isSpinning}
                         onClick={() => void handleRunSingleTarget(rep.targetId)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/15 text-[11px] font-mono text-zinc-300 hover:border-[#c59b27] hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/15 text-[11px] font-mono text-zinc-300 hover:border-[var(--accent-primary)] hover:text-white cursor-pointer"
                       >
                         <RefreshCw className={`w-3 h-3 ${isSpinning ? 'animate-spin' : ''}`} />
                         Atualizar
@@ -1276,7 +1276,7 @@ export function AutonomousAgentView() {
                           const node = neuralGraphService.injectScoutReportIntoCortex(rep);
                           toast.success(`Neurônio "${node.label}" sincronizado no Córtex Neural.`);
                         }}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#c59b27]/15 border border-[#c59b27]/40 text-[11px] font-mono text-[#d4af37] hover:bg-[#c59b27]/25 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[var(--accent-soft)] border border-[var(--accent-primary)]/40 text-[11px] font-mono text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/25 cursor-pointer"
                       >
                         <Network className="w-3 h-3" />
                         Sincronizar Córtex
@@ -1300,9 +1300,9 @@ export function AutonomousAgentView() {
           </div>
 
           {/* Log do Servidor Local */}
-          <div className="bg-[#050608] border border-white/10 p-5 space-y-3">
+          <div className="bg-[var(--bg-card)] border border-white/10 p-5 space-y-3">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400">
-              <Activity className="w-3.5 h-3.5 text-[#c59b27]" />
+              <Activity className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
               Histórico de Operações do Agente no Servidor
             </div>
             <div className="max-h-40 overflow-y-auto space-y-1.5 font-mono text-[11px]">
@@ -1336,8 +1336,8 @@ export function AutonomousAgentView() {
           <div
             id="ollama-continuous-mining-panel"
             data-ref="ollama-mining-panel"
-            className={`bg-[#0e1017] border p-6 space-y-5 ${
-              serverState.mining?.enabled ? 'border-emerald-500/45' : 'border-[#c59b27]/35'
+            className={`bg-[var(--bg-surface)] border p-6 space-y-5 ${
+              serverState.mining?.enabled ? 'border-emerald-500/45' : 'border-[var(--accent-primary)]/35'
             }`}
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
@@ -1347,12 +1347,12 @@ export function AutonomousAgentView() {
                     className={`w-2.5 h-2.5 rounded-full ${
                       serverState.mining?.enabled
                         ? serverState.mining.isMiningNow
-                          ? 'bg-[#c59b27] animate-pulse'
+                          ? 'bg-[var(--accent-primary)] animate-pulse'
                           : 'bg-emerald-400'
                         : 'bg-zinc-500'
                     }`}
                   />
-                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#c59b27]">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--accent-primary)]">
                     Mineração Contínua Local · Tempo Indeterminado (Custo Zero)
                   </span>
                   {ollamaRuntime && (
@@ -1367,7 +1367,7 @@ export function AutonomousAgentView() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg font-display uppercase tracking-wider text-white">
+                <h3 className="text-lg font-semibold tracking-tight uppercase tracking-wider text-white">
                   Minerador Autônomo de Dados com Ollama Local
                 </h3>
                 <p className="text-xs text-zinc-400 max-w-2xl leading-relaxed">
@@ -1405,7 +1405,7 @@ export function AutonomousAgentView() {
                   className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-widest transition cursor-pointer ${
                     serverState.mining?.enabled
                       ? 'bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/30'
-                      : 'bg-[#c59b27] text-black hover:bg-[#d4af37]'
+                      : 'bg-[var(--accent-primary)] text-black hover:bg-[var(--accent-primary-hover)]'
                   }`}
                 >
                   {serverState.mining?.enabled ? (
@@ -1427,10 +1427,10 @@ export function AutonomousAgentView() {
                   type="button"
                   disabled={isMiningStepRunning || serverState.mining?.isMiningNow}
                   onClick={() => void handleRunMiningStep()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/15 bg-[#050608] text-xs font-mono text-zinc-200 hover:border-[#c59b27] cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/15 bg-[var(--bg-card)] text-xs font-mono text-zinc-200 hover:border-[var(--accent-primary)] cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw
-                    className={`w-3.5 h-3.5 text-[#c59b27] ${
+                    className={`w-3.5 h-3.5 text-[var(--accent-primary)] ${
                       isMiningStepRunning || serverState.mining?.isMiningNow ? 'animate-spin' : ''
                     }`}
                   />
@@ -1460,9 +1460,9 @@ export function AutonomousAgentView() {
                       model: validModels[0],
                     });
                   }}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2 text-xs font-mono text-[var(--accent-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 >
-                  <option value="auto-rotate" className="bg-[#08090c] text-[#d4af37]">
+                  <option value="auto-rotate" className="bg-[var(--bg-app)] text-[var(--accent-primary)]">
                     Rotação Multi-IA (Alternar IAs Prontas)
                   </option>
                   {editableProviders.map((prov) => {
@@ -1471,7 +1471,7 @@ export function AutonomousAgentView() {
                         ? Boolean(ollamaRuntime?.installed || ollamaRuntime?.running)
                         : Boolean(prov.apiKey?.trim());
                     return (
-                      <option key={prov.id} value={prov.id} className="bg-[#08090c] text-white">
+                      <option key={prov.id} value={prov.id} className="bg-[var(--bg-app)] text-white">
                         {prov.name} {isReady ? '· Pronta' : '· Sem Chave'}
                       </option>
                     );
@@ -1497,14 +1497,14 @@ export function AutonomousAgentView() {
                     return opts.includes(curr) ? curr : opts[0];
                   })()}
                   onChange={(e) => void handleUpdateMining({ model: e.target.value })}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none disabled:opacity-50"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none disabled:opacity-50"
                 >
                   {getModelsForProvider(
                     serverState.mining?.providerId || 'ollama',
                     editableProviders,
                     ollamaRuntime
                   ).map((m) => (
-                    <option key={m} value={m} className="bg-[#08090c] text-white">
+                    <option key={m} value={m} className="bg-[var(--bg-app)] text-white">
                       {m}
                     </option>
                   ))}
@@ -1525,7 +1525,7 @@ export function AutonomousAgentView() {
                   onChange={(e) =>
                     void handleUpdateMining({ intervalSeconds: Number(e.target.value) })
                   }
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   <option value={60}>1 minuto (Agressivo)</option>
                   <option value={180}>3 minutos (Equilibrado)</option>
@@ -1535,7 +1535,7 @@ export function AutonomousAgentView() {
                 </select>
               </div>
 
-              <div className="md:col-span-3 bg-[#050608] border border-white/10 px-3.5 py-2 flex items-center justify-between">
+              <div className="md:col-span-3 bg-[var(--bg-card)] border border-white/10 px-3.5 py-2 flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-mono uppercase text-zinc-500">Ciclos</p>
                   <p className="text-base font-mono font-semibold text-white">
@@ -1545,16 +1545,16 @@ export function AutonomousAgentView() {
                 <div className="w-px h-7 bg-white/10" />
                 <div className="text-right">
                   <p className="text-[10px] font-mono uppercase text-zinc-500">Minerados</p>
-                  <p className="text-base font-mono font-semibold text-[#c59b27]">
+                  <p className="text-base font-mono font-semibold text-[var(--accent-primary)]">
                     {serverState.mining?.totalMinedItems ?? 0}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-[#050608] border border-white/10 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
+            <div className="bg-[var(--bg-card)] border border-white/10 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
               <span className="flex items-center gap-2 truncate">
-                <Terminal className="w-3.5 h-3.5 text-[#c59b27] shrink-0" />
+                <Terminal className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
                 {serverState.mining?.currentTaskLabel || 'Aguardando ativação'}
               </span>
               {serverState.mining?.lastCycleAt && (
@@ -1566,14 +1566,14 @@ export function AutonomousAgentView() {
           </div>
 
           {/* Painel de Controle de Auto-Evolução */}
-          <div className="bg-[#0e1017] border border-white/10 p-6 space-y-5">
+          <div className="bg-[var(--bg-surface)] border border-white/10 p-6 space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#c59b27] flex items-center gap-1.5">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--accent-primary)] flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5" />
                   Radar Global: Lojas, Sistemas, Utilidades, Esquemas &amp; Princípios
                 </span>
-                <h3 className="text-lg font-display uppercase tracking-wider text-white">
+                <h3 className="text-lg font-semibold tracking-tight uppercase tracking-wider text-white">
                   Varrer a Internet &amp; Popular a Rede Neural Automaticamente
                 </h3>
                 <p className="text-xs text-zinc-400 max-w-2xl leading-relaxed">
@@ -1584,7 +1584,7 @@ export function AutonomousAgentView() {
 
               {/* Botão Varredura Global Multi-Fonte + Métrica */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <div className="flex items-center gap-4 bg-[#050608] border border-white/10 px-4 py-2.5">
+                <div className="flex items-center gap-4 bg-[var(--bg-card)] border border-white/10 px-4 py-2.5">
                   <div className="text-center">
                     <p className="text-[10px] font-mono uppercase text-zinc-500">Extraídos</p>
                     <p className="text-lg font-mono font-semibold text-white">
@@ -1594,7 +1594,7 @@ export function AutonomousAgentView() {
                   <div className="w-px h-7 bg-white/10" />
                   <div className="text-center">
                     <p className="text-[10px] font-mono uppercase text-zinc-500">Fontes</p>
-                    <p className="text-[11px] font-mono text-[#d4af37] font-semibold">GitHub · Dev.to · HN · Lojas</p>
+                    <p className="text-[11px] font-mono text-[var(--accent-primary)] font-semibold">GitHub · Dev.to · HN · Lojas</p>
                   </div>
                 </div>
 
@@ -1604,7 +1604,7 @@ export function AutonomousAgentView() {
                   type="button"
                   disabled={isGlobalScanning || isResearching}
                   onClick={() => void handleRunGlobalScan(true)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider hover:bg-[var(--accent-primary-hover)] transition cursor-pointer disabled:opacity-50"
                 >
                   <Globe className={`w-4 h-4 ${isGlobalScanning ? 'animate-spin' : ''}`} />
                   {isGlobalScanning ? 'Varrendo Internet...' : 'Varredura Global (Tudo)'}
@@ -1628,7 +1628,7 @@ export function AutonomousAgentView() {
                   value={researchTopic}
                   onChange={(e) => setResearchTopic(e.target.value)}
                   placeholder="Ex: Clean Architecture TypeScript, Checkout PIX Idempotente, Schema.org Lojas..."
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
 
@@ -1644,10 +1644,10 @@ export function AutonomousAgentView() {
                   data-ref="research-provider-select"
                   value={selectedRunProviderId}
                   onChange={(e) => setSelectedRunProviderId(e.target.value)}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2.5 text-xs font-mono text-[var(--accent-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   {editableProviders.map((prov) => (
-                    <option key={prov.id} value={prov.id} className="bg-[#08090c] text-white">
+                    <option key={prov.id} value={prov.id} className="bg-[var(--bg-app)] text-white">
                       {prov.name}
                     </option>
                   ))}
@@ -1661,7 +1661,7 @@ export function AutonomousAgentView() {
                   type="button"
                   disabled={isResearching || isGlobalScanning}
                   onClick={() => void handleRunAutoResearch()}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-[#c59b27] bg-[#c59b27]/15 text-[#d4af37] text-xs font-semibold uppercase tracking-widest hover:bg-[#c59b27]/25 transition cursor-pointer disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)] text-xs font-semibold uppercase tracking-widest hover:bg-[var(--accent-primary)]/25 transition cursor-pointer disabled:opacity-50"
                 >
                   <Search className={`w-3.5 h-3.5 ${isResearching ? 'animate-spin' : ''}`} />
                   {isResearching ? 'Pesquisando...' : 'Pesquisar Tema'}
@@ -1686,7 +1686,7 @@ export function AutonomousAgentView() {
                     setResearchTopic(sug);
                     void handleRunAutoResearch(sug);
                   }}
-                  className="text-[10px] font-mono px-2.5 py-1 bg-[#050608] border border-white/10 text-zinc-400 hover:border-[#c59b27] hover:text-[#d4af37] transition cursor-pointer"
+                  className="text-[10px] font-mono px-2.5 py-1 bg-[var(--bg-card)] border border-white/10 text-zinc-400 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition cursor-pointer"
                 >
                   + {sug}
                 </button>
@@ -1697,8 +1697,8 @@ export function AutonomousAgentView() {
           {/* Grid de Soluções Aprendidas */}
           <div className="space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-3">
-              <h3 className="text-sm font-display uppercase tracking-wider text-white flex items-center gap-2">
-                <Lightbulb className="w-4 h-4 text-[#c59b27]" />
+              <h3 className="text-sm font-semibold tracking-tight uppercase tracking-wider text-white flex items-center gap-2">
+                <Lightbulb className="w-4 h-4 text-[var(--accent-primary)]" />
                 Acervo Puxado da Internet (Utilidades, Esquemas, Princípios &amp; Lojas)
               </h3>
 
@@ -1721,8 +1721,8 @@ export function AutonomousAgentView() {
                     onClick={() => setKindFilter(kKey)}
                     className={`px-2.5 py-1 text-[10px] font-mono uppercase border transition cursor-pointer ${
                       kindFilter === kKey
-                        ? 'border-[#c59b27] bg-[#c59b27]/20 text-[#d4af37]'
-                        : 'border-white/10 bg-[#050608] text-zinc-400 hover:text-white'
+                        ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                        : 'border-white/10 bg-[var(--bg-card)] text-zinc-400 hover:text-white'
                     }`}
                   >
                     {kLabel}
@@ -1733,9 +1733,9 @@ export function AutonomousAgentView() {
 
             {(!serverState.selfEvolution?.learnedSolutions ||
               serverState.selfEvolution.learnedSolutions.length === 0) && (
-              <div className="bg-[#0e1017] border border-white/10 p-12 text-center space-y-3">
-                <Compass className="w-8 h-8 text-[#c59b27] mx-auto opacity-70" />
-                <h4 className="text-sm font-display uppercase tracking-wider text-white">
+              <div className="bg-[var(--bg-surface)] border border-white/10 p-12 text-center space-y-3">
+                <Compass className="w-8 h-8 text-[var(--accent-primary)] mx-auto opacity-70" />
+                <h4 className="text-sm font-semibold tracking-tight uppercase tracking-wider text-white">
                   Nenhuma Varredura Global Realizada Ainda
                 </h4>
                 <p className="text-xs text-zinc-400 max-w-md mx-auto">
@@ -1746,7 +1746,7 @@ export function AutonomousAgentView() {
                   type="button"
                   onClick={() => void handleRunGlobalScan(true)}
                   disabled={isGlobalScanning}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#d4af37] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider hover:bg-[var(--accent-primary-hover)] cursor-pointer"
                 >
                   <Globe className="w-3.5 h-3.5" />
                   Iniciar Varredura Global Agora
@@ -1765,31 +1765,31 @@ export function AutonomousAgentView() {
                     key={sol.id}
                     id={`learned-solution-${sol.id}`}
                     data-ref="learned-solution-card"
-                    className="bg-[#0e1017] border border-white/10 flex flex-col justify-between"
+                    className="bg-[var(--bg-surface)] border border-white/10 flex flex-col justify-between"
                   >
                     <div className="p-6 space-y-4">
                       {/* Topo do Card */}
                       <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
                         <div className="space-y-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-[#c59b27]/50 text-[#d4af37] bg-[#c59b27]/15">
+                            <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-[var(--accent-primary)]/50 text-[var(--accent-primary)] bg-[var(--accent-soft)]">
                               {solKindLabel}
                             </span>
-                            <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-white/15 text-zinc-300 bg-[#050608]">
+                            <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-white/15 text-zinc-300 bg-[var(--bg-card)]">
                               {sol.category.toUpperCase()}
                             </span>
                             <span className="text-[10px] font-mono text-zinc-400 truncate">
                               Via {sol.providerUsed}
                             </span>
                           </div>
-                          <h4 className="text-base font-display uppercase tracking-wider text-white">
+                          <h4 className="text-base font-semibold tracking-tight uppercase tracking-wider text-white">
                             {sol.title}
                           </h4>
                           <a
                             href={sol.sourceUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-mono text-[#c59b27] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-mono text-[var(--accent-primary)] hover:underline"
                           >
                             Fonte: {sol.sourceTitle}
                             <ExternalLink className="w-3 h-3" />
@@ -1806,7 +1806,7 @@ export function AutonomousAgentView() {
                       </div>
 
                       {/* Gargalo Resolvido */}
-                      <div className="bg-[#050608] border border-white/10 p-3 space-y-1">
+                      <div className="bg-[var(--bg-card)] border border-white/10 p-3 space-y-1">
                         <p className="text-[10px] font-mono uppercase tracking-wider text-amber-400">
                           Gargalo / Oportunidade que Resolve:
                         </p>
@@ -1817,7 +1817,7 @@ export function AutonomousAgentView() {
 
                       {/* Solução Sintetizada */}
                       <div className="space-y-1 text-xs text-zinc-300">
-                        <p className="text-[10px] font-mono uppercase tracking-wider text-[#c59b27]">
+                        <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent-primary)]">
                           Solução Proposta pelo Agente:
                         </p>
                         <p className="leading-relaxed">{sol.solutionDraft}</p>
@@ -1828,7 +1828,7 @@ export function AutonomousAgentView() {
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-mono uppercase text-zinc-400 flex items-center gap-1">
-                              <Code2 className="w-3 h-3 text-[#c59b27]" />
+                              <Code2 className="w-3 h-3 text-[var(--accent-primary)]" />
                               Snippet Executável ({sol.snippetLanguage || 'código'})
                             </span>
                             <button
@@ -1836,7 +1836,7 @@ export function AutonomousAgentView() {
                               data-ref="copy-sol-snippet"
                               type="button"
                               onClick={() => void handleCopySolSnippet(sol.id, sol.actionableSnippet)}
-                              className="inline-flex items-center gap-1 text-[10px] font-mono text-[#c59b27] hover:text-[#d4af37] cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[10px] font-mono text-[var(--accent-primary)] hover:text-[var(--accent-primary)] cursor-pointer"
                             >
                               {isCopied ? (
                                 <>
@@ -1851,7 +1851,7 @@ export function AutonomousAgentView() {
                               )}
                             </button>
                           </div>
-                          <pre className="bg-[#050608] border border-white/10 p-3 text-[11px] font-mono text-zinc-200 overflow-x-auto max-h-44">
+                          <pre className="bg-[var(--bg-card)] border border-white/10 p-3 text-[11px] font-mono text-zinc-200 overflow-x-auto max-h-44">
                             <code>{sol.actionableSnippet}</code>
                           </pre>
                         </div>
@@ -1862,7 +1862,7 @@ export function AutonomousAgentView() {
                         {sol.applicableSegments.map((seg) => (
                           <span
                             key={seg}
-                            className="text-[10px] font-mono px-2 py-0.5 bg-[#050608] border border-white/10 text-zinc-400"
+                            className="text-[10px] font-mono px-2 py-0.5 bg-[var(--bg-card)] border border-white/10 text-zinc-400"
                           >
                             {seg}
                           </span>
@@ -1871,7 +1871,7 @@ export function AutonomousAgentView() {
                     </div>
 
                     {/* Rodapé do Card */}
-                    <div className="px-6 py-3 bg-[#050608] border-t border-white/10 flex items-center justify-between gap-2">
+                    <div className="px-6 py-3 bg-[var(--bg-card)] border-t border-white/10 flex items-center justify-between gap-2">
                       <span className="text-[10px] font-mono text-zinc-500">
                         {new Date(sol.discoveredAt).toLocaleTimeString('pt-BR')} · {new Date(sol.discoveredAt).toLocaleDateString('pt-BR')}
                       </span>
@@ -1888,7 +1888,7 @@ export function AutonomousAgentView() {
                             data-ref="incorporate-solution"
                             type="button"
                             onClick={() => void handleIncorporateSolution(sol)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#c59b27]/15 border border-[#c59b27]/40 text-[11px] font-mono text-[#d4af37] hover:bg-[#c59b27]/25 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--accent-soft)] border border-[var(--accent-primary)]/40 text-[11px] font-mono text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/25 cursor-pointer"
                           >
                             <Network className="w-3 h-3" />
                             Incorporar ao Córtex
@@ -1911,18 +1911,18 @@ export function AutonomousAgentView() {
             id="form-ai-evaluation"
             data-ref="ai-evaluation-form"
             onSubmit={(e) => void handleRunAiEvaluation(e)}
-            className="bg-[#0e1017] border border-white/10 p-6 space-y-5"
+            className="bg-[var(--bg-surface)] border border-white/10 p-6 space-y-5"
           >
             <div className="border-b border-white/10 pb-4 space-y-1">
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-emerald-400 flex items-center gap-1.5">
                 <ClipboardCheck className="w-3.5 h-3.5" />
                 Parecer Técnico, Comercial, Segurança &amp; UX
               </span>
-              <h3 className="text-lg font-display uppercase tracking-wider text-white">
+              <h3 className="text-lg font-semibold tracking-tight uppercase tracking-wider text-white">
                 Pedir para a IA Auditar e Avaliar Site, Projeto ou Código
               </h3>
               <p className="text-xs text-zinc-400 max-w-3xl leading-relaxed">
-                Submeta qualquer URL da internet, um dos seus projetos em <code className="font-mono text-[#c59b27]">Desktop\Projetos</code> ou
+                Submeta qualquer URL da internet, um dos seus projetos em <code className="font-mono text-[var(--accent-primary)]">Desktop\Projetos</code> ou
                 um trecho de código/proposta para a IA (inclusive <strong>Ollama qwen2.5-coder:14b</strong> local) emitir notas, riscos e recomendações.
               </p>
             </div>
@@ -1953,8 +1953,8 @@ export function AutonomousAgentView() {
                   }}
                   className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider border transition cursor-pointer ${
                     evalTargetType === tKey
-                      ? 'border-[#c59b27] bg-[#c59b27]/20 text-[#d4af37]'
-                      : 'border-white/10 bg-[#050608] text-zinc-400 hover:text-white'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                      : 'border-white/10 bg-[var(--bg-card)] text-zinc-400 hover:text-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -1985,7 +1985,7 @@ export function AutonomousAgentView() {
                     value={evalInput}
                     onChange={(e) => setEvalInput(e.target.value)}
                     placeholder="https://exemplo.com.br"
-                    className="w-full bg-[#050608] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                    className="w-full bg-[var(--bg-card)] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                   />
                   {serverState.targets.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
@@ -1994,7 +1994,7 @@ export function AutonomousAgentView() {
                           key={t.id}
                           type="button"
                           onClick={() => setEvalInput(t.url)}
-                          className="text-[10px] font-mono px-2 py-0.5 bg-[#050608] border border-white/10 text-zinc-400 hover:border-[#c59b27] hover:text-white cursor-pointer"
+                          className="text-[10px] font-mono px-2 py-0.5 bg-[var(--bg-card)] border border-white/10 text-zinc-400 hover:border-[var(--accent-primary)] hover:text-white cursor-pointer"
                         >
                           {t.name}
                         </button>
@@ -2010,7 +2010,7 @@ export function AutonomousAgentView() {
                   data-ref="eval-project-select"
                   value={evalInput}
                   onChange={(e) => setEvalInput(e.target.value)}
-                  className="w-full bg-[#050608] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   {(workspaceProjects.length > 0
                     ? workspaceProjects.map((p) => p.name)
@@ -2031,7 +2031,7 @@ export function AutonomousAgentView() {
                   value={evalInput}
                   onChange={(e) => setEvalInput(e.target.value)}
                   placeholder="Cole aqui o componente React, service, regra firestore.rules ou texto comercial..."
-                  className="w-full bg-[#050608] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3.5 py-2.5 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               )}
             </div>
@@ -2050,7 +2050,7 @@ export function AutonomousAgentView() {
                   data-ref="eval-focus-select"
                   value={evalFocus}
                   onChange={(e) => setEvalFocus(e.target.value)}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2.5 text-xs text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   <option value="Auditoria Completa (4 Lentes Datechnologia)">
                     Auditoria Completa (4 Lentes Datechnologia)
@@ -2091,10 +2091,10 @@ export function AutonomousAgentView() {
                         : opts[0]
                     );
                   }}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-[#c59b27] focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2.5 text-xs font-mono text-[var(--accent-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   {editableProviders.map((prov) => (
-                    <option key={prov.id} value={prov.id} className="bg-[#08090c] text-white">
+                    <option key={prov.id} value={prov.id} className="bg-[var(--bg-app)] text-white">
                       {prov.id.toUpperCase()}
                     </option>
                   ))}
@@ -2116,10 +2116,10 @@ export function AutonomousAgentView() {
                     return opts.includes(evalModel) ? evalModel : opts[0];
                   })()}
                   onChange={(e) => setEvalModel(e.target.value)}
-                  className="w-full bg-[#050608] border border-white/15 px-3 py-2.5 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                  className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2.5 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                 >
                   {getModelsForProvider(evalProviderId, editableProviders, ollamaRuntime).map((m) => (
-                    <option key={m} value={m} className="bg-[#08090c] text-white">
+                    <option key={m} value={m} className="bg-[var(--bg-app)] text-white">
                       {m}
                     </option>
                   ))}
@@ -2132,7 +2132,7 @@ export function AutonomousAgentView() {
                   data-ref="run-ai-evaluation"
                   type="submit"
                   disabled={isEvaluating}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] transition cursor-pointer disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider hover:bg-[var(--accent-primary-hover)] transition cursor-pointer disabled:opacity-50"
                 >
                   <ClipboardCheck className={`w-4 h-4 ${isEvaluating ? 'animate-spin' : ''}`} />
                   {isEvaluating ? 'Auditando com IA...' : 'Auditar & Avaliar'}
@@ -2144,7 +2144,7 @@ export function AutonomousAgentView() {
           {/* Lista de Avaliações Realizadas */}
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-sm font-display uppercase tracking-wider text-white">
+              <h3 className="text-sm font-semibold tracking-tight uppercase tracking-wider text-white">
                 Pareceres &amp; Auditorias Emitidas pela IA
               </h3>
               <span className="text-xs font-mono text-zinc-500">
@@ -2153,9 +2153,9 @@ export function AutonomousAgentView() {
             </div>
 
             {(!serverState.evaluations || serverState.evaluations.length === 0) && (
-              <div className="bg-[#0e1017] border border-white/10 p-10 text-center space-y-2">
-                <ClipboardCheck className="w-7 h-7 text-[#c59b27] mx-auto opacity-75" />
-                <p className="text-sm text-white font-display uppercase tracking-wider">
+              <div className="bg-[var(--bg-surface)] border border-white/10 p-10 text-center space-y-2">
+                <ClipboardCheck className="w-7 h-7 text-[var(--accent-primary)] mx-auto opacity-75" />
+                <p className="text-sm text-white font-semibold tracking-tight uppercase tracking-wider">
                   Nenhuma Auditoria Solicitada Ainda
                 </p>
                 <p className="text-xs text-zinc-400">
@@ -2170,12 +2170,12 @@ export function AutonomousAgentView() {
                   key={ev.id}
                   id={`ai-evaluation-${ev.id}`}
                   data-ref="ai-evaluation-card"
-                  className="bg-[#0e1017] border border-white/10 p-6 space-y-5"
+                  className="bg-[var(--bg-surface)] border border-white/10 p-6 space-y-5"
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 border border-[#c59b27]/40 bg-[#c59b27]/15 text-[#d4af37]">
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 border border-[var(--accent-primary)]/40 bg-[var(--accent-soft)] text-[var(--accent-primary)]">
                           {ev.targetType.toUpperCase()}
                         </span>
                         <span className="text-[11px] font-mono text-zinc-400">
@@ -2185,10 +2185,10 @@ export function AutonomousAgentView() {
                           {new Date(ev.createdAt).toLocaleString('pt-BR')}
                         </span>
                       </div>
-                      <h4 className="text-base font-display uppercase tracking-wider text-white truncate">
+                      <h4 className="text-base font-semibold tracking-tight uppercase tracking-wider text-white truncate">
                         {ev.targetLabel}
                       </h4>
-                      <p className="text-xs font-mono text-[#c59b27]">Foco: {ev.focus}</p>
+                      <p className="text-xs font-mono text-[var(--accent-primary)]">Foco: {ev.focus}</p>
                     </div>
 
                     <div className="flex items-center gap-4 shrink-0">
@@ -2214,14 +2214,14 @@ export function AutonomousAgentView() {
                         ['Dark UX & UI', ev.scores.uxDark],
                       ] as const
                     ).map(([label, val]) => (
-                      <div key={label} className="bg-[#050608] border border-white/10 p-3 space-y-1.5">
+                      <div key={label} className="bg-[var(--bg-card)] border border-white/10 p-3 space-y-1.5">
                         <div className="flex justify-between text-[11px] font-mono">
                           <span className="text-zinc-400">{label}</span>
                           <span className="text-white font-semibold">{val}/100</span>
                         </div>
                         <div className="h-1 bg-white/10 overflow-hidden">
                           <div
-                            className="h-full bg-[#c59b27]"
+                            className="h-full bg-[var(--accent-primary)]"
                             style={{ width: `${val}%` }}
                           />
                         </div>
@@ -2230,15 +2230,15 @@ export function AutonomousAgentView() {
                   </div>
 
                   {/* Parecer Executivo */}
-                  <div className="bg-[#050608] border border-white/10 p-4 space-y-1">
-                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#c59b27]">
+                  <div className="bg-[var(--bg-card)] border border-white/10 p-4 space-y-1">
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent-primary)]">
                       Parecer Executivo da Auditoria
                     </p>
                     <p className="text-xs text-zinc-200 leading-relaxed">{ev.verdict}</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                    <div className="bg-[#050608] border border-emerald-500/20 p-4 space-y-2">
+                    <div className="bg-[var(--bg-card)] border border-emerald-500/20 p-4 space-y-2">
                       <p className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
                         Pontos Fortes
                       </p>
@@ -2250,7 +2250,7 @@ export function AutonomousAgentView() {
                       ))}
                     </div>
 
-                    <div className="bg-[#050608] border border-amber-500/20 p-4 space-y-2">
+                    <div className="bg-[var(--bg-card)] border border-amber-500/20 p-4 space-y-2">
                       <p className="text-[10px] font-mono uppercase tracking-wider text-amber-400">
                         Riscos &amp; Gargalos
                       </p>
@@ -2262,13 +2262,13 @@ export function AutonomousAgentView() {
                       ))}
                     </div>
 
-                    <div className="bg-[#050608] border border-[#c59b27]/25 p-4 space-y-2">
-                      <p className="text-[10px] font-mono uppercase tracking-wider text-[#c59b27]">
+                    <div className="bg-[var(--bg-card)] border border-[var(--accent-primary)]/25 p-4 space-y-2">
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent-primary)]">
                         Recomendações Práticas
                       </p>
                       {ev.recommendations.map((rec, idx) => (
                         <p key={idx} className="text-zinc-300 flex items-start gap-1.5">
-                          <span className="text-[#c59b27] font-mono">›</span>
+                          <span className="text-[var(--accent-primary)] font-mono">›</span>
                           <span>{rec}</span>
                         </p>
                       ))}
@@ -2298,7 +2298,7 @@ export function AutonomousAgentView() {
                         });
                         toast.success(`Auditoria de "${ev.targetLabel}" salva como neurônio no Córtex!`);
                       }}
-                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#c59b27]/45 bg-[#c59b27]/15 text-[11px] font-mono text-[#d4af37] hover:bg-[#c59b27]/25 cursor-pointer"
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--accent-primary)]/45 bg-[var(--accent-soft)] text-[11px] font-mono text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/25 cursor-pointer"
                     >
                       <Network className="w-3.5 h-3.5" />
                       Salvar no Córtex
@@ -2318,19 +2318,19 @@ export function AutonomousAgentView() {
           <div
             id="gemini-account-card"
             data-ref="gemini-account-card"
-            className="bg-[#0e1017] border border-[#c59b27]/45 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+            className="bg-[var(--bg-surface)] border border-[var(--accent-primary)]/45 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
           >
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#c59b27]/15 border border-[#c59b27]/40 text-[11px] font-mono uppercase text-[#d4af37]">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[var(--accent-soft)] border border-[var(--accent-primary)]/40 text-[11px] font-mono uppercase text-[var(--accent-primary)]">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Conta Google / Gemini Vinculada nesta Máquina
               </div>
-              <h3 className="text-xl font-display uppercase tracking-wider text-white">
+              <h3 className="text-xl font-semibold tracking-tight uppercase tracking-wider text-white">
                 {googleAcc.email}
               </h3>
               <p className="text-xs text-zinc-300 max-w-2xl leading-relaxed">
                 Identidade detectada automaticamente de{' '}
-                <code className="font-mono text-[#c59b27]">~/.gemini/google_accounts.json</code> e
+                <code className="font-mono text-[var(--accent-primary)]">~/.gemini/google_accounts.json</code> e
                 vinculada ao projeto Google Cloud{' '}
                 <code className="font-mono text-white">{googleAcc.gcpProjectId}</code>. Você pode
                 utilizar o motor Gemini padrão ou conectar qualquer API externa abaixo (OpenAI,
@@ -2339,17 +2339,17 @@ export function AutonomousAgentView() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-              <div className="bg-[#050608] border border-white/10 px-4 py-2.5">
+              <div className="bg-[var(--bg-card)] border border-white/10 px-4 py-2.5">
                 <p className="text-[10px] font-mono uppercase text-zinc-500">Provedor Ativo</p>
                 <select
                   id="select-active-ai-provider"
                   data-ref="active-ai-provider"
                   value={activeProviderId}
                   onChange={(e) => setActiveProviderId(e.target.value)}
-                  className="bg-transparent text-xs font-mono text-[#c59b27] focus:outline-none mt-0.5"
+                  className="bg-transparent text-xs font-mono text-[var(--accent-primary)] focus:outline-none mt-0.5"
                 >
                   {editableProviders.map((p) => (
-                    <option key={p.id} value={p.id} className="bg-[#08090c] text-white">
+                    <option key={p.id} value={p.id} className="bg-[var(--bg-app)] text-white">
                       {p.name}
                     </option>
                   ))}
@@ -2361,7 +2361,7 @@ export function AutonomousAgentView() {
                 data-ref="save-ai-config"
                 type="button"
                 onClick={() => void handleSaveAiConfig()}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#c59b27] text-black text-xs font-semibold uppercase tracking-widest hover:bg-[#d4af37] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[var(--accent-primary)] text-white text-xs font-medium uppercase tracking-wider hover:bg-[var(--accent-primary-hover)] cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 Salvar Provedores
@@ -2388,16 +2388,16 @@ export function AutonomousAgentView() {
                   key={prov.id}
                   id={`ai-provider-card-${prov.id}`}
                   data-ref={`ai-provider-${prov.id}`}
-                  className={`bg-[#0e1017] border p-6 space-y-4 ${
-                    isSelected ? 'border-[#c59b27]' : 'border-white/10'
+                  className={`bg-[var(--bg-surface)] border p-6 space-y-4 ${
+                    isSelected ? 'border-[var(--accent-primary)]' : 'border-white/10'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#c59b27]">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--accent-primary)]">
                         {prov.id.toUpperCase()}
                       </span>
-                      <h4 className="text-sm font-display uppercase tracking-wider text-white mt-0.5">
+                      <h4 className="text-sm font-semibold tracking-tight uppercase tracking-wider text-white mt-0.5">
                         {prov.name}
                       </h4>
                     </div>
@@ -2408,7 +2408,7 @@ export function AutonomousAgentView() {
                       onClick={() => setActiveProviderId(prov.id)}
                       className={`px-2.5 py-1 text-[10px] font-mono uppercase border cursor-pointer ${
                         isSelected
-                          ? 'border-[#c59b27] bg-[#c59b27] text-black font-semibold'
+                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white font-semibold'
                           : 'border-white/15 text-zinc-400 hover:text-white'
                       }`}
                     >
@@ -2427,7 +2427,7 @@ export function AutonomousAgentView() {
                         type="text"
                         value={prov.model}
                         onChange={(e) => updateProviderField(prov.id, 'model', e.target.value)}
-                        className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                        className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -2440,7 +2440,7 @@ export function AutonomousAgentView() {
                         type="text"
                         value={prov.baseUrl}
                         onChange={(e) => updateProviderField(prov.id, 'baseUrl', e.target.value)}
-                        className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-zinc-300 focus:border-[#c59b27] focus:outline-none"
+                        className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2 text-xs font-mono text-zinc-300 focus:border-[var(--accent-primary)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -2448,11 +2448,11 @@ export function AutonomousAgentView() {
                   <div>
                     <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1 flex items-center justify-between">
                       <span className="flex items-center gap-1">
-                        <KeyRound className="w-3 h-3 text-[#c59b27]" />
+                        <KeyRound className="w-3 h-3 text-[var(--accent-primary)]" />
                         Chave de API (API Key)
                       </span>
                       {prov.id === 'gemini' && (
-                        <span className="text-[#c59b27]">
+                        <span className="text-[var(--accent-primary)]">
                           Conta: {googleAcc.email}
                         </span>
                       )}
@@ -2470,7 +2470,7 @@ export function AutonomousAgentView() {
                             ? 'Dispensa chave (execução 100% local)'
                             : 'Cole sua API Key aqui (ex: sk-...)'
                       }
-                      className="w-full bg-[#050608] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[#c59b27] focus:outline-none"
+                      className="w-full bg-[var(--bg-card)] border border-white/15 px-3 py-2 text-xs font-mono text-white focus:border-[var(--accent-primary)] focus:outline-none"
                     />
                   </div>
 
@@ -2494,9 +2494,9 @@ export function AutonomousAgentView() {
                       type="button"
                       disabled={isTesting}
                       onClick={() => void handleTestProvider(prov.id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/15 text-xs font-mono text-zinc-200 hover:border-[#c59b27] hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/15 text-xs font-mono text-zinc-200 hover:border-[var(--accent-primary)] hover:text-white cursor-pointer"
                     >
-                      <Play className="w-3 h-3 text-[#c59b27]" />
+                      <Play className="w-3 h-3 text-[var(--accent-primary)]" />
                       {isTesting ? 'Testando...' : 'Testar Conexão'}
                     </button>
                   </div>
