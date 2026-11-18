@@ -132,10 +132,78 @@ export const DESIGN_DIRECTIONS_META: Record<DesignDirection, DesignDirectionMeta
     googleFontsUrl:
       'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
   },
+  'none': {
+    id: 'none',
+    label: 'Sem Direção Predefinida (Branco / Neutro)',
+    subtitle: 'Base limpa sem regras estilísticas prévias, ideal para prototipagem livre',
+    isDark: false,
+    bg: '#FFFFFF',
+    surface: '#FFFFFF',
+    footerBg: '#F8FAFC',
+    textPrimary: '#0F172A',
+    textMuted: '#64748B',
+    borderColor: '#E2E8F0',
+    cardShadow: 'shadow-sm',
+    radiusClass: 'rounded-lg',
+    buttonTextHex: '#FFFFFF',
+    defaultAccent: '#3B82F6',
+    defaultAccentName: 'Blue Standard',
+    fontDisplay: '"Inter", -apple-system, sans-serif',
+    fontSans: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+    googleFontsUrl:
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap',
+  },
+  'custom': {
+    id: 'custom',
+    label: 'Direção Personalizada',
+    subtitle: 'Estilo livre orientado por prompt descritivo',
+    isDark: false,
+    bg: '#F8FAFC',
+    surface: '#FFFFFF',
+    footerBg: '#F1F5F9',
+    textPrimary: '#0F172A',
+    textMuted: '#64748B',
+    borderColor: '#E2E8F0',
+    cardShadow: 'shadow-sm',
+    radiusClass: 'rounded-xl',
+    buttonTextHex: '#FFFFFF',
+    defaultAccent: '#6366F1',
+    defaultAccentName: 'Electric Indigo',
+    fontDisplay: '"Plus Jakarta Sans", -apple-system, sans-serif',
+    fontSans: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+    googleFontsUrl:
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap',
+  },
 };
 
 export function resolveDesignTheme(cfg: ProjectBlueprintConfig): DesignDirectionMeta {
-  return DESIGN_DIRECTIONS_META[cfg.designDirection ?? 'minimal-light'] || DESIGN_DIRECTIONS_META['minimal-light'];
+  if (cfg.designDirection === 'custom' && cfg.customDesignPrompt) {
+    const isDark = /dark|escuro|preto|noite|black|noturno/i.test(cfg.customDesignPrompt);
+    return {
+      id: 'custom',
+      label: 'Direção Personalizada',
+      subtitle: cfg.customDesignPrompt,
+      isDark,
+      bg: isDark ? '#090D16' : '#F8FAFC',
+      surface: isDark ? '#111827' : '#FFFFFF',
+      footerBg: isDark ? '#060910' : '#F1F5F9',
+      textPrimary: isDark ? '#F8FAFC' : '#0F172A',
+      textMuted: isDark ? '#94A3B8' : '#64748B',
+      borderColor: isDark ? 'rgba(148, 163, 184, 0.16)' : '#E2E8F0',
+      cardShadow: 'shadow-sm',
+      radiusClass: /brutal|quadrad|reto/i.test(cfg.customDesignPrompt) ? 'rounded-none' : 'rounded-xl',
+      buttonTextHex: '#FFFFFF',
+      defaultAccent: cfg.accentColorHex || '#6366F1',
+      defaultAccentName: cfg.accentName || 'Custom Accent',
+      fontDisplay: '"Plus Jakarta Sans", "Inter", sans-serif',
+      fontSans: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+      googleFontsUrl:
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap',
+    };
+  }
+
+  const dir = cfg.designDirection ?? 'minimal-light';
+  return DESIGN_DIRECTIONS_META[dir] || DESIGN_DIRECTIONS_META['minimal-light'];
 }
 
 export function slugifyProjectName(raw: string): string {

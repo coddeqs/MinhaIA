@@ -45,11 +45,20 @@ export type ProjectArchetype =
   | 'automation-custom';
 
 export type DesignDirection =
+  | 'none'
   | 'minimal-light'
   | 'bento-saas'
   | 'neo-brutalist'
   | 'organic-natural'
-  | 'dark-luxury';
+  | 'dark-luxury'
+  | 'custom';
+
+export interface CustomDesignSpec {
+  prompt: string;
+  label?: string;
+  primaryColor?: string;
+  isDark?: boolean;
+}
 
 export interface BeautificationKit {
   impeccableDesignMd: boolean;
@@ -89,6 +98,7 @@ export interface ProjectBlueprintConfig {
   whatsappNumber: string;
   archetype: ProjectArchetype;
   designDirection?: DesignDirection;
+  customDesignPrompt?: string;
   beautification?: BeautificationKit;
   heroHeadline?: string;
   heroSubtitle?: string;

@@ -588,14 +588,23 @@ export function ProjectFactoryView() {
 
           {/* Direção Visual & Kit de Embelezamento */}
           <div className="space-y-3 border-t border-[var(--border-hairline)] pt-4">
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold flex items-center gap-1.5">
-              <Palette className="w-3.5 h-3.5" />
-              Direção Visual (Sem Cara Única)
-            </p>
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold flex items-center gap-1.5">
+                <Palette className="w-3.5 h-3.5" />
+                Direção Visual
+              </p>
+              <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                Predefinida, Livre ou Sem Direção
+              </span>
+            </div>
+
             <div className="grid grid-cols-1 gap-2">
-              {(Object.keys(DESIGN_DIRECTIONS_META) as DesignDirection[]).map((dirKey) => {
+              {/* Opções Predefinidas */}
+              {(
+                ['minimal-light', 'bento-saas', 'neo-brutalist', 'organic-natural', 'dark-luxury'] as const
+              ).map((dirKey) => {
                 const meta = DESIGN_DIRECTIONS_META[dirKey];
-                const isSelected = (config.designDirection ?? 'minimal-light') === dirKey;
+                const isSelected = config.designDirection === dirKey;
                 return (
                   <button
                     key={dirKey}
@@ -640,6 +649,108 @@ export function ProjectFactoryView() {
                   </button>
                 );
               })}
+
+              {/* Opção 1: Sem Direção Predefinida (Branco / Neutro) */}
+              <button
+                id="btn-design-dir-none"
+                data-ref="design-direction-none"
+                type="button"
+                onClick={() =>
+                  setConfig((p) => ({
+                    ...p,
+                    designDirection: 'none',
+                    customDesignPrompt: '',
+                  }))
+                }
+                className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg border text-left transition cursor-pointer ${
+                  config.designDirection === 'none'
+                    ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-card)] hover:border-[var(--border-strong)]'
+                }`}
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                    Sem Direção Predefinida (Base Neutra Limpa)
+                  </p>
+                  <p className="text-[10px] text-[var(--text-secondary)] truncate">
+                    Não utiliza nenhum desses temas. Base livre e aberta para criar seu layout do zero.
+                  </p>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  <span
+                    className="w-4 h-4 rounded-full border border-dashed border-zinc-400 bg-white"
+                    title="Neutro / Sem direção"
+                  />
+                </div>
+              </button>
+
+              {/* Opção 2: Escrever e Gerar Novo / Direção Personalizada */}
+              <div
+                className={`p-3 rounded-lg border transition ${
+                  config.designDirection === 'custom'
+                    ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-card)]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <label
+                    htmlFor="input-custom-design-prompt"
+                    className="text-xs font-semibold text-[var(--text-primary)] cursor-pointer flex items-center gap-1.5"
+                    onClick={() =>
+                      setConfig((p) => ({
+                        ...p,
+                        designDirection: 'custom',
+                      }))
+                    }
+                  >
+                    <span>Escrever e Gerar Nova Direção</span>
+                    <span className="text-[10px] font-mono text-[var(--text-muted)] font-normal">
+                      (Personalizado)
+                    </span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setConfig((p) => ({
+                        ...p,
+                        designDirection: 'custom',
+                      }))
+                    }
+                    className={`text-[10px] font-mono px-2 py-0.5 rounded transition ${
+                      config.designDirection === 'custom'
+                        ? 'bg-[var(--accent-primary)] text-white'
+                        : 'border border-[var(--border-hairline)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {config.designDirection === 'custom' ? 'Ativo' : 'Selecionar'}
+                  </button>
+                </div>
+
+                <input
+                  id="input-custom-design-prompt"
+                  data-ref="custom-design-prompt"
+                  type="text"
+                  value={config.customDesignPrompt ?? ''}
+                  onFocus={() => {
+                    if (config.designDirection !== 'custom') {
+                      setConfig((p) => ({ ...p, designDirection: 'custom' }));
+                    }
+                  }}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setConfig((p) => ({
+                      ...p,
+                      designDirection: val.trim() ? 'custom' : 'none',
+                      customDesignPrompt: val,
+                    }));
+                  }}
+                  placeholder="Descreva o estilo: ex: Cyberpunk escuro com néon rosa, ou Loja nórdica minimalista bege..."
+                  className="w-full bg-[var(--bg-input)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                />
+                <p className="text-[10px] text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                  Dica: se não escrever nada ou apagar, o projeto é gerado <strong>sem direção pré-fixada</strong>.
+                </p>
+              </div>
             </div>
 
             <div className="pt-2 space-y-2">
