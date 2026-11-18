@@ -221,12 +221,12 @@
       "targetUrl": "https://iv-relojoalheria.onrender.com",
       "segment": "Alta Relojoaria & Luxury E-commerce",
       "role": "own_system",
-      "scannedAt": "2026-11-18T01:02:59.024Z",
+      "scannedAt": "2026-11-18T01:18:02.013Z",
       "score": 97,
-      "providerUsed": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
+      "providerUsed": "Ollama Local (qwen2.5-coder:7b)",
       "audit": {
         "httpStatus": 200,
-        "responseTimeMs": 338,
+        "responseTimeMs": 343,
         "isHttps": true,
         "pageTitle": "IV Relojoaria | Relógios Que Acompanham o Seu Tempo",
         "metaDescription": "Compre relógios originais Seiko, Bulova, Citizen e Tissot na IV Relojoaria. Ganhe 10% OFF no pagamento à vista e parcele em até 10x sem juros com frete para todo o Brasil.",
@@ -261,7 +261,7 @@
       "insights": {
         "strengths": [
           "Conexão HTTPS/TLS ativa.",
-          "Excelente tempo de resposta (338ms).",
+          "Excelente tempo de resposta (343ms).",
           "Canal de conversão rápida via WhatsApp detectado no DOM.",
           "Destaque para pagamento instantâneo via PIX.",
           "Identificação empresarial (CNPJ) localizada no corpo da página (Decreto 7.962/2013)."
@@ -275,15 +275,15 @@
         ]
       },
       "views": {
-        "engineering": "Resposta em 338ms via stack [Cloudflare CDN, Render Cloud, React / SPA, Google Tag Manager, Node.js / Express]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
+        "engineering": "Resposta em 343ms via stack [Cloudflare CDN, Render Cloud, React / SPA, Google Tag Manager, Node.js / Express]. Latência controlada. Aplicação do padrão Observable Services (Pub/Sub) e ErrorBoundary global em src/main.tsx garante blindagem completa contra white screens.",
         "commercial": "Ticket elevado exige canal consultivo no WhatsApp e destaque para PIX com 5% a 10% de desconto à vista. Proposta comercial estruturada em módulos claros com prazo garantido de 7 a 10 dias úteis e 5 dias corridos de homologação.",
         "compliance": "Atenção: Adicionar CookieBanner LGPD essencial no rodapé (Lei nº 13.709/2018). Identificação empresarial atende ao Decreto do E-commerce (Decreto nº 7.962/2013). Certificado documental de autenticidade (Swiss Made/COSC) e apólice de carga averbada (Melhor Envio com seguro). Aplicação mandante do Termo de Resguardo de Prazos Datechnologia (Cláusula 3: pausa automática de cronograma em caso de atraso de acessos do cliente em 24-48h úteis).",
         "uxBranding": "Direção visual Dark Luxury Realism: fundo Obsidian (#08090c), superfícies elevadas #0e1017 e acento Royal Gold (#c59b27). Tipografia Cinzel uppercase com tracking 0.15em para títulos nobres e Plus Jakarta Sans para corpo. Proibição irrevogável de vícios de IA (zero estrelinhas Sparkles ou pílulas neon genéricas)."
       },
       "aiAnalysis": {
-        "usedAi": false,
-        "providerName": "Gemini (davimarcal200@gmail.com · Motor Heurístico Local)",
-        "summary": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"IV Relojoaria Oficial (Produção)\" (Alta Relojoaria & Luxury E-commerce) respondeu em 338ms com stack [Cloudflare CDN, Render Cloud, React / SPA, Google Tag Manager, Node.js / Express]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: Aviso de cookies/LGPD não detectado no HTML inicial."
+        "usedAi": true,
+        "providerName": "Ollama Local (qwen2.5-coder:7b)",
+        "summary": "O IV Relojoaria Oficial demonstra uma boa estrutura e performance, com tempo de resposta eficiente e conexão HTTPS ativa. No entanto, a falta de aviso de cookies/LGPD no HTML inicial é um ponto a ser considerado para melhorias de conformidade legal. A Datechnologia pode absorver o padrão de implementação de cookies/LGPD e propor a adição deste elemento para garantir a conformidade e a confiança dos usuários. Além disso, a Datechnologia pode oferecer soluções de otimização de SEO e marketing de conteúdo para aprimorar ainda mais a presença online do IV Relojoaria."
       }
     },
     {
@@ -1451,211 +1451,11 @@
   ],
   "discoveredNeurons": [
     {
-      "id": "neuron-sol-schema-target-electric-ink-1794963789271",
-      "label": "Esquema JSON-LD Real: Electric Ink Store Brasil",
-      "category": "architecture",
-      "subtitle": "SCHEMA · Score 99/100 · Electric Ink Store Brasil",
-      "description": "Gargalo: Falta de dados estruturados Schema.org reais em lojas e sistemas web. | Solução: Tipos extraídos diretamente de https://www.electricink.com.br: WebSite, VideoObject, ItemList.",
-      "weight": 10,
-      "tags": [
-        "schema",
-        "commercial",
-        "Web Research",
-        "Tattoo Supply & Biossegurança ANVISA"
-      ],
-      "sourcePaths": [
-        "https://www.electricink.com.br"
-      ],
-      "codeSnippet": "{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"url\":\"https://www.electricink.com.br\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":\"https://www.electricink.com.br/{search_term_string}?map=ft\",\"query-input\":\"required name=search_term_string\"}}",
-      "snippetLanguage": "json",
-      "connectTo": [
-        "gov-agents-arquitetura",
-        "arch-observable-services",
-        "proj-iv-relojoaria"
-      ],
-      "scannedAt": "2026-11-18T01:03:09.271Z"
-    },
-    {
-      "id": "neuron-sol-schema-target-iv-relojoaria-1794963789271",
-      "label": "Esquema JSON-LD Real: IV Relojoaria Oficial (Produção)",
-      "category": "architecture",
-      "subtitle": "SCHEMA · Score 97/100 · IV Relojoaria Oficial (Produção)",
-      "description": "Gargalo: Falta de dados estruturados Schema.org reais em lojas e sistemas web. | Solução: Tipos extraídos diretamente de https://iv-relojoalheria.onrender.com: JewelryStore, WebSite.",
-      "weight": 10,
-      "tags": [
-        "schema",
-        "commercial",
-        "Web Research",
-        "Alta Relojoaria & Luxury E-commerce"
-      ],
-      "sourcePaths": [
-        "https://iv-relojoalheria.onrender.com"
-      ],
-      "codeSnippet": "{ \"@context\": \"https://schema.org\", \"@graph\": [ { \"@type\": \"JewelryStore\", \"@id\": \"https://www.ivrelojoaria.com.br/#organization\", \"name\": \"IV Relojoaria\", \"legalName\": \"IV RELOJOARIA LTDA.\", \"taxID\": \"53.534.273/0001-82\", \"url\": \"https://www.ivrelojoaria.com.br\", \"logo\": \"https://www.ivrelojoaria.com.br/logo_official.png\", \"image\": \"https://www.ivrelojoaria.com.br/logo_official.png\", \"description\": \"E-commerce brasileiro de alta relojoaria especializado em marcas consagradas como Seiko, Bulova, Citizen e Tissot. P",
-      "snippetLanguage": "json",
-      "connectTo": [
-        "gov-agents-arquitetura",
-        "arch-observable-services",
-        "proj-iv-relojoaria"
-      ],
-      "scannedAt": "2026-11-18T01:03:09.271Z"
-    },
-    {
-      "id": "neuron-sol-1794963789271-0-957",
-      "label": "MCP Is Dead Simple. And That's Exactly the Problem — Referência Extraída (shopify vtex checkout conversion core web vitals)",
-      "category": "architecture",
-      "subtitle": "STORE_PATTERN · Score 95/100 · MCP Is Dead Simple. And That's Exactly the Problem (Dev.to Engineering)",
-      "description": "Gargalo: Lojas lentas ou sem confirmação em tempo real do PIX perdem vendas por abandono no checkout mobile. | Solução: What exactly is MCP? Is it some mysterious technology that requires secret knowledge to implement?... (207 reações · tags: mcp, ai, agents). Observado em MCP Is Dead Simple. And That's Exactly the Problem: combinar pré-carregamento da imagem principal (fetchpriority=\"high\") com confirmação automática de pagamento.",
-      "weight": 10,
-      "tags": [
-        "store_pattern",
-        "commercial",
-        "Web Research",
-        "E-commerce & Lojas"
-      ],
-      "sourcePaths": [
-        "https://dev.to/sylwia-lask/mcp-is-dead-simple-and-thats-exactly-the-problem-5811"
-      ],
-      "codeSnippet": "// Padrão de Loja de Alta Conversão: Preload LCP + PIX Polling Idempotente\nexport function usePixStatusPolling(txId: string | null, onPaid: () => void) {\n  // Poll a cada 4000ms apenas enquanto modal PIX estiver visível (evita sobrecarga)\n  // Limpa intervalo imediatamente no unmount ou após confirmação.\n}",
-      "snippetLanguage": "typescript",
-      "connectTo": [
-        "gov-agents-arquitetura",
-        "arch-observable-services",
-        "proj-iv-relojoaria"
-      ],
-      "scannedAt": "2026-11-18T01:03:09.271Z"
-    },
-    {
-      "id": "neuron-sol-1794963788853-1-813",
-      "label": "Our Looping Factory Cut DEV Page Load Time by 75% and Counting",
-      "category": "architecture",
-      "subtitle": "PRINCIPLE · Score 91/100 · Dev.to Engineering",
-      "description": "Gargalo: Lacuna de padronização ou performance identificada em: Our Looping Factory Cut DEV Page Load Time by 75% and Counting | Solução: A month ago, an average web request on DEV took about 70 milliseconds inside Rails, with P99 response... (146 reações · tags: ai, agents, automation)",
-      "weight": 9,
-      "tags": [
-        "principle",
-        "architecture",
-        "Web Research",
-        "Projetos Web"
-      ],
-      "sourcePaths": [
-        "https://dev.to/dailycontext/our-looping-factory-cut-dev-page-load-time-by-75-and-counting-1hnf"
-      ],
-      "codeSnippet": "// Princípio: Inversão de Dependência + Early Return + Observable Store\nexport interface PaymentGateway {\n  createPixCharge(orderId: string, amountCents: number): Promise<{ qrCode: string; txId: string }>;\n}\n\nexport async function processCheckout(gateway: PaymentGateway, orderId: string, amount: number) {\n  if (amount <= 0) throw new Error('Valor inválido para checkout.'); // Early Return\n  return gateway.createPixCharge(orderId, amount);\n}",
-      "snippetLanguage": "typescript",
-      "connectTo": [
-        "gov-agents-arquitetura",
-        "arch-observable-services",
-        "proj-iv-relojoaria"
-      ],
-      "scannedAt": "2026-11-18T01:03:08.853Z"
-    },
-    {
-      "id": "neuron-sol-1794963788853-0-504",
-      "label": "rmanguinho/clean-ts-api — Referência Extraída (clean architecture solid design patterns typescript)",
-      "category": "architecture",
-      "subtitle": "PRINCIPLE · Score 95/100 · rmanguinho/clean-ts-api (GitHub Open Source)",
-      "description": "Gargalo: Acoplamento direto da UI com SDKs de pagamento dificulta trocar de gateway (Asaas/Stripe) e quebra testes. | Solução: API em NodeJs usando Typescript, TDD, Clean Architecture, Design Patterns e SOLID principles (⭐ 1913 stars, stack: TypeScript). Aplicação de Clean Architecture & SOLID (rmanguinho/clean-ts-api): UI e regras de negócio dependem apenas da interface abstrata do gateway.",
-      "weight": 10,
-      "tags": [
-        "principle",
-        "architecture",
-        "Web Research",
-        "E-commerce & Lojas"
-      ],
-      "sourcePaths": [
-        "https://github.com/rmanguinho/clean-ts-api"
-      ],
-      "codeSnippet": "// Princípio: Inversão de Dependência + Early Return + Observable Store\nexport interface PaymentGateway {\n  createPixCharge(orderId: string, amountCents: number): Promise<{ qrCode: string; txId: string }>;\n}\n\nexport async function processCheckout(gateway: PaymentGateway, orderId: string, amount: number) {\n  if (amount <= 0) throw new Error('Valor inválido para checkout.'); // Early Return\n  return gateway.createPixCharge(orderId, amount);\n}",
-      "snippetLanguage": "typescript",
-      "connectTo": [
-        "gov-agents-arquitetura",
-        "arch-observable-services",
-        "proj-iv-relojoaria"
-      ],
-      "scannedAt": "2026-11-18T01:03:08.853Z"
-    },
-    {
-      "id": "neuron-sol-1794963786738-0-589",
-      "label": "Building a price comparison tool for Ghanaian shops. The hard part wasn't fetching prices, it was matching them — Referência Extraída (ecommerce json-ld schema webhook idempotency)",
-      "category": "architecture",
-      "subtitle": "SCHEMA · Score 95/100 · Building a price comparison tool for Ghanaian shops. The hard part wasn't fetching prices, it was matching them (Dev.to Engineering)",
-      "description": "Gargalo: Lojas sem Schema.org JSON-LD estruturado perdem Rich Snippets no Google Shopping e indexação semântica. | Solução: In Ghana, the same phone can cost very different amounts depending on where you look. Electronics... (6 reações · tags: php, laravel, ecommerce). Esquema padrão extraído de grandes varejistas (Building a price comparison tool for Ghanaian shops. The hard part wasn't fetching prices, it was matching them): injetar JSON-LD Product + Offer dinâmico no head de cada página de produto.",
-      "weight": 10,
-      "tags": [
-        "schema",
-        "architecture",
-        "Web Research",
-        "E-commerce & Lojas"
-      ],
-      "sourcePaths": [
-        "https://dev.to/elliot_brenya/building-a-price-comparison-tool-for-ghanaian-shops-the-hard-part-wasnt-fetching-prices-it-was-84d"
-      ],
-      "codeSnippet": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"Produto Referência\",\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"priceCurrency\": \"BRL\",\n    \"price\": \"1990.00\",\n    \"availability\": \"https://schema.org/InStock\"\n  }\n}",
-      "snippetLanguage": "json",
-      "connectTo": [
-        "gov-agents-arquitetura",
-        "arch-observable-services",
-        "proj-iv-relojoaria"
-      ],
-      "scannedAt": "2026-11-18T01:03:06.738Z"
-    },
-    {
-      "id": "neuron-sol-1794963786323-1-219",
-      "label": "MCP Is Dead Simple. And That's Exactly the Problem",
-      "category": "architecture",
-      "subtitle": "PRINCIPLE · Score 91/100 · Dev.to Engineering",
-      "description": "Gargalo: Lacuna de padronização ou performance identificada em: MCP Is Dead Simple. And That's Exactly the Problem | Solução: What exactly is MCP? Is it some mysterious technology that requires secret knowledge to implement?... (207 reações · tags: mcp, ai, agents)",
-      "weight": 9,
-      "tags": [
-        "principle",
-        "architecture",
-        "Web Research",
-        "Projetos Web"
-      ],
-      "sourcePaths": [
-        "https://dev.to/sylwia-lask/mcp-is-dead-simple-and-thats-exactly-the-problem-5811"
-      ],
-      "codeSnippet": "// Princípio: Inversão de Dependência + Early Return + Observable Store\nexport interface PaymentGateway {\n  createPixCharge(orderId: string, amountCents: number): Promise<{ qrCode: string; txId: string }>;\n}\n\nexport async function processCheckout(gateway: PaymentGateway, orderId: string, amount: number) {\n  if (amount <= 0) throw new Error('Valor inválido para checkout.'); // Early Return\n  return gateway.createPixCharge(orderId, amount);\n}",
-      "snippetLanguage": "typescript",
-      "connectTo": [
-        "gov-agents-arquitetura",
-        "arch-observable-services",
-        "proj-iv-relojoaria"
-      ],
-      "scannedAt": "2026-11-18T01:03:06.323Z"
-    },
-    {
-      "id": "neuron-sol-1794963786323-0-299",
-      "label": "maanlamp/react-f3 — Referência Extraída (typescript react utility hooks validation)",
-      "category": "architecture",
-      "subtitle": "UTILITY · Score 95/100 · maanlamp/react-f3 (GitHub Open Source)",
-      "description": "Gargalo: Chamadas HTTP sem timeout nem retry travam a interface ou perdem webhooks em redes instáveis. | Solução: Components, hooks & utilities for creating and managing delightfully simple form experiences in React. (⭐ 11 stars, stack: TypeScript). Padrão absorvido de maanlamp/react-f3: encapsular comunicação externa com AbortSignal.timeout e backoff exponencial leve.",
-      "weight": 10,
-      "tags": [
-        "utility",
-        "architecture",
-        "Web Research",
-        "E-commerce & Lojas"
-      ],
-      "sourcePaths": [
-        "https://github.com/maanlamp/react-f3"
-      ],
-      "codeSnippet": "// Utilidade extraída para fetch resiliente com Retry & Timeout\nexport async function fetchWithRetry<T>(url: string, retries = 2, timeoutMs = 6000): Promise<T> {\n  for (let attempt = 0; attempt <= retries; attempt++) {\n    try {\n      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });\n      if (!res.ok) throw new Error(`HTTP ${res.status}`);\n      return (await res.json()) as T;\n    } catch (err) {\n      if (attempt === retries) throw err;\n      await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));\n    }\n  }\n  throw new Error('Falha após retentativas');\n}",
-      "snippetLanguage": "typescript",
-      "connectTo": [
-        "gov-agents-arquitetura",
-        "arch-observable-services",
-        "proj-iv-relojoaria"
-      ],
-      "scannedAt": "2026-11-18T01:03:06.323Z"
-    },
-    {
       "id": "scout-node-target-iv-relojoaria",
       "label": "Averiguação: IV Relojoaria Oficial (Produção)",
       "category": "project",
-      "subtitle": "Alta Relojoaria & Luxury E-commerce · Score 97/100 · 338ms",
-      "description": "[Gemini (davimarcal200@gmail.com · Motor Heurístico Local)] Alvo \"IV Relojoaria Oficial (Produção)\" (Alta Relojoaria & Luxury E-commerce) respondeu em 338ms com stack [Cloudflare CDN, Render Cloud, React / SPA, Google Tag Manager, Node.js / Express]. Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. Oportunidade detectada: Aviso de cookies/LGPD não detectado no HTML inicial. Padrões extraídos: Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. | Envio com seguro averbado (Melhor Envio / Sedex Segurado) e checkout PIX com polling em tempo real.",
+      "subtitle": "Alta Relojoaria & Luxury E-commerce · Score 97/100 · 343ms",
+      "description": "O IV Relojoaria Oficial demonstra uma boa estrutura e performance, com tempo de resposta eficiente e conexão HTTPS ativa. No entanto, a falta de aviso de cookies/LGPD no HTML inicial é um ponto a ser considerado para melhorias de conformidade legal. A Datechnologia pode absorver o padrão de implementação de cookies/LGPD e propor a adição deste elemento para garantir a conformidade e a confiança dos usuários. Além disso, a Datechnologia pode oferecer soluções de otimização de SEO e marketing de conteúdo para aprimorar ainda mais a presença online do IV Relojoaria. Padrões extraídos: Selo de certificação técnica (Swiss Made / Revisão Calibre) + garantia documental vinculada ao número de série. | Envio com seguro averbado (Melhor Envio / Sedex Segurado) e checkout PIX com polling em tempo real.",
       "weight": 10,
       "tags": [
         "Cloudflare CDN",
@@ -1671,7 +1471,7 @@
         "proj-iv-relojoaria",
         "int-asaas-pix"
       ],
-      "scannedAt": "2026-11-18T01:02:59.024Z"
+      "scannedAt": "2026-11-18T01:18:02.013Z"
     },
     {
       "id": "scout-node-target-caminito-supply",
@@ -2041,10 +1841,31 @@
   ],
   "selfEvolution": {
     "autoResearchEnabled": true,
-    "lastResearchAt": "2026-11-18T01:03:09.271Z",
-    "totalSolutionsLearned": 26,
+    "lastResearchAt": "2026-11-18T01:17:47.113Z",
+    "totalSolutionsLearned": 27,
     "activeTopic": "Systems",
     "learnedSolutions": [
+      {
+        "id": "sol-1794964667102-0-806",
+        "title": "vikramsamak/react-api-utils — Referência Extraída (typescript react custom hooks utility library)",
+        "kind": "utility",
+        "category": "architecture",
+        "sourceTitle": "vikramsamak/react-api-utils (GitHub Open Source)",
+        "sourceUrl": "https://github.com/vikramsamak/react-api-utils",
+        "problemSolved": "Chamadas HTTP sem timeout nem retry travam a interface ou perdem webhooks em redes instáveis.",
+        "solutionDraft": "A React utility library for making API calls using React Query and Axios, providing context-based configuration and custom hooks for seamless integration. (⭐ 1 stars, stack: TypeScript). Padrão absorvido de vikramsamak/react-api-utils: encapsular comunicação externa com AbortSignal.timeout e backoff exponencial leve.",
+        "actionableSnippet": "// Utilidade extraída para fetch resiliente com Retry & Timeout\nexport async function fetchWithRetry<T>(url: string, retries = 2, timeoutMs = 6000): Promise<T> {\n  for (let attempt = 0; attempt <= retries; attempt++) {\n    try {\n      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });\n      if (!res.ok) throw new Error(`HTTP ${res.status}`);\n      return (await res.json()) as T;\n    } catch (err) {\n      if (attempt === retries) throw err;\n      await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));\n    }\n  }\n  throw new Error('Falha após retentativas');\n}",
+        "snippetLanguage": "typescript",
+        "applicableSegments": [
+          "E-commerce & Lojas",
+          "Sistemas SaaS",
+          "Arquitetura Base"
+        ],
+        "relevanceScore": 95,
+        "discoveredAt": "2026-11-18T01:17:47.102Z",
+        "providerUsed": "Ollama Local (Servidor na Sua Máquina) (Fallback Heurístico)",
+        "incorporatedIntoCortex": false
+      },
       {
         "id": "sol-1794963786323-0-299",
         "title": "maanlamp/react-f3 — Referência Extraída (typescript react utility hooks validation)",
@@ -2576,6 +2397,18 @@
   },
   "agentLogs": [
     {
+      "id": "log-1794964682013-51",
+      "timestamp": "2026-11-18T01:18:02.013Z",
+      "level": "success",
+      "message": "[Mineração #1 · execucao-manual] 1 itens extraídos de \"typescript react custom hooks utility library\" via OLLAMA (qwen2.5-coder:7b)."
+    },
+    {
+      "id": "log-1794964630462-827",
+      "timestamp": "2026-11-18T01:17:10.462Z",
+      "level": "success",
+      "message": "Auditoria IA concluída (Projeto: Iv-Relojoalheria) via Ollama Local (qwen2.5-coder:7b) · Nota: 85/100."
+    },
+    {
       "id": "log-1794963789271-722",
       "timestamp": "2026-11-18T01:03:09.271Z",
       "level": "success",
@@ -2668,17 +2501,51 @@
   ],
   "mining": {
     "enabled": false,
-    "isMiningNow": true,
+    "isMiningNow": false,
     "providerId": "ollama",
     "model": "qwen2.5-coder:7b",
     "intervalSeconds": 180,
-    "cyclesCompleted": 0,
-    "totalMinedItems": 0,
-    "currentTopicIndex": 0,
-    "currentTaskLabel": "Minerando [UTILITY]: typescript react custom hooks utility library",
-    "lastCycleAt": null,
+    "cyclesCompleted": 1,
+    "totalMinedItems": 1,
+    "currentTopicIndex": 1,
+    "currentTaskLabel": "Ciclo concluído (typescript react custom hooks utility library)",
+    "lastCycleAt": "2026-11-18T01:18:02.013Z",
     "nextCycleAt": null,
     "autoStartOllama": true
   },
-  "evaluations": []
+  "evaluations": [
+    {
+      "id": "eval-1794964630461",
+      "targetType": "project",
+      "targetLabel": "Projeto: Iv-Relojoalheria",
+      "focus": "Auditoria Completa (4 Lentes Datechnologia)",
+      "providerId": "ollama",
+      "providerName": "Ollama Local (qwen2.5-coder:7b)",
+      "usedAi": true,
+      "overallScore": 85,
+      "scores": {
+        "engineering": 86,
+        "security": 82,
+        "commercial": 84,
+        "uxDark": 88
+      },
+      "verdict": "O projeto Iv-Relojoalheria apresenta uma boa estrutura e funcionalidades, mas apresenta alguns pontos de melhoria em segurança e UX. A Datechnologia pode capitalizar nesta base sólida para implementar funcionalidades adicionais e melhorar a segurança dos dados dos usuários.",
+      "strengths": [
+        "Uso de bibliotecas modernas como React, Vite e Tailwind CSS.",
+        "Estrutura de pastas organizada e modular.",
+        "Implementação de funcionalidades como autenticação, carrinho de compras e envio de e-mails."
+      ],
+      "risks": [
+        "Falta de implementação de medidas de segurança robustas, como autenticação de dois fatores e criptografia de dados em repouso.",
+        "Interface de usuário potencialmente confusa devido à mistura de estilos e componentes."
+      ],
+      "recommendations": [
+        "Implementar autenticação de dois fatores e criptografia de dados em repouso para melhorar a segurança do projeto.",
+        "Revisar e padronizar a interface de usuário para uma melhor experiência do usuário."
+      ],
+      "commercialOpportunity": "A Datechnologia pode monetizar este projeto através de serviços de desenvolvimento de aplicativos personalizados, otimização de SEO e implementação de funcionalidades adicionais como integração com sistemas de pagamento e marketing de e-mails.",
+      "rawSummary": "```json\n{\n  \"overallScore\": 85,\n  \"scores\": {\n    \"engineering\": 86,\n    \"security\": 82,\n    \"commercial\": 84,\n    \"uxDark\": 88\n  },\n  \"verdict\": \"O projeto Iv-Relojoalheria apresenta uma boa estrutura e funcionalidades, mas apresenta alguns pontos de melhoria em segurança e UX. A Datechnologia pode capitalizar nesta base sólida para implementar funcionalidades adicionais e melhorar a segurança dos dados dos usuários.\",\n  \"strengths\": [\n    \"Uso de bibliotecas modernas como React, Vite e Tailwind CSS.\",\n    \"Estrutura de pastas organizada e modular.\",\n    \"Implementação de funcionalidades como autenticação, carrinho de compras e envio de e-mails.\"\n  ],\n  \"risks\": [\n    \"Falta de implementação de medidas de segurança robustas, como autenticação de dois fatores e criptografia de dados em repouso.\",\n    \"Interface de usuário potencialmente confusa devido à mistura de estilos e componentes.\"\n  ],\n  \"recommendations\": [\n    \"Implementar autenticação de dois fatores e criptografia de dados em repouso para melhorar a segurança do projeto.\",\n    \"Revisar e padronizar a interface de usuário para uma melhor experiência do usuário.\"\n  ],\n  \"commercialOpportunity\": \"A Datechnologia pode monetizar este projeto através de serviços de desenvolvimento de aplicativos personalizados, otimização de SEO e implementação de funcionalidades adicionais como integração com sistemas de pagamento e marketing de e-mails.\"\n}\n```",
+      "createdAt": "2026-11-18T01:17:10.461Z"
+    }
+  ]
 }
