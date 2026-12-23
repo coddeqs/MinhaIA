@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Check,
@@ -84,14 +84,12 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
   const [copiedSnippet, setCopiedSnippet] = useState(false);
   const [isGlobalScanning, setIsGlobalScanning] = useState(false);
 
-  // Live workspace scanner
   const [scannedProjects, setScannedProjects] = useState<ScannedProjectInfo[]>([]);
   const [scanLoading, setScanLoading] = useState(false);
   const [projectsRootPath, setProjectsRootPath] = useState<string>(
     'C:\\Users\\Grimp\\Desktop\\Projetos'
   );
 
-  // Modal de treinamento (adicionar novo neurônio)
   const [isTrainModalOpen, setIsTrainModalOpen] = useState(false);
   const [newLabel, setNewLabel] = useState('');
   const [newCategory, setNewCategory] = useState<NeuralCategory>('architecture');
@@ -113,7 +111,6 @@ export function NeuralGraphView({ nodes, synapses }: NeuralGraphViewProps) {
       setProjectsRootPath(data.projectsRoot);
       setScannedProjects(data.projects);
     } catch {
-      // Silencioso caso rode em preview estático sem dev server
     } finally {
       setScanLoading(false);
     }

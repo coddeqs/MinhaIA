@@ -1,4 +1,4 @@
-import {
+﻿import {
   DesignDirection,
   GeneratedFile,
   ProjectArchetype,
@@ -1039,7 +1039,6 @@ export const asaasService = {
   },
 
   async checkPaymentStatus(paymentId: string): Promise<'PENDING' | 'RECEIVED' | 'CONFIRMED'> {
-    // Em produção, chamar endpoint Node/Express /api/asaas/status/:id a cada 4 segundos
     void paymentId;
     return 'PENDING';
   },

@@ -1,4 +1,4 @@
-import { Component, ErrorInfo, ReactNode } from 'react';
+﻿import { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 interface Props {
@@ -33,7 +33,6 @@ export class ErrorBoundary extends Component<Props, State> {
       localStorage.removeItem('minhaia_neural_nodes_v1');
       localStorage.removeItem('minhaia_neural_synapses_v1');
     } catch {
-      // ignore storage errors
     }
     window.location.reload();
   };

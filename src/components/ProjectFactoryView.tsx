@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import {
   Bot,
   Check,
@@ -52,7 +52,6 @@ export function ProjectFactoryView() {
   const [copiedPath, setCopiedPath] = useState<string | null>(null);
   const [lastCreatedDir, setLastCreatedDir] = useState<string | null>(null);
 
-  // Intermediação Inteligente por IA
   const [ideaPrompt, setIdeaPrompt] = useState('');
   const [architectProvider, setArchitectProvider] = useState('ollama');
   const [isArchitecting, setIsArchitecting] = useState(false);

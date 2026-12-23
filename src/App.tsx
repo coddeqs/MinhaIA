@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import {
   Activity,
   BookOpen,
@@ -87,7 +87,6 @@ export function App() {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
-      // Silencioso caso storage esteja bloqueado
     }
   }, [theme]);
 
@@ -96,7 +95,6 @@ export function App() {
     return unsubscribe;
   }, []);
 
-  // Sincroniza automaticamente lojas, sistemas, utilidades, esquemas e princípios da internet com o Córtex Neural ao abrir
   useEffect(() => {
     fetch('/api/scout/state')
       .then((r) => (r.ok ? r.json() : null))

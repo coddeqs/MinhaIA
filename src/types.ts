@@ -1,4 +1,4 @@
-export type NeuralCategory =
+﻿export type NeuralCategory =
   | 'project'
   | 'architecture'
   | 'component'
@@ -164,7 +164,6 @@ export interface DnaRuleCard {
   snippetCode: string;
 }
 
-// === AGENTE AUTÔNOMO DE AVERIGUAÇÃO & HUB MULTI-IA ===
 
 export interface GoogleAccountLink {
   email: string;

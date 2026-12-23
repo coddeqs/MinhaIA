@@ -174,19 +174,16 @@ export function AutonomousAgentView() {
   const [isLoading, setIsLoading] = useState(false);
   const [runningTargetId, setRunningTargetId] = useState<string | null>(null);
 
-  // Auto-Evolução & Radar da Internet
   const [researchTopic, setResearchTopic] = useState('Padrões de Engenharia Web, IA & E-commerce 2026');
   const [isResearching, setIsResearching] = useState(false);
   const [isGlobalScanning, setIsGlobalScanning] = useState(false);
   const [kindFilter, setKindFilter] = useState<'all' | KnowledgeKind>('all');
   const [copiedSolSnippetId, setCopiedSolSnippetId] = useState<string | null>(null);
 
-  // Ollama & Mineração Contínua por Tempo Indeterminado
   const [ollamaRuntime, setOllamaRuntime] = useState<OllamaRuntimeStatus | null>(null);
   const [isStartingOllama, setIsStartingOllama] = useState(false);
   const [isMiningStepRunning, setIsMiningStepRunning] = useState(false);
 
-  // Auditoria & Avaliação Sob Demanda por IA
   const [evalTargetType, setEvalTargetType] = useState<'url' | 'project' | 'code'>('url');
   const [evalInput, setEvalInput] = useState('https://iv-relojoalheria.onrender.com');
   const [evalFocus, setEvalFocus] = useState('Auditoria Completa (4 Lentes Datechnologia)');
@@ -195,13 +192,11 @@ export function AutonomousAgentView() {
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [workspaceProjects, setWorkspaceProjects] = useState<ScannedProjectInfo[]>([]);
 
-  // Novo alvo
   const [newName, setNewName] = useState('');
   const [newUrl, setNewUrl] = useState('');
   const [newSegment, setNewSegment] = useState(SEGMENTS[0]);
   const [newRole, setNewRole] = useState<'benchmark' | 'own_system'>('benchmark');
 
-  // Edição de provedores de IA
   const [editableProviders, setEditableProviders] = useState<AiProviderConfig[]>(
     FALLBACK_STATE.aiConfig.providers
   );
@@ -227,7 +222,6 @@ export function AutonomousAgentView() {
         }
       }
     } catch {
-      // Fallback caso esteja estático
     }
   };
 
@@ -245,7 +239,6 @@ export function AutonomousAgentView() {
         }
       }
     } catch {
-      // ignora
     }
   };
 
@@ -256,7 +249,6 @@ export function AutonomousAgentView() {
       const data = (await res.json()) as { projects?: ScannedProjectInfo[] };
       if (Array.isArray(data.projects)) setWorkspaceProjects(data.projects);
     } catch {
-      // ignora
     }
   };
 
@@ -1215,7 +1207,6 @@ export function AutonomousAgentView() {
                               </div>
                             );
                           }
-                          // currentLens === 'uxBranding'
                           return (
                             <div className="space-y-2 text-xs text-zinc-300">
                               <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">

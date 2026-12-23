@@ -1,7 +1,6 @@
-import { DnaRuleCard, NeuralNode, NeuralSynapse } from '../types';
+﻿import { DnaRuleCard, NeuralNode, NeuralSynapse } from '../types';
 
 export const INITIAL_NEURAL_NODES: NeuralNode[] = [
-  // === PROJETOS REAIS (11 REPOSITÓRIOS EM Desktop/Projetos) ===
   {
     id: 'proj-iv-relojoaria',
     label: 'Iv-Relojoalheria',
@@ -146,7 +145,6 @@ export const INITIAL_NEURAL_NODES: NeuralNode[] = [
     y: 70,
   },
 
-  // === ARQUITETURA (NÚCLEO DO MODO DE FAZER) ===
   {
     id: 'arch-observable-services',
     label: 'Observable Services (Pub/Sub)',
@@ -242,7 +240,6 @@ toast.error('Falha de comunicação com o servidor.');`,
     y: 350,
   },
 
-  // === COMPONENTES REUTILIZÁVEIS ===
   {
     id: 'comp-smart-header',
     label: 'Header Smart Scroll',
@@ -277,7 +274,6 @@ toast.error('Falha de comunicação com o servidor.');`,
     y: 430,
   },
 
-  // === INTEGRAÇÕES ===
   {
     id: 'int-asaas-pix',
     label: 'Asaas PIX Polling 4s',
@@ -350,7 +346,6 @@ match /users/{userId} {
     y: 470,
   },
 
-  // === GOVERNANÇA & DOCUMENTAÇÃO ===
   {
     id: 'gov-agents-arquitetura',
     label: 'AGENTS.md + ARQUITETURA.md',
@@ -394,7 +389,6 @@ match /users/{userId} {
     y: 170,
   },
 
-  // === INTELIGÊNCIA DE MERCADO & AVERIGUAÇÕES DO AGENTE (POPULADOS PELA BUSCA INICIAL) ===
   {
     id: 'mkt-iv-relojoaria-prod',
     label: 'Audit: IV Relojoaria (Render)',
@@ -474,7 +468,6 @@ match /users/{userId} {
     y: 580,
   },
 
-  // === ENGENHARIA DE IA, PROMPTS & BONS COSTUMES DE AGENTES ===
   {
     id: 'ai-agents-md-standard',
     label: 'Padrão AGENTS.md (6 Pilares)',
@@ -551,7 +544,6 @@ alwaysApply: false
 ];
 
 export const INITIAL_NEURAL_SYNAPSES: NeuralSynapse[] = [
-  // Conexões da IV-Relojoalheria
   { id: 's-1', source: 'proj-iv-relojoaria', target: 'arch-observable-services', strength: 1.0, label: 'origina padrão' },
   { id: 's-2', source: 'proj-iv-relojoaria', target: 'arch-dark-editorial', strength: 0.9, label: 'estética luxo' },
   { id: 's-3', source: 'proj-iv-relojoaria', target: 'int-asaas-pix', strength: 1.0, label: 'polling 4s' },
@@ -559,7 +551,6 @@ export const INITIAL_NEURAL_SYNAPSES: NeuralSynapse[] = [
   { id: 's-5', source: 'proj-iv-relojoaria', target: 'gov-auditoria-lgpd', strength: 1.0, label: 'auditoria final' },
   { id: 's-6', source: 'proj-iv-relojoaria', target: 'arch-error-toast', strength: 0.85, label: 'ErrorBoundary' },
 
-  // Conexões da Royal Tattoo Supply
   { id: 's-7', source: 'proj-royal-tattoo', target: 'arch-observable-services', strength: 1.0, label: 'consolida Pub/Sub' },
   { id: 's-8', source: 'proj-royal-tattoo', target: 'arch-dark-editorial', strength: 1.0, label: 'GUIA_ESTILO_LUXO' },
   { id: 's-9', source: 'proj-royal-tattoo', target: 'comp-smart-header', strength: 1.0, label: 'Smart Scroll' },
@@ -567,13 +558,11 @@ export const INITIAL_NEURAL_SYNAPSES: NeuralSynapse[] = [
   { id: 's-11', source: 'proj-royal-tattoo', target: 'gov-comercial-resguardo', strength: 1.0, label: 'Termo Datechnologia' },
   { id: 's-12', source: 'proj-royal-tattoo', target: 'gov-agents-arquitetura', strength: 0.9, label: 'ARQUITETURA.md' },
 
-  // Conexões Datechnologia & Gestão
   { id: 's-13', source: 'proj-datechnologia', target: 'arch-dark-editorial', strength: 0.8, label: 'branding escuro' },
   { id: 's-14', source: 'proj-datechnologia', target: 'gov-comercial-resguardo', strength: 0.85, label: 'marca contratada' },
   { id: 's-15', source: 'proj-datechnologia-gestao', target: 'comp-admin-cockpit', strength: 0.95, label: 'cockpit financeiro' },
   { id: 's-16', source: 'proj-datechnologia-gestao', target: 'arch-observable-services', strength: 0.75, label: 'DataContext' },
 
-  // Conexões GoRunn Ecossistema
   { id: 's-17', source: 'proj-gorunn-gestao', target: 'gov-agents-arquitetura', strength: 1.0, label: 'AGENTS.md rigoroso' },
   { id: 's-18', source: 'proj-gorunn-gestao', target: 'arch-error-toast', strength: 1.0, label: 'Toast imperativo' },
   { id: 's-19', source: 'proj-gorunn-gestao', target: 'int-medoo-axios', strength: 1.0, label: 'interceptor 401/422' },
@@ -582,14 +571,12 @@ export const INITIAL_NEURAL_SYNAPSES: NeuralSynapse[] = [
   { id: 's-22', source: 'proj-gorunn-web', target: 'gov-agents-arquitetura', strength: 0.8, label: 'PENDENCIAS.md' },
   { id: 's-23', source: 'proj-gorunn-flutter', target: 'proj-gorunn-web', strength: 0.7, label: 'ecossistema GoRunn' },
 
-  // Demais projetos
   { id: 's-24', source: 'proj-araujo-pericia', target: 'arch-dark-editorial', strength: 0.65, label: 'React 19 + Tailwind' },
   { id: 's-25', source: 'proj-curriculium', target: 'gov-agents-arquitetura', strength: 0.8, label: '.agents/skills' },
   { id: 's-26', source: 'proj-moodle-cco', target: 'arch-dark-editorial', strength: 0.75, label: 'moodle_dark_theme' },
   { id: 's-27', source: 'proj-moodle-copasa', target: 'proj-moodle-cco', strength: 0.95, label: 'trilha unificada' },
   { id: 's-28', source: 'proj-moodle-cco', target: 'gov-auditoria-lgpd', strength: 0.7, label: 'logs consolidados' },
 
-  // Sinapses da Averiguação Inicial do Agente Autônomo
   { id: 's-29', source: 'mkt-iv-relojoaria-prod', target: 'proj-iv-relojoaria', strength: 1.0, label: 'telemetria 733ms' },
   { id: 's-30', source: 'mkt-iv-relojoaria-prod', target: 'int-asaas-pix', strength: 0.9, label: 'produção ativa' },
   { id: 's-31', source: 'mkt-etiqueta-unica-cosc', target: 'proj-iv-relojoaria', strength: 0.95, label: 'padrão Swiss Made/COSC' },
@@ -603,7 +590,6 @@ export const INITIAL_NEURAL_SYNAPSES: NeuralSynapse[] = [
   { id: 's-39', source: 'mkt-sistemando-medoo', target: 'int-medoo-axios', strength: 1.0, label: 'host api_medoo' },
   { id: 's-40', source: 'mkt-sistemando-medoo', target: 'proj-gorunn-gestao', strength: 0.95, label: 'backend comercial' },
 
-  // Sinapses de Engenharia de IA, Prompts & Multi-Perspectiva
   { id: 's-41', source: 'ai-agents-md-standard', target: 'gov-agents-arquitetura', strength: 1.0, label: '6 pilares' },
   { id: 's-42', source: 'ai-agents-md-standard', target: 'proj-gorunn-gestao', strength: 0.95, label: 'AGENTS.md prático' },
   { id: 's-43', source: 'ai-cursor-modular-rules', target: 'gov-agents-arquitetura', strength: 0.9, label: 'scoping por glob' },
@@ -673,7 +659,6 @@ export class ObservableStore<T> {
     snippetTitle: 'Sistema Toast Imperativo (Zero Context)',
     snippetCode: `import { toast } from '@/components/Toast';
 
-// Em qualquer lugar do código:
 toast.success('Projeto materializado com sucesso!');
 toast.warning('Estoque crítico: 2 unidades restantes.');
 toast.error('Token expirado. Faça login novamente.');`,
